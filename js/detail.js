@@ -120,10 +120,22 @@ function renderDetail() {
       </div>
 
       <div class="tab-panel active" id="panel-rings">
+        <div class="viz-intro">
+          <div class="viz-title">${lang.name} 的成长年轮</div>
+          <div class="viz-hint">由内向外，每一圈代表一个版本。悬停高亮，点击跳转到对应历史。</div>
+        </div>
+        <div class="viz-frame viz-frame-ring" id="ring-viz"></div>
+        <div class="section-divider"><span>详细年轮</span></div>
         <div class="timeline">${timelineHtml}</div>
       </div>
 
       <div class="tab-panel" id="panel-lineage">
+        <div class="viz-intro">
+          <div class="viz-title">${lang.name} 的影响谱系</div>
+          <div class="viz-hint">中心是 ${lang.name}，左侧为受其影响的语言，右侧为它影响的语言。点击节点可跳转。</div>
+        </div>
+        <div class="viz-frame viz-frame-wide" id="lineage-viz"></div>
+        <div class="section-divider"><span>关系列表</span></div>
         <div class="lineage">
           <div class="lineage-group">
             <h3>← 受谁影响</h3>
@@ -144,6 +156,9 @@ function renderDetail() {
 
   bindTabs();
   bindCopy();
+  // 渲染 SVG 可视化
+  if (typeof renderRingViz === 'function') renderRingViz(lang);
+  if (typeof renderLineageViz === 'function') renderLineageViz(lang);
 }
 
 function activateTab(panelId) {

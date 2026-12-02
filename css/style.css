@@ -589,6 +589,75 @@ body::before {
   font-style: italic;
 }
 
+/* ---------- SVG 可视化 ---------- */
+.viz-intro {
+  text-align: center;
+  padding: 8px 0 18px;
+}
+.viz-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.viz-hint {
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+.viz-frame {
+  max-width: 500px;
+  margin: 0 auto 20px;
+  background: radial-gradient(circle at center, var(--surface) 0%, var(--bg-soft) 70%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+}
+.viz-frame-wide {
+  max-width: 960px;
+}
+.viz-frame-ring {
+  max-width: 680px;
+}
+.ring-svg, .lineage-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ring-circle {
+  transition: stroke-width 0.2s ease, opacity 0.2s ease;
+}
+.ring-label {
+  pointer-events: none;
+  font-family: var(--mono);
+}
+.lin-node {
+  transition: opacity 0.2s ease;
+}
+.lin-node.linked:hover circle {
+  filter: drop-shadow(0 0 6px currentColor);
+}
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 36px 0 28px;
+  color: var(--text-faint);
+  font-size: 12px;
+  font-family: var(--mono);
+  letter-spacing: 1px;
+}
+.section-divider::before, .section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-soft);
+}
+.tl-item.highlight .tl-desc {
+  border-color: var(--lang-color, var(--accent));
+  box-shadow: 0 0 0 1px var(--lang-color, var(--accent));
+}
+
 /* ---------- 教程模块 ---------- */
 .tutorials {
   display: grid;
