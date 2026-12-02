@@ -1,6 +1,6 @@
 /**
  * 语言详情页渲染逻辑
- * 两条线索：纵向年轮（版本演进） + 横向谱系（影响关系）
+ * 一份语言档案三块内容：成长历史(年轮) / 影响谱系 / 教程
  */
 
 function getLangById(id) {
@@ -14,6 +14,10 @@ function findNode(id) {
 function getColor(id) {
   const l = LANGUAGES.find(x => x.id === id);
   return l ? l.color : 'var(--accent)';
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 function renderDetail() {
@@ -36,36 +40,26 @@ function renderDetail() {
 
   const born = lang.born;
 
-  // 横向谱系节点
+  // ---- 横向谱系 ----
+  function chipHtml(nid) {
+    const n = findNode(nid);
+    if (!n) return '';
+    const linked = getLangById(nid);
+    const cls = linked ? 'node-chip linked' : 'node-chip static';
+    const href = linked ? `href="detail.html?lang=${nid}"` : '';
+    return `<a ${href} class="${cls}" style="--node-color:${getColor(nid)}">
+              <span class="node-dot"></span>${n.name}
+              <span class="node-born">${n.born}</span>
+            </a>`;
+  }
   const influencedByHtml = lang.influencedBy.length
-    ? lang.influencedBy.map(nid => {
-        const n = findNode(nid);
-        if (!n) return '';
-        const linked = getLangById(nid);
-        const cls = linked ? 'node-chip linked' : 'node-chip static';
-        const href = linked ? `href="detail.html?lang=${nid}"` : '';
-        return `<a ${href} class="${cls}" style="--node-color:${getColor(nid)}">
-                  <span class="node-dot"></span>${n.name}
-                  <span class="node-born">${n.born}</span>
-                </a>`;
-      }).join('')
+    ? lang.influencedBy.map(chipHtml).join('')
     : '<span class="lineage-empty">暂无 · 作为源头语言</span>';
-
   const influencesHtml = lang.influences.length
-    ? lang.influences.map(nid => {
-        const n = findNode(nid);
-        if (!n) return '';
-        const linked = getLangById(nid);
-        const cls = linked ? 'node-chip linked' : 'node-chip static';
-        const href = linked ? `href="detail.html?lang=${nid}"` : '';
-        return `<a ${href} class="${cls}" style="--node-color:${getColor(nid)}">
-                  <span class="node-dot"></span>${n.name}
-                  <span class="node-born">${n.born}</span>
-                </a>`;
-      }).join('')
+    ? lang.influences.map(chipHtml).join('')
     : '<span class="lineage-empty">暂无记录</span>';
 
-  // 纵向年轮
+  // ---- 纵向年轮 ----
   const timelineHtml = lang.rings.map(r => `
     <div class="tl-item">
       <div class="tl-node"></div>
@@ -75,6 +69,27 @@ function renderDetail() {
       <div class="tl-desc">${r.desc}</div>
     </div>
   `).join('');
+
+  // ---- 教程 ----
+  const tutorials = lang.tutorials || [];
+  const tutorialsHtml = tutorials.length
+    ? tutorials.map((t, i) => `
+        <article class="tut-card">
+          <div class="tut-head">
+            <span class="tut-level level-${t.level}">${t.level}</span>
+            <h3>${t.title}</h3>
+          </div>
+          <p class="tut-desc">${t.desc}</p>
+          ${t.code ? `<div class="code-wrap">
+            <div class="code-bar"><span class="code-lang">C</span>
+              <button class="copy-btn" data-code="tut-code-${i}">复制</button>
+            </div>
+            <pre class="code-block"><code id="tut-code-${i}">${esc(t.code)}</code></pre>
+          </div>` : ''}
+          ${t.note ? `<p class="tut-note">💡 ${t.note}</p>` : ''}
+        </article>
+      `).join('')
+    : `<div class="tut-empty">这门语言的教程正在整理中。<br>想先读完整的？去看看 <a href="detail.html?lang=c">C 语言教程 →</a></div>`;
 
   root.innerHTML = `
     <section class="detail-hero">
@@ -99,8 +114,9 @@ function renderDetail() {
 
     <section class="container">
       <div class="tabs">
-        <button class="tab active" data-panel="panel-rings"><span class="dot"></span>生长年轮</button>
+        <button class="tab active" data-panel="panel-rings"><span class="dot"></span>成长历史</button>
         <button class="tab" data-panel="panel-lineage"><span class="dot"></span>影响谱系</button>
+        <button class="tab" data-panel="panel-tutorials"><span class="dot"></span>教程 ${tutorials.length ? `(${tutorials.length})` : ''}</button>
       </div>
 
       <div class="tab-panel active" id="panel-rings">
@@ -119,16 +135,50 @@ function renderDetail() {
           </div>
         </div>
       </div>
+
+      <div class="tab-panel" id="panel-tutorials">
+        <div class="tutorials">${tutorialsHtml}</div>
+      </div>
     </section>
   `;
 
-  // Tab 切换
+  bindTabs();
+  bindCopy();
+}
+
+function activateTab(panelId) {
+  const tab = document.querySelector(`.tab[data-panel="${panelId}"]`);
+  if (!tab) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  tab.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+function bindTabs() {
   document.querySelectorAll('.tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      tab.classList.add('active');
-      document.getElementById(tab.dataset.panel).classList.add('active');
+    tab.addEventListener('click', () => activateTab(tab.dataset.panel));
+  });
+  // 深链：?tab=tutorials / lineage / rings
+  const tabParam = new URLSearchParams(window.location.search).get('tab');
+  if (tabParam) {
+    const map = { tutorials: 'panel-tutorials', lineage: 'panel-lineage', rings: 'panel-rings' };
+    if (map[tabParam]) activateTab(map[tabParam]);
+  }
+}
+
+function bindCopy() {
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const code = document.getElementById(btn.dataset.code).textContent;
+      try {
+        await navigator.clipboard.writeText(code);
+        btn.textContent = '已复制';
+        setTimeout(() => btn.textContent = '复制', 1500);
+      } catch (e) {
+        btn.textContent = '复制失败';
+        setTimeout(() => btn.textContent = '复制', 1500);
+      }
     });
   });
 }
