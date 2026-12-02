@@ -696,6 +696,7 @@ body::before {
 .level-进阶 { color: #58a6ff; border-color: rgba(88,166,255,.4); }
 .level-高级 { color: #bc8cff; border-color: rgba(188,140,255,.4); }
 .level-前沿 { color: #f778ba; border-color: rgba(247,120,186,.4); }
+.level-课程 { color: var(--lang-color, var(--accent)); border-color: var(--lang-color, var(--accent)); }
 .tut-desc {
   font-size: 14px;
   color: var(--text-dim);
@@ -764,9 +765,211 @@ body::before {
 }
 .tut-empty a { color: var(--accent); text-decoration: none; }
 
+/* ---------- 完整课程阅读器 ---------- */
+.course {
+  margin-bottom: 80px;
+}
+.course-head {
+  padding: 26px 28px;
+  background: linear-gradient(135deg, var(--surface), var(--bg-soft));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 22px;
+}
+.course-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.course-count {
+  font-size: 12px;
+  color: var(--text-faint);
+  font-family: var(--mono);
+}
+.course-head h2 {
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+.course-desc {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.7;
+  max-width: 720px;
+}
+.course-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.course-toc {
+  position: sticky;
+  top: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 10px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+}
+.toc-head {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-faint);
+  letter-spacing: 1px;
+  padding: 4px 12px 12px;
+  text-transform: uppercase;
+}
+.toc-list {
+  list-style: none;
+}
+.toc-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.4;
+  transition: background 0.18s, color 0.18s;
+}
+.toc-item:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+.toc-item.active {
+  background: var(--accent-glow);
+  color: var(--lang-color, var(--accent));
+  font-weight: 600;
+}
+.toc-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+.toc-text { flex: 1; }
+.course-content {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 30px;
+  min-width: 0;
+}
+.chapter {
+  display: none;
+  padding: 24px 0 8px;
+  animation: fade-up 0.35s ease;
+}
+.chapter.active { display: block; }
+.chapter-title {
+  font-size: 21px;
+  font-weight: 750;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--lang-color, var(--accent));
+}
+.chapter-body p {
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--text);
+  margin-bottom: 15px;
+}
+.key-points {
+  margin-top: 22px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--lang-color, var(--accent));
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+}
+.kp-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lang-color, var(--accent));
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+.key-points ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.key-points li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 7px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-dim);
+}
+.key-points li:last-child { margin-bottom: 0; }
+.key-points li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--lang-color, var(--accent));
+  font-size: 12px;
+  top: 1px;
+}
+.chapter-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-soft);
+}
+.ch-nav-btn {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-family: var(--font);
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.ch-nav-btn:hover {
+  color: var(--lang-color, var(--accent));
+  border-color: var(--lang-color, var(--accent));
+  background: var(--accent-glow);
+}
+.ch-nav-btn.next { margin-left: auto; }
+.ch-progress {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
 /* 响应式 */
 @media (max-width: 640px) {
   .tutorials { grid-template-columns: 1fr; }
+  .course-layout { grid-template-columns: 1fr; }
+  .course-toc {
+    position: static;
+    max-height: none;
+    padding: 10px;
+  }
+  .toc-list {
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+    padding-bottom: 4px;
+  }
+  .toc-item {
+    flex-shrink: 0;
+    padding: 8px 12px;
+  }
+  .course-content { padding: 6px 18px; }
+  .course-head h2 { font-size: 21px; }
 
   .hero { padding: 56px 0 40px; }
   .detail-head { gap: 18px; }

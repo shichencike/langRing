@@ -20,6 +20,95 @@ function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+/** 教程规模：完整课程返回章节总数，否则返回片段数 */
+function courseChapterCount(tutorials) {
+  const course = tutorials.find(t => Array.isArray(t.chapters) && t.chapters.length);
+  return course ? course.chapters.length : tutorials.length;
+}
+
+/**
+ * 渲染教程区。支持两种格式：
+ *  1) 完整课程：tutorial.chapters = [{title, body[], code, codeCaption, keyPoints[], note}]
+ *  2) 旧片段卡片：tutorial = {title, level, desc, code, note}
+ */
+function renderTutorials(tutorials, lang) {
+  if (!tutorials.length) {
+    return `<div class="tut-empty">这门语言的教程正在整理中。<br>想先读完整的？去看看 <a href="detail.html?lang=c">C 语言教程 →</a></div>`;
+  }
+
+  // 课程模式：只要有一个 tutorial 带 chapters，就按课程阅读器渲染
+  const course = tutorials.find(t => Array.isArray(t.chapters) && t.chapters.length);
+  if (course) {
+    const chapters = course.chapters;
+    const toc = chapters.map((ch, i) => `
+      <li class="toc-item ${i === 0 ? 'active' : ''}" data-ch="${i}">
+        <span class="toc-num">${String(i + 1).padStart(2, '0')}</span>
+        <span class="toc-text">${esc(ch.title.replace(/^第\s*\d+\s*章\s*·\s*/, ''))}</span>
+      </li>`).join('');
+
+    const panels = chapters.map((ch, i) => {
+      const paras = (ch.body || []).map(p => `<p>${esc(p)}</p>`).join('');
+      const codeHtml = ch.code ? `<div class="code-wrap">
+        <div class="code-bar"><span class="code-lang">${esc(lang.name)} · ${esc(ch.codeCaption || '示例')}</span>
+          <button class="copy-btn" data-code="ch-code-${i}">复制</button>
+        </div>
+        <pre class="code-block"><code id="ch-code-${i}">${esc(ch.code)}</code></pre>
+      </div>` : '';
+      const points = (ch.keyPoints || []).length ? `<div class="key-points">
+        <div class="kp-title">本章要点</div>
+        <ul>${ch.keyPoints.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+      </div>` : '';
+      const note = ch.note ? `<p class="tut-note">💡 ${esc(ch.note)}</p>` : '';
+      const nav = `<div class="chapter-nav">
+        ${i > 0 ? `<button class="ch-nav-btn" data-ch="${i - 1}">← 上一章</button>` : '<span></span>'}
+        <span class="ch-progress">${i + 1} / ${chapters.length}</span>
+        ${i < chapters.length - 1 ? `<button class="ch-nav-btn next" data-ch="${i + 1}">下一章 →</button>` : '<span></span>'}
+      </div>`;
+      return `<article class="chapter ${i === 0 ? 'active' : ''}" data-ch="${i}">
+        <h3 class="chapter-title">${esc(ch.title)}</h3>
+        <div class="chapter-body">${paras}</div>
+        ${codeHtml}
+        ${points}
+        ${note}
+        ${nav}
+      </article>`;
+    }).join('');
+
+    return `<div class="course" data-course="${esc(course.id || lang.id)}">
+      <div class="course-head">
+        <div class="course-badge"><span class="tut-level level-课程">系统课程</span><span class="course-count">共 ${chapters.length} 章 · 从零基础开始</span></div>
+        <h2>${esc(course.title)}</h2>
+        <p class="course-desc">${esc(course.desc)}</p>
+      </div>
+      <div class="course-layout">
+        <aside class="course-toc">
+          <div class="toc-head">课程目录</div>
+          <ol class="toc-list">${toc}</ol>
+        </aside>
+        <div class="course-content">${panels}</div>
+      </div>
+    </div>`;
+  }
+
+  // 旧片段卡片模式
+  return tutorials.map((t, i) => `
+      <article class="tut-card">
+        <div class="tut-head">
+          <span class="tut-level level-${t.level}">${t.level}</span>
+          <h3>${t.title}</h3>
+        </div>
+        <p class="tut-desc">${t.desc}</p>
+        ${t.code ? `<div class="code-wrap">
+          <div class="code-bar"><span class="code-lang">${esc(lang.name)}</span>
+            <button class="copy-btn" data-code="tut-code-${i}">复制</button>
+          </div>
+          <pre class="code-block"><code id="tut-code-${i}">${esc(t.code)}</code></pre>
+        </div>` : ''}
+        ${t.note ? `<p class="tut-note">💡 ${t.note}</p>` : ''}
+      </article>
+    `).join('');
+}
+
 function renderDetail() {
   const root = document.getElementById('detail-root');
   const params = new URLSearchParams(window.location.search);
@@ -70,26 +159,9 @@ function renderDetail() {
     </div>
   `).join('');
 
-  // ---- 教程 ----
+  // ---- 教程（支持新课程格式 chapters 与旧片段格式） ----
   const tutorials = lang.tutorials || [];
-  const tutorialsHtml = tutorials.length
-    ? tutorials.map((t, i) => `
-        <article class="tut-card">
-          <div class="tut-head">
-            <span class="tut-level level-${t.level}">${t.level}</span>
-            <h3>${t.title}</h3>
-          </div>
-          <p class="tut-desc">${t.desc}</p>
-          ${t.code ? `<div class="code-wrap">
-            <div class="code-bar"><span class="code-lang">${lang.name}</span>
-              <button class="copy-btn" data-code="tut-code-${i}">复制</button>
-            </div>
-            <pre class="code-block"><code id="tut-code-${i}">${esc(t.code)}</code></pre>
-          </div>` : ''}
-          ${t.note ? `<p class="tut-note">💡 ${t.note}</p>` : ''}
-        </article>
-      `).join('')
-    : `<div class="tut-empty">这门语言的教程正在整理中。<br>想先读完整的？去看看 <a href="detail.html?lang=c">C 语言教程 →</a></div>`;
+  const tutorialsHtml = renderTutorials(tutorials, lang);
 
   root.innerHTML = `
     <section class="detail-hero">
@@ -116,7 +188,7 @@ function renderDetail() {
       <div class="tabs">
         <button class="tab active" data-panel="panel-rings"><span class="dot"></span>成长历史</button>
         <button class="tab" data-panel="panel-lineage"><span class="dot"></span>影响谱系</button>
-        <button class="tab" data-panel="panel-tutorials"><span class="dot"></span>教程 ${tutorials.length ? `(${tutorials.length})` : ''}</button>
+        <button class="tab" data-panel="panel-tutorials"><span class="dot"></span>教程 ${courseChapterCount(tutorials) ? `(${courseChapterCount(tutorials)} 章)` : ''}</button>
       </div>
 
       <div class="tab-panel active" id="panel-rings">
@@ -156,9 +228,52 @@ function renderDetail() {
 
   bindTabs();
   bindCopy();
+  bindChapters();
   // 渲染 SVG 可视化
   if (typeof renderRingViz === 'function') renderRingViz(lang);
   if (typeof renderLineageViz === 'function') renderLineageViz(lang);
+}
+
+/** 章节切换：目录项 + 上一章/下一章按钮 */
+function bindChapters() {
+  const course = document.querySelector('.course');
+  if (!course) return;
+  const items = course.querySelectorAll('.toc-item');
+  const chapters = course.querySelectorAll('.chapter');
+  if (!items.length) return;
+
+  function show(index, scroll) {
+    const i = Math.max(0, Math.min(index, chapters.length - 1));
+    items.forEach((el, k) => el.classList.toggle('active', k === i));
+    chapters.forEach((el, k) => el.classList.toggle('active', k === i));
+    // 让目录当前项滚动进入可视区
+    const activeToc = items[i];
+    if (activeToc) activeToc.scrollIntoView({ block: 'nearest' });
+    if (scroll) {
+      const content = course.querySelector('.course-content');
+      if (content) content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    // 更新深链（不改历史）
+    const url = new URL(window.location.href);
+    url.searchParams.set('tab', 'tutorials');
+    url.searchParams.set('chapter', String(i + 1));
+    history.replaceState(null, '', url);
+  }
+
+  items.forEach(item => {
+    item.addEventListener('click', () => show(parseInt(item.dataset.ch, 10), true));
+  });
+  course.querySelectorAll('.ch-nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cur = parseInt(btn.closest('.chapter').dataset.ch, 10);
+      const next = parseInt(btn.dataset.ch, 10);
+      show(Number.isFinite(next) ? next : cur + (btn.classList.contains('next') ? 1 : -1), true);
+    });
+  });
+
+  // 深链：?chapter=N
+  const chParam = parseInt(new URLSearchParams(window.location.search).get('chapter'), 10);
+  if (Number.isFinite(chParam) && chParam >= 1) show(chParam - 1, false);
 }
 
 function activateTab(panelId) {
