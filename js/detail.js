@@ -81,7 +81,7 @@ function renderDetail() {
           </div>
           <p class="tut-desc">${t.desc}</p>
           ${t.code ? `<div class="code-wrap">
-            <div class="code-bar"><span class="code-lang">C</span>
+            <div class="code-bar"><span class="code-lang">${lang.name}</span>
               <button class="copy-btn" data-code="tut-code-${i}">复制</button>
             </div>
             <pre class="code-block"><code id="tut-code-${i}">${esc(t.code)}</code></pre>

@@ -484,147 +484,316 @@ LANG_REGISTRY.push({
 });
 
 /* --- go.js --- */
-/* Go · 语言档案 */
+/* Go · 语言档案（已校准）
+   依据：go.dev 官方 Release History、Go 语言发展史资料 */
 LANG_REGISTRY.push({
-  "id": "go",
-  "name": "Go",
-  "zhName": "Golang",
-  "born": 2009,
-  "creator": "Google",
-  "color": "#00add8",
-  "paradigm": "过程式 / 并发",
-  "tagline": "为多核与云原生而生的简洁系统语言。",
-  "flagship": false,
-  "rings": [
+  id: 'go',
+  name: 'Go',
+  zhName: 'Golang',
+  born: 2009,
+  creator: 'Rob Pike / Ken Thompson / Robert Griesemer',
+  color: '#00add8',
+  paradigm: '过程式 / 并发',
+  tagline: '为多核与云原生而生的简洁系统语言。',
+  flagship: false,
+
+  rings: [
     {
-      "year": 2009,
-      "version": "诞生",
-      "title": "解决大型工程痛点",
-      "desc": "Google 为应对大规模软件工程而设计，强调简洁、快速编译与原生并发。"
+      year: 2007,
+      version: '内部立项',
+      title: '为解决 C++ 痛点而生',
+      desc: 'Rob Pike、Ken Thompson 与 Robert Griesemer 在 Google 启动设计，目标是快速编译、原生并发、依赖管理简洁，应对多核与大规模分布式系统。'
     },
     {
-      "year": 2012,
-      "version": "Go 1.0",
-      "title": "第一个稳定版",
-      "desc": "发布 1.0，确立兼容性承诺。"
+      year: 2009,
+      version: '开源',
+      title: '正式公开',
+      desc: '2009 年 11 月 10 日以 BSD 许可证开源，确立 goroutine、channel、defer 与垃圾回收四大基石。'
     },
     {
-      "year": "2020s",
-      "version": "云原生基石",
-      "title": "容器时代",
-      "desc": "Docker、Kubernetes 等云原生基础设施大量使用 Go，成为云原生首选语言。"
+      year: 2012,
+      version: 'Go 1.0',
+      title: '第一个稳定版',
+      desc: '2012 年 3 月 28 日发布 Go 1，冻结语法与核心 API，确立"向后兼容"承诺——为 Go 1 编写的程序应能在未来版本继续编译运行。'
+    },
+    {
+      year: 2015,
+      version: 'Go 1.5',
+      title: '运行时重写',
+      desc: '2015 年 8 月发布，运行时完全用 Go 重写（仅保留约 1% 汇编），垃圾回收升级为并发标记清除，STW 停顿从数百毫秒降至 100 微秒以下。'
+    },
+    {
+      year: 2018,
+      version: 'Go 1.11',
+      title: '模块系统',
+      desc: '引入 Go modules（go mod），终结 GOPATH 时代，依赖版本可精确锁定；同时加入 WebAssembly 支持。'
+    },
+    {
+      year: 2022,
+      version: 'Go 1.18',
+      title: '泛型落地',
+      desc: '2022 年 3 月发布，引入类型参数与约束（type parameters & constraints），显著增强库的抽象能力。'
+    },
+    {
+      year: 2020,
+      version: '云原生基石',
+      title: '容器时代的主导语言',
+      desc: 'Docker、Kubernetes、etcd、Prometheus、Terraform 等云原生基础设施大量采用 Go，CNCF 报告显示超八成生产级云原生项目使用 Go。'
     }
   ],
-  "influencedBy": [
-    "c",
-    "cpp",
-    "python"
-  ],
-  "influences": [],
-  "tutorials": []
+
+  influencedBy: ['c', 'cpp', 'newsqueak', 'limbo'],
+  influences: [],
+
+  tutorials: [
+    {
+      title: 'Go 入门：第一个程序',
+      level: '入门',
+      desc: '写 Hello World，理解包、函数与 go run。',
+      code: `package main\n\nimport "fmt"\n\nfunc main() {\n    fmt.Println("Hello, LangRings!")\n}\n\n/* 运行：go run hello.go */`,
+      note: 'Go 用包（package）组织代码，main 包的可执行入口是 main 函数。'
+    },
+    {
+      title: 'goroutine 与 channel 并发',
+      level: '进阶',
+      desc: '用 goroutine 启动轻量线程、channel 在协程间通信，这是 Go 的招牌特性。',
+      code: `package main\n\nimport "fmt"\n\nfunc worker(id int, ch chan<- string) {\n    ch <- fmt.Sprintf("worker %d 完成", id)\n}\n\nfunc main() {\n    ch := make(chan string, 3)\n    for i := 1; i <= 3; i++ {\n        go worker(i, ch)\n    }\n    for i := 0; i < 3; i++ {\n        fmt.Println(<-ch)\n    }\n}`,
+      note: 'goroutine 由 Go 运行时调度，远比系统线程轻量；channel 保证通信安全。'
+    },
+    {
+      title: 'defer 资源释放',
+      level: '中级',
+      desc: '用 defer 延迟执行清理逻辑，确保文件、连接等资源被正确释放。',
+      code: `package main\n\nimport (\n    "fmt"\n    "os"\n)\n\nfunc main() {\n    f, err := os.Open("data.txt")\n    if err != nil { return }\n    defer f.Close()  // 函数返回前自动执行\n\n    fmt.Println("文件已打开")\n    // 无论何时返回，Close 都会被调用\n}`,
+      note: 'defer 后进先出（LIFO）执行，常用于成对的资源获取/释放。'
+    },
+    {
+      title: 'Go 泛型（1.18+）',
+      level: '前沿',
+      desc: '用类型参数编写可复用的通用函数，体验 Go 1.18 引入的泛型。',
+      code: `package main\n\nimport "fmt"\n\n// T 必须支持 ~int | ~float64\nfunc Sum[T ~int | ~float64](xs []T) T {\n    var total T\n    for _, x := range xs {\n        total += x\n    }\n    return total\n}\n\nfunc main() {\n    fmt.Println(Sum([]int{1, 2, 3}))       // 6\n    fmt.Println(Sum([]float64{1.5, 2.5}))  // 4\n}`,
+      note: '泛型自 Go 1.18 引入，[T ~int | ~float64] 是类型约束的语法。'
+    }
+  ]
 });
 
 /* --- java.js --- */
-/* Java · 语言档案 */
+/* Java · 语言档案（已校准）
+   依据：Oracle JDK Release Support Roadmap、Wikipedia Java version history
+   注意：Java 1.0 于 1995 年发布，GA 日期 1996-01-23 */
 LANG_REGISTRY.push({
-  "id": "java",
-  "name": "Java",
-  "zhName": "Java",
-  "born": 1995,
-  "creator": "James Gosling / Sun",
-  "color": "#e76f00",
-  "paradigm": "面向对象 / 跨平台",
-  "tagline": "一次编写，处处运行。",
-  "flagship": false,
-  "rings": [
+  id: 'java',
+  name: 'Java',
+  zhName: 'Java',
+  born: 1995,
+  creator: 'James Gosling / Sun Microsystems',
+  color: '#e76f00',
+  paradigm: '面向对象 / 跨平台',
+  tagline: '一次编写，处处运行。',
+  flagship: false,
+
+  rings: [
     {
-      "year": 1995,
-      "version": "Java 1.0",
-      "title": "跨平台承诺",
-      "desc": "Sun 发布 Java，依托 JVM 实现\"一次编写，处处运行\"。"
+      year: 1990,
+      version: 'Green Project',
+      title: '为机顶盒而生',
+      desc: 'James Gosling 等人在 Sun 启动 Green Project，最初为交互式电视设计，语言原名 Oak（橡树），后因商标问题改名 Java。'
     },
     {
-      "year": 2004,
-      "version": "Java 5",
-      "title": "泛型与注解",
-      "desc": "引入泛型、注解、增强 for 循环、自动装箱。"
+      year: 1995,
+      version: 'Java 1.0',
+      title: '跨平台承诺',
+      desc: 'Sun 正式发布 Java，依托 JVM 字节码实现"一次编写，处处运行"。GA 日期为 1996 年 1 月 23 日。'
     },
     {
-      "year": 2014,
-      "version": "Java 8",
-      "title": "函数式转向",
-      "desc": "引入 Lambda、Stream API、新的日期时间 API，是至今最广泛使用的版本。"
+      year: 2004,
+      version: 'Java 5',
+      title: '语言特性飞跃',
+      desc: '代号 Tiger，引入泛型、注解、枚举、增强 for 循环、自动装箱/拆箱、可变参数，是早期最重要的语言升级。'
     },
     {
-      "year": 2023,
-      "version": "Java 21",
-      "title": "虚拟线程",
-      "desc": "引入虚拟线程（协程），大幅提升并发能力。"
+      year: 2006,
+      version: 'Java 6',
+      title: '开源',
+      desc: 'Sun 宣布将 Java 开源，建立 OpenJDK 项目（GPL v2），为 Java 的长期发展奠定基础。'
+    },
+    {
+      year: 2011,
+      version: 'Java 7',
+      title: '实用性改进',
+      desc: '引入 try-with-resources、String switch、菱形运算符 <>、NIO.2 新文件 I/O。'
+    },
+    {
+      year: 2014,
+      version: 'Java 8 (LTS)',
+      title: '函数式转向',
+      desc: '引入 Lambda 表达式、Stream API、函数式接口、新的日期时间 API（java.time）。至今仍是使用最广泛的版本。'
+    },
+    {
+      year: 2017,
+      version: 'Java 9',
+      title: '模块化',
+      desc: '引入 JPMS 模块系统（Project Jigsaw）、JShell 交互式 REPL。此后 Oracle 改为每六个月发布一次。'
+    },
+    {
+      year: 2018,
+      version: 'Java 11 (LTS)',
+      title: '新 HTTP 客户端',
+      desc: '引入新的 HTTP Client、局部变量类型推断 var（Java 10 起）、移除 Java EE 与 CORBA 模块，确立 LTS 策略。'
+    },
+    {
+      year: 2021,
+      version: 'Java 17 (LTS)',
+      title: '现代语言特性',
+      desc: '引入 sealed classes（密封类）、record（记录类，Java 16 起）、switch 模式匹配等，是当前的长期支持版本。'
+    },
+    {
+      year: 2023,
+      version: 'Java 21 (LTS)',
+      title: '虚拟线程',
+      desc: '引入虚拟线程（Project Loom），大幅提升并发能力；另有结构化并发（预览）、switch 模式匹配正式化。'
+    },
+    {
+      year: 2025,
+      version: 'Java 25 (LTS)',
+      title: '持续演进',
+      desc: '进一步完善 Project Loom（虚拟线程）、Panama（外部函数接口）、Valhalla（值类型），强化高并发性能。'
     }
   ],
-  "influencedBy": [
-    "c",
-    "cpp",
-    "smalltalk"
-  ],
-  "influences": [
-    "c-sharp",
-    "kotlin",
-    "scala",
-    "javascript"
-  ],
-  "tutorials": []
+
+  influencedBy: ['cpp', 'smalltalk', 'objective-c'],
+  influences: ['csharp', 'kotlin', 'scala', 'javascript', 'groovy'],
+
+  tutorials: [
+    {
+      title: 'Java 入门：第一个程序',
+      level: '入门',
+      desc: '写一个 Hello World，理解类、main 方法与编译运行流程。',
+      code: `public class Hello {\n    public static void main(String[] args) {\n        System.out.println("Hello, LangRings!");\n    }\n}\n\n/* 编译运行：javac Hello.java && java Hello */`,
+      note: '类名必须与文件名一致；从 Java 11 起可直接 java Hello.java 单文件运行。'
+    },
+    {
+      title: 'Java 8 Stream API',
+      level: '中级',
+      desc: '用 Stream 以声明式风格处理集合，体验函数式编程的简洁。',
+      code: `import java.util.*;\nimport java.util.stream.*;\n\npublic class StreamDemo {\n    public static void main(String[] args) {\n        List<Integer> nums = Arrays.asList(1, 2, 3, 4, 5, 6);\n        int sum = nums.stream()\n                      .filter(n -> n % 2 == 0)\n                      .mapToInt(n -> n * n)\n                      .sum();\n        System.out.println(sum);  // 4 + 16 + 36 = 56\n    }\n}`,
+      note: 'Stream API 需要 Java 8+，配合 Lambda 表达式使用。'
+    },
+    {
+      title: 'Java 17 Record 记录类',
+      level: '进阶',
+      desc: '用 record 一行定义不可变数据载体，省去样板代码。',
+      code: `public record Point(int x, int y) {}\n\nclass Demo {\n    public static void main(String[] args) {\n        Point p = new Point(3, 4);\n        System.out.println(p);        // Point[x=3, y=4]\n        System.out.println(p.x());    // 3\n    }\n}\n\n/* 编译：javac --release 17 Demo.java */`,
+      note: 'record 自 Java 16 起正式可用，Java 17 中广泛使用。'
+    },
+    {
+      title: 'Java 21 虚拟线程',
+      level: '前沿',
+      desc: '用虚拟线程编写高并发程序，thread per request 不再是性能瓶颈。',
+      code: `import java.util.concurrent.*;\n\npublic class VirtualThreadDemo {\n    public static void main(String[] args) throws Exception {\n        try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {\n            for (int i = 0; i < 10_000; i++) {\n                executor.submit(() -> {\n                    Thread.sleep(1000);\n                    return null;\n                });\n            }\n        }  // 一万个任务，毫秒级创建\n    }\n}\n\n/* 编译：javac --release 21 VirtualThreadDemo.java */`,
+      note: '虚拟线程是 Java 21 的正式特性，需要 Java 21+。'
+    }
+  ]
 });
 
 /* --- javascript.js --- */
-/* JavaScript · 语言档案 */
+/* JavaScript · 语言档案（已校准）
+   依据：ECMA-262 各版本、MDN、ECMAScript 历史资料 */
 LANG_REGISTRY.push({
-  "id": "javascript",
-  "name": "JavaScript",
-  "zhName": "JavaScript",
-  "born": 1995,
-  "creator": "Brendan Eich",
-  "color": "#f7df1e",
-  "paradigm": "脚本 / 动态",
-  "tagline": "从网页小脚本到统治前后端。",
-  "flagship": false,
-  "rings": [
+  id: 'javascript',
+  name: 'JavaScript',
+  zhName: 'JavaScript',
+  born: 1995,
+  creator: 'Brendan Eich / Netscape',
+  color: '#f7df1e',
+  paradigm: '脚本 / 动态 / 多范式',
+  tagline: '从网页小脚本到统治前后端。',
+  flagship: false,
+
+  rings: [
     {
-      "year": 1995,
-      "version": "诞生",
-      "title": "10 天写出的语言",
-      "desc": "Brendan Eich 在网景用 10 天设计出 LiveScript，后改名 JavaScript。"
+      year: 1995,
+      version: '诞生',
+      title: '10 天写出的语言',
+      desc: 'Brendan Eich 在网景（Netscape）用 10 天设计出 LiveScript，后为借 Java 之势改名 JavaScript。最初只是浏览器的简单脚本语言。'
     },
     {
-      "year": 1997,
-      "version": "ECMAScript",
-      "title": "标准化",
-      "desc": "由 ECMA 国际标准化，形成 ECMAScript 规范。"
+      year: 1997,
+      version: 'ECMAScript 1.0',
+      title: '标准化',
+      desc: '网景将 JavaScript 提交给 ECMA，发布 ECMA-262 第一版，命名 ECMAScript。ECMAScript 是规格，JavaScript 是其实现。'
     },
     {
-      "year": 2015,
-      "version": "ES6 / ES2015",
-      "title": "现代 JavaScript",
-      "desc": "引入 let/const、箭头函数、class、模块、Promise，现代化程度大幅提升。"
+      year: 1999,
+      version: 'ES3',
+      title: '广泛通行',
+      desc: 'ECMAScript 3 发布，加入正则表达式、try/catch 异常处理，成为此后多年浏览器普遍支持的标准。'
     },
     {
-      "year": "2009s",
-      "version": "Node.js",
-      "title": "登上服务端",
-      "desc": "Node.js 让 JavaScript 走出浏览器，进入服务端与工具链。"
+      year: 2009,
+      version: 'ES5 + Node.js',
+      title: '务实革新与服务端',
+      desc: 'ES4 因过于激进而夭折，ES5 于 2009 年发布，引入严格模式、JSON、数组高阶方法。同年 Node.js 诞生，让 JS 走出浏览器。'
+    },
+    {
+      year: 2015,
+      version: 'ES6 / ES2015',
+      title: '划时代的更新',
+      desc: 'ECMAScript 2015 正式发布（2015 年 6 月），转向年度版本模式。引入 let/const、箭头函数、class、模块、模板字符串、解构赋值、Promise、Set/Map。'
+    },
+    {
+      year: 2017,
+      version: 'ES2017',
+      title: '异步编程',
+      desc: '引入 async/await，让异步代码写起来像同步代码，极大改善前端与 Node.js 的开发体验。'
+    },
+    {
+      year: 2020,
+      version: 'ES2020',
+      title: '现代语法补全',
+      desc: '引入可选链 ?.、空值合并 ??、BigInt、Promise.allSettled 等，进一步完善日常开发语法。'
+    },
+    {
+      year: 2020,
+      version: '生态统治',
+      title: '全栈霸主',
+      desc: '凭借 npm 生态、React/Vue 等框架与 TypeScript，JavaScript 成为覆盖前后端、桌面、移动端的主流语言。'
     }
   ],
-  "influencedBy": [
-    "c",
-    "lisp",
-    "java",
-    "python"
-  ],
-  "influences": [
-    "typescript",
-    "coffee-script"
-  ],
-  "tutorials": []
+
+  influencedBy: ['c', 'lisp', 'java', 'scheme'],
+  influences: ['typescript', 'coffee-script', 'dart'],
+
+  tutorials: [
+    {
+      title: 'JavaScript 入门：第一个程序',
+      level: '入门',
+      desc: '从变量、模板字符串到箭头函数，写一段会运行的代码。',
+      code: `const name = "LangRings";\nconsole.log(\`Hello, \${name}!\`);\n\n// 箭头函数\nconst greet = (who) => \`Hi, \${who}\`;\nconsole.log(greet("JS"));` ,
+      note: '用浏览器控制台或 Node.js 均可运行。'
+    },
+    {
+      title: 'ES6 解构与展开语法',
+      level: '中级',
+      desc: '用解构赋值与展开运算符写出简洁优雅的代码。',
+      code: `const user = { name: "Ann", age: 25, city: "Beijing" };\nconst { name, age } = user;          // 解构\nconst { city: location } = user;     // 重命名\n\nconst nums = [1, 2, 3];\nconst copy = [...nums, 4, 5];        // 展开\nconsole.log(name, age, location, copy);`,
+      note: '解构与展开是 ES6 特性，现代浏览器与 Node.js 均原生支持。'
+    },
+    {
+      title: 'async/await 异步编程',
+      level: '进阶',
+      desc: '用 async/await 优雅地处理异步任务，告别回调地狱。',
+      code: `function delay(ms) {\n    return new Promise(resolve => setTimeout(resolve, ms));\n}\n\nasync function run() {\n    console.log("开始");\n    await delay(1000);\n    console.log("1 秒后");\n    const data = await Promise.resolve(42);\n    console.log("结果:", data);\n}\nrun();`,
+      note: 'async/await 自 ES2017 引入，本质是 Promise 的语法糖。'
+    },
+    {
+      title: '可选链与空值合并',
+      level: '入门',
+      desc: '用 ?. 和 ?? 安全访问深层属性、设置默认值，避免运行时报错。',
+      code: `const user = { profile: { name: "Ann" } };\n\n// 可选链：属性不存在时返回 undefined 而非报错\nconsole.log(user?.profile?.name);   // "Ann"\nconsole.log(user?.address?.city);   // undefined\n\n// 空值合并：仅在 null/undefined 时用默认值\nconst count = user.count ?? 0;\nconsole.log(count);  // 0`,
+      note: '可选链 ?. 与空值合并 ?? 是 ES2020 特性。'
+    }
+  ]
 });
 
 /* --- lisp.js --- */
@@ -847,50 +1016,98 @@ LANG_REGISTRY.push({
 });
 
 /* --- rust.js --- */
-/* Rust · 语言档案 */
+/* Rust · 语言档案（已校准）
+   依据：Rust 官方发布史、Wikipedia、社区资料
+   注意：Rust 1.0 于 2015-05-15 发布；Edition 2018 对应 1.31，Edition 2021 对应 1.56 */
 LANG_REGISTRY.push({
-  "id": "rust",
-  "name": "Rust",
-  "zhName": "Rust",
-  "born": 2010,
-  "creator": "Mozilla",
-  "color": "#dea584",
-  "paradigm": "系统 / 内存安全",
-  "tagline": "不靠垃圾回收也能保证内存安全。",
-  "flagship": false,
-  "rings": [
+  id: 'rust',
+  name: 'Rust',
+  zhName: 'Rust',
+  born: 2010,
+  creator: 'Graydon Hoare / Mozilla',
+  color: '#dea584',
+  paradigm: '系统 / 内存安全',
+  tagline: '不靠垃圾回收也能保证内存安全。',
+  flagship: false,
+
+  rings: [
     {
-      "year": 2010,
-      "version": "诞生",
-      "title": "Graydon Hoare 的项目",
-      "desc": "最初为 Mozilla 的个人项目，目标是安全、并发、实用的系统语言。"
+      year: 2006,
+      version: '个人项目',
+      title: 'Graydon Hoare 的探索',
+      desc: 'Rust 最初是 Mozilla 员工 Graydon Hoare 的个人项目，目标是设计一门安全、并发、实用的系统语言。'
     },
     {
-      "year": 2015,
-      "version": "Rust 1.0",
-      "title": "第一个稳定版",
-      "desc": "发布 1.0，所有权系统、借用检查器成为其核心特色。"
+      year: 2009,
+      version: 'Mozilla 赞助',
+      title: '进入官方视野',
+      desc: 'Mozilla 开始赞助该项目，2010 年首次公开。编译器从 OCaml 重写为 Rust 自举（rustc），并以 LLVM 为后端。'
     },
     {
-      "year": 2021,
-      "version": "Rust 1.56",
-      "title": "Edition 2021",
-      "desc": "语言版本化机制成熟，生态持续壮大。"
+      year: 2015,
+      version: 'Rust 1.0',
+      title: '第一个稳定版',
+      desc: '2015 年 5 月 15 日发布 1.0，开启 Rust 2015 Edition。所有权系统、借用检查器成为核心特色，承诺向后兼容。'
     },
     {
-      "year": "2020s",
-      "version": "系统新宠",
-      "title": "重写基础设施",
-      "desc": "被 Linux 内核、Firefox、众多基础设施项目采用。"
+      year: 2018,
+      version: 'Edition 2018',
+      title: '生产力提升',
+      desc: '对应 Rust 1.31，引入模块系统改进（2018 idioms）、? 运算符完善、const fn 等，开启三年一次的 Edition 节奏。'
+    },
+    {
+      year: 2019,
+      version: 'Rust 1.39',
+      title: '异步编程',
+      desc: 'async/await 正式稳定，配合 Future 与 Tokio 等运行时，使 Rust 成为高性能异步服务的重要选择。'
+    },
+    {
+      year: 2021,
+      version: 'Edition 2021',
+      title: 'Rust 基金会',
+      desc: '对应 Rust 1.56，改进闭包捕获、数组 IntoIterator 语义；同年 Rust 基金会成立，成员含 AWS、Google、微软、华为等。'
+    },
+    {
+      year: 2024,
+      version: '进入 Linux 内核',
+      title: '系统级认可',
+      desc: 'Rust 正式进入 Linux 内核主线，微软宣布在 Windows/Azure 中用 Rust 重写部分 C/C++ 代码，成为系统编程的重要力量。'
     }
   ],
-  "influencedBy": [
-    "c",
-    "cpp",
-    "lisp"
-  ],
-  "influences": [],
-  "tutorials": []
+
+  influencedBy: ['c', 'cpp', 'ml', 'haskell'],
+  influences: [],
+
+  tutorials: [
+    {
+      title: 'Rust 入门：第一个程序',
+      level: '入门',
+      desc: '写 Hello World，理解 Cargo 项目结构与编译运行。',
+      code: `fn main() {\n    println!("Hello, LangRings!");\n}\n\n/* cargo new hello && cd hello && cargo run */`,
+      note: 'Cargo 是 Rust 的包管理器与构建工具，cargo new 可快速创建项目。'
+    },
+    {
+      title: '所有权：Rust 的核心',
+      level: '进阶',
+      desc: '理解所有权三原则——每个值有且仅有一个所有者，离开作用域自动释放。',
+      code: `fn main() {\n    let s1 = String::from("hello");\n    let s2 = s1;  // s1 的所有权移动给 s2，s1 失效\n    println!("{}", s2);\n    // println!("{}", s1);  // 编译错误：s1 已被移动\n\n    let s3 = s2.clone();  // 深拷贝，s2 仍可用\n    println!("{} {} ", s2, s3);\n}`,
+      note: '所有权在编译期检查，无需 GC 也不会出现悬垂指针或双重释放。'
+    },
+    {
+      title: '借用与引用',
+      level: '进阶',
+      desc: '用不可变借用与可变借用共享数据，编译器保证无数据竞争。',
+      code: `fn main() {\n    let mut s = String::from("hello");\n    let len = calculate_length(&s);  // 不可变借用\n    println!("'{}' 长度 {}", s, len);\n\n    change(&mut s);                  // 可变借用\n    println!("{}", s);\n}\n\nfn calculate_length(s: &String) -> usize { s.len() }\nfn change(s: &mut String) { s.push_str(", world"); }`,
+      note: '同一时刻只能有一个可变借用，或多个不可变借用，二者不可同时存在。'
+    },
+    {
+      title: 'async/await 异步编程',
+      level: '高级',
+      desc: '用 async 函数编写高性能异步代码，配合 Tokio 运行时。',
+      code: `use std::time::Duration;\nuse tokio::time::sleep;\n\nasync fn greet(name: &str) {\n    sleep(Duration::from_millis(100)).await;\n    println!("Hello, {}!", name);\n}\n\n#[tokio::main]\nasync fn main() {\n    let t1 = greet("LangRings");\n    let t2 = greet("Rust");\n    tokio::join!(t1, t2);\n}\n\n/* 需在 Cargo.toml 中添加 tokio 依赖 */`,
+      note: 'async/await 自 Rust 1.39 稳定，需配合异步运行时（如 Tokio）。'
+    }
+  ]
 });
 
 /* --- swift.js --- */
