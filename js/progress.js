@@ -231,7 +231,10 @@
         <div class="de-icon">✎</div>
         <div class="de-title">还没有学习记录</div>
         <div class="de-hint">打开任意一门语言的教程，勾选「✓」完成章节，进度会自动保存在这里。</div>
+        <button class="de-import" id="de-import">导入学习数据</button>
+        <input type="file" id="de-file" accept="application/json,.json" class="hidden" />
       </div>`;
+      bindImportOnly(document.getElementById('de-import'), document.getElementById('de-file'), entities);
       return;
     }
 
@@ -259,18 +262,95 @@
         <div class="ds-item"><div class="ds-num">${started.length}</div><div class="ds-label">正在学习</div></div>
         <div class="ds-item"><div class="ds-num">${totalDone}</div><div class="ds-label">完成章节</div></div>
         <div class="ds-item"><div class="ds-num">${totalMastered}</div><div class="ds-label">掌握要点</div></div>
-        <button class="ds-reset" id="ds-reset" title="清空所有学习数据">清空记录</button>
+        <div class="ds-actions">
+          <button class="ds-btn" id="ds-export" title="导出学习数据为 JSON 文件">导出</button>
+          <button class="ds-btn" id="ds-import" title="从 JSON 文件导入学习数据">导入</button>
+          <button class="ds-btn danger" id="ds-reset" title="清空所有学习数据">清空</button>
+          <input type="file" id="ds-file" accept="application/json,.json" class="hidden" />
+        </div>
       </div>
       <div class="dash-cards">${cards}</div>`;
 
     const reset = document.getElementById('ds-reset');
     if (reset) reset.addEventListener('click', () => {
       if (confirm('确定清空所有学习进度、笔记和自测记录吗？此操作不可撤销。')) {
-        [NS + 'progress', NS + 'notes', NS + 'last'].forEach(k => {
-          try { localStorage.removeItem(k); } catch (e) {}
-        });
+        clearAll();
         renderDashboard(entities);
       }
+    });
+
+    // 导出：把三个命名空间的数据打包下载
+    const expBtn = document.getElementById('ds-export');
+    if (expBtn) expBtn.addEventListener('click', () => {
+      const payload = {
+        app: 'LangRings', version: 1, exportedAt: new Date().toISOString(),
+        progress: getProgress(), notes: getNotes(), last: getLast()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'langrings-learning-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    // 导入：校验结构后合并写入
+    const impBtn = document.getElementById('ds-import');
+    const fileInput = document.getElementById('ds-file');
+    bindImportOnly(impBtn, fileInput, entities);
+  }
+
+  /** 绑定文件导入（主仪表盘与空状态共用） */
+  function bindImportOnly(btn, fileInput, entities) {
+    if (!btn || !fileInput) return;
+    btn.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (!data || typeof data !== 'object') throw new Error('格式错误');
+          const mode = confirm('点「确定」合并导入（保留现有记录），点「取消」覆盖全部现有记录。') ? 'merge' : 'replace';
+          if (data.progress && typeof data.progress === 'object') {
+            save('progress', mode === 'merge' ? deepMerge(getProgress(), data.progress) : data.progress);
+          }
+          if (data.notes && typeof data.notes === 'object') {
+            save('notes', mode === 'merge' ? deepMerge(getNotes(), data.notes) : data.notes);
+          }
+          if (data.last && typeof data.last === 'object') {
+            save('last', mode === 'merge' ? Object.assign(getLast(), data.last) : data.last);
+          }
+          alert('学习数据导入成功！');
+          renderDashboard(entities);
+        } catch (e) {
+          alert('导入失败：文件不是有效的 LangRings 学习数据。');
+        }
+        fileInput.value = '';
+      };
+      reader.readAsText(file);
+    });
+  }
+
+  function deepMerge(base, extra) {
+    Object.keys(extra).forEach(k => {
+      if (extra[k] && typeof extra[k] === 'object' && !Array.isArray(extra[k])) {
+        if (!base[k] || typeof base[k] !== 'object') base[k] = {};
+        deepMerge(base[k], extra[k]);
+      } else {
+        base[k] = extra[k];
+      }
+    });
+    return base;
+  }
+
+  function clearAll() {
+    [NS + 'progress', NS + 'notes', NS + 'last'].forEach(k => {
+      try { localStorage.removeItem(k); } catch (e) {}
     });
   }
 

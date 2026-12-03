@@ -52,7 +52,7 @@ function renderTutorials(tutorials, lang) {
         <div class="code-bar"><span class="code-lang">${esc(lang.name)} · ${esc(ch.codeCaption || '示例')}</span>
           <button class="copy-btn" data-code="ch-code-${i}">复制</button>
         </div>
-        <pre class="code-block"><code id="ch-code-${i}">${esc(ch.code)}</code></pre>
+        <pre class="code-block"><code id="ch-code-${i}">${typeof LRHighlight !== 'undefined' ? LRHighlight.highlight(ch.code, lang.id) : esc(ch.code)}</code></pre>
       </div>` : '';
       const points = (ch.keyPoints || []).length ? `<div class="key-points">
         <div class="kp-title">本章要点</div>
@@ -102,7 +102,7 @@ function renderTutorials(tutorials, lang) {
           <div class="code-bar"><span class="code-lang">${esc(lang.name)}</span>
             <button class="copy-btn" data-code="tut-code-${i}">复制</button>
           </div>
-          <pre class="code-block"><code id="tut-code-${i}">${esc(t.code)}</code></pre>
+          <pre class="code-block"><code id="tut-code-${i}">${typeof LRHighlight !== 'undefined' ? LRHighlight.highlight(t.code, lang.id) : esc(t.code)}</code></pre>
         </div>` : ''}
         ${t.note ? `<p class="tut-note">💡 ${t.note}</p>` : ''}
       </article>

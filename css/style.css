@@ -747,6 +747,13 @@ body::before {
   tab-size: 4;
 }
 .code-block code { font-family: inherit; }
+/* 轻量语法高亮 token */
+.tok-comment { color: #6a737d; font-style: italic; }
+.tok-string  { color: #a5d6a7; }
+.tok-number  { color: #f0b87a; }
+.tok-keyword { color: #ff7b9c; }
+.tok-type    { color: #79c0ff; }
+.tok-func    { color: #d2a8ff; }
 .tut-note {
   margin-top: 14px;
   font-size: 12.5px;
@@ -1159,6 +1166,19 @@ body::before {
   padding: 2px 9px;
   border-radius: 20px;
 }
+.decade-bar {
+  display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 16px;
+}
+.decade-btn {
+  font-family: var(--font); font-size: 12px; cursor: pointer;
+  background: var(--surface); color: var(--text-dim);
+  border: 1px solid var(--border); border-radius: 20px;
+  padding: 5px 12px; transition: all 0.15s;
+}
+.decade-btn span { font-family: var(--mono); font-size: 11px; opacity: 0.7; margin-left: 3px; }
+.decade-btn:hover { color: var(--text); border-color: var(--accent); }
+.decade-btn.active { background: var(--accent); color: #1a1410; border-color: var(--accent); font-weight: 700; }
+
 .timeline-canvas {
   background: var(--bg-soft);
   border: 1px solid var(--border);
@@ -1304,12 +1324,21 @@ body::before {
 .ds-item { display: flex; flex-direction: column; }
 .ds-num { font-size: 26px; font-weight: 700; color: var(--accent); font-family: var(--mono); }
 .ds-label { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
-.ds-reset {
-  margin-left: auto; font-family: var(--font); font-size: 12px;
-  background: transparent; color: var(--text-faint); cursor: pointer;
-  border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px;
+.ds-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.ds-btn {
+  font-family: var(--font); font-size: 12px; cursor: pointer;
+  background: var(--surface); color: var(--text-dim);
+  border: 1px solid var(--border); padding: 6px 13px; border-radius: 6px;
+  transition: all 0.15s;
 }
-.ds-reset:hover { color: #f85149; border-color: #f85149; }
+.ds-btn:hover { color: var(--accent); border-color: var(--accent); }
+.ds-btn.danger:hover { color: #f85149; border-color: #f85149; }
+.de-import {
+  margin-top: 16px; font-family: var(--font); font-size: 12.5px; cursor: pointer;
+  background: var(--accent); color: #1a1410; font-weight: 600;
+  border: 0; padding: 8px 18px; border-radius: 7px;
+}
+.de-import:hover { filter: brightness(1.1); }
 .dash-cards {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 14px; margin-bottom: 76px;

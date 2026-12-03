@@ -90,14 +90,55 @@ function esc(s) {
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+let activeDecade = null; // 当前选中的年代（如 1950），null=全部
+
 /** 渲染时间轴视图（复用首页的筛选结果） */
 function renderTimeline(list) {
   const svgMount = document.getElementById('timeline-svg');
   const countEl = document.getElementById('timeline-count');
+  const bar = document.getElementById('decade-bar');
   if (!svgMount) return;
-  const sorted = [...list].sort((a, b) => (parseYear(a.born) || 0) - (parseYear(b.born) || 0));
-  svgMount.innerHTML = timelineSvg(sorted) || '<div class="tl-empty">没有匹配的实体</div>';
-  if (countEl) countEl.textContent = `${sorted.length} 个实体 · 1947 — 至今`;
+
+  // 统计每个十年诞生的实体数
+  const buckets = {};
+  list.forEach(e => {
+    const y = parseYear(e.born);
+    if (!isNaN(y)) {
+      const d = Math.floor(y / 10) * 10;
+      buckets[d] = (buckets[d] || 0) + 1;
+    }
+  });
+  const decades = Object.keys(buckets).map(Number).sort((a, b) => a - b);
+
+  // 若当前选中的年代已无实体，重置为全部
+  if (activeDecade !== null && !buckets[activeDecade]) activeDecade = null;
+
+  // 渲染年代筛选按钮
+  if (bar) {
+    let html = `<button class="decade-btn ${activeDecade === null ? 'active' : ''}" data-decade="">全部 <span>${list.length}</span></button>`;
+    decades.forEach(d => {
+      html += `<button class="decade-btn ${activeDecade === d ? 'active' : ''}" data-decade="${d}">${d}s <span>${buckets[d]}</span></button>`;
+    });
+    bar.innerHTML = html;
+    bar.querySelectorAll('.decade-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const v = btn.dataset.decade;
+        activeDecade = v === '' ? null : parseInt(v, 10);
+        renderTimeline(list); // 重绘会按新的 activeDecade 重建按钮与 active 状态
+      });
+    });
+  }
+
+  const shown = activeDecade === null ? list : list.filter(e => {
+    const y = parseYear(e.born);
+    return !isNaN(y) && Math.floor(y / 10) * 10 === activeDecade;
+  });
+  const sorted = [...shown].sort((a, b) => (parseYear(a.born) || 0) - (parseYear(b.born) || 0));
+  svgMount.innerHTML = timelineSvg(sorted) || '<div class="tl-empty">该年代没有匹配的实体</div>';
+  if (countEl) {
+    const extra = activeDecade !== null ? ` · 筛选 ${activeDecade}s` : '';
+    countEl.textContent = `${sorted.length} 个实体 · 1947 — 至今${extra}`;
+  }
   bindTimelineTips(svgMount);
 }
 

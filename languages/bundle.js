@@ -1505,6 +1505,511 @@ LANG_REGISTRY.push({
   ]
 });
 
+/* --- languages/clojure.js --- */
+/* Clojure · 语言档案（已校准）
+   依据：Clojure 官方历史、Rich Hickey 的发布公告与 ClojureScript 项目资料
+   关键事实：2007 年 Rich Hickey 发布；2009 年 1.0；2012 年 core.async；
+   2014 年 ClojureScript；2021 年 1.10 / 1.11。*/
+LANG_REGISTRY.push({
+  id: "clojure",
+  name: "Clojure",
+  zhName: "Clojure 语言",
+  born: 2007,
+  creator: "Rich Hickey",
+  color: "#63b132",
+  paradigm: "函数式 / Lisp / JVM / 不可变",
+  tagline: "运行在 JVM 上的现代 Lisp，以不可变数据与函数式组合为核心，把并发编程重新变得简单可控。",
+  flagship: false,
+
+  rings: [
+    {
+      year: 2007,
+      version: "首次发布",
+      title: "现代 Lisp 登场",
+      desc: "Rich Hickey 发布 Clojure，运行在 JVM 上，强调不可变数据、函数式编程与软件事务内存，为 Lisp 注入现代工程理念。"
+    },
+    {
+      year: 2009,
+      version: "Clojure 1.0",
+      title: "第一个稳定版",
+      desc: "Clojure 1.0 发布，确立了核心语法、持久数据结构与并发模型，语言的基本形态从此稳定下来。"
+    },
+    {
+      year: 2011,
+      version: "1.2 / 1.3",
+      title: "协议与记录",
+      desc: "Clojure 引入 protocols 与 records，提供高效的多态机制，同时改进数值类型与性能，工程能力显著增强。"
+    },
+    {
+      year: 2012,
+      version: "core.async",
+      title: "异步并发",
+      desc: "core.async 库发布，借鉴 CSP 思想，用通道与 go 宏把异步流程写成看似同步的代码，并发表达更直观。"
+    },
+    {
+      year: 2014,
+      version: "ClojureScript",
+      title: "走向浏览器",
+      desc: "ClojureScript 走向成熟，把 Clojure 编译成 JavaScript，让开发者能用同一套语言编写前端与后端应用。"
+    },
+    {
+      year: 2018,
+      version: "1.9 / spec",
+      title: "规格描述",
+      desc: "Clojure 1.9 带来 spec 库，用声明式的方式描述数据结构与函数契约，支持校验、生成测试数据与文档。"
+    },
+    {
+      year: 2021,
+      version: "1.10 / 1.11",
+      title: "持续完善",
+      desc: "Clojure 1.10 与 1.11 改进错误信息、预条件与数据阅读器，增强交互体验与开发效率，生态保持活跃。"
+    }
+  ],
+
+  influencedBy: ["lisp", "scheme", "java", "haskell"],
+  influences: ["scala", "kotlin"],
+
+  tutorials: [
+    {
+      id: "clojure-zero",
+      title: "Clojure 零基础完整教程",
+      desc: "从第一个括号表达式到函数式集合处理、不可变数据、解构、宏与并发，循序渐进掌握这门 JVM 上的现代 Lisp。",
+      level: "系统课程",
+      chapters: [
+        {
+          title: "第 1 章 · 认识 Clojure",
+          body: [
+            "Clojure 由 Rich Hickey 于 2007 年发布，是一门运行在 JVM 上的现代 Lisp。它继承了 Lisp 简洁统一的语法与强大的宏系统，同时结合了函数式编程与 Java 生态。",
+            "Clojure 的核心理念是简单与可控：数据默认不可变，状态变化被显式表达，函数尽量没有副作用。这些设计让并发程序更容易推理，也让代码更容易测试与组合。",
+            "2012 年的 core.async 与 2014 年成熟的 ClojureScript 扩展了它的版图，让同一门语言可以覆盖服务端、浏览器与数据处理等多种场景。"
+          ],
+          keyPoints: [
+            "2007 年由 Rich Hickey 发布，运行在 JVM 上。",
+            "继承 Lisp 语法与宏，强调函数式与不可变数据。",
+            "不可变与显式状态管理让并发更易推理。",
+            "core.async 与 ClojureScript 拓展了应用场景。"
+          ]
+        },
+        {
+          title: "第 2 章 · 环境与第一个程序",
+          body: [
+            "学习 Clojure 最方便的方式是安装 Clojure CLI 工具，安装后用 clj 命令启动 REPL。REPL 即交互式解释器，可以立刻输入表达式并看到结果，是学习 Lisp 的最佳伙伴。",
+            "Clojure 代码以 .clj 为扩展名，由一个个表达式组成。表达式用括号包围，采用前缀写法：操作符在前，参数在后。例如加法写成括号里先写加号再写两个数字。",
+            "运行脚本用 clj 文件名，也可以把代码粘贴进 REPL 逐行执行。println 用来输出，注释用分号开头。所有表达式都有返回值，这是 Lisp 的一个重要特征。"
+          ],
+          code: `; 在 REPL 中逐行输入并观察结果
+(+ 1 2)
+(* 3 4)
+
+(println "Hello, LangRings!")
+(println "1 + 2 =" (+ 1 2))
+
+; 一行多个表达式用 progn 包起来
+(progn
+  (println "第一行")
+  (println "第二行"))`,
+          codeCaption: "REPL 中的第一个表达式与 println",
+          keyPoints: [
+            "用 clj 命令启动 REPL，边写边看结果。",
+            "Clojure 采用前缀表达式，操作符写在括号最前。",
+            "源文件扩展名是 .clj，注释以分号开头。",
+            "所有表达式都有返回值，println 返回 nil。"
+          ]
+        },
+        {
+          title: "第 3 章 · 基本类型与字面量",
+          body: [
+            "Clojure 的基本类型包括整数、浮点数、字符串、布尔值与字符。字符串用双引号，字符用反斜杠加字母表示。关键字以冒号开头，是不可变的标识符，常用作映射的键。",
+            "符号也是一种基本类型，用来表示变量名或函数名。nil 表示空值，在条件判断中视为假，其余所有值都为真，包括零与空字符串。理解这一点能避开许多判断误区。",
+            "用 class 或 type 函数可以查看值的类型。Clojure 的整数支持任意精度，需要精确计算时可以使用大整数后缀，避免溢出问题。"
+          ],
+          code: `(println 42)
+(println 3.14159)
+(println "你好，Clojure")
+(println true)
+(println :name)
+(println 'symbol)
+
+(println (class 42))
+(println (type "hello"))
+(println (nil? nil))
+(println (boolean 0))`,
+          codeCaption: "数字、字符串、关键字与符号",
+          keyPoints: [
+            "关键字以冒号开头，常用作映射的键。",
+            "符号表示变量或函数名，引用符号需要加单引号。",
+            "nil 在条件中是假，零与空字符串都为真。",
+            "用 class 或 type 查看值的类型。"
+          ]
+        },
+        {
+          title: "第 4 章 · 函数与 defn",
+          body: [
+            "定义函数使用 defn，后面依次是函数名、参数向量与函数体。函数体可以有多个表达式，最后一个表达式的值作为返回值，Clojure 没有显式的 return 语句。",
+            "函数可以接受可变参数，用 & 符号收集剩余参数为序列。还可以给参数加前置条件，用冒号 pre 加映射来声明约束，帮助尽早发现错误。",
+            "def 用来定义全局绑定，defn 本质上是 def 加 fn 的语法糖。匿名函数用 fn 定义，也可以用井号加括号的简写形式，其中百分号代表参数。"
+          ],
+          code: `(defn square [x]
+  (* x x))
+
+(defn greet [name]
+  (str "你好，" name "！"))
+
+(defn sum-all [& nums]
+  (reduce + nums))
+
+(println (square 5))
+(println (greet "Clojure"))
+(println (sum-all 1 2 3 4))
+
+(println ((fn [x] (* x 3)) 7))
+(println (#(* % %) 6))`,
+          codeCaption: "defn、可变参数与匿名函数",
+          keyPoints: [
+            "defn 定义函数，最后一个表达式作为返回值。",
+            "用 & 收集可变参数为序列。",
+            "fn 定义匿名函数，井号加括号是简写形式。",
+            "str 函数把多个值拼接成字符串。"
+          ]
+        },
+        {
+          title: "第 5 章 · 运算符与表达式",
+          body: [
+            "Clojure 的算术运算采用前缀形式，运算符可以接受任意多个参数。加法、减法、乘法与除法都是普通的在函数，因此可以作为参数传递，也可以被高阶函数组合。",
+            "除法对整数会返回精确分数，想要浮点数可以用 float 转换，或在数字后加小数点。取余用 mod 或 rem，两者对负数的处理略有差别。",
+            "比较运算同样支持链式写法，例如判断三个数递增只需把小于号放在最前面。逻辑运算用 and 与 or，它们返回参与运算的值而不是单纯的布尔值。"
+          ],
+          code: `(println (+ 1 2 3 4))
+(println (- 10 3 2))
+(println (* 2 3 4))
+(println (/ 7 2))
+(println (float (/ 7 2)))
+(println (mod 7 3))
+(println (< 1 2 3))
+(println (= 1 1 1))
+(println (and true 42))
+(println (or nil "默认值"))`,
+          codeCaption: "前缀算术、精确分数与链式比较",
+          keyPoints: [
+            "运算符是函数，采用前缀写法且支持多参数。",
+            "整数相除返回精确分数，float 可转成浮点数。",
+            "比较运算符支持链式调用。",
+            "and 与 or 返回实际参与运算的值。"
+          ]
+        },
+        {
+          title: "第 6 章 · 条件与判断",
+          body: [
+            "if 是最基本的条件表达式，写法是括号里先写 if，再写条件、真分支与可选的假分支。Clojure 的 if 是表达式，会返回分支的值，因此可以直接嵌入其他表达式。",
+            "when 适合只有真分支的场景，它会把多个表达式隐式包在 do 里。cond 用于多分支判断，写作条件与结果成对出现，最后用冒号 else 兜底。",
+            "case 适合对常量做离散匹配，条件分支由常量值组成。if-not、when-not 与 if-let、when-let 则分别提供取反和绑定后判断的便利。"
+          ],
+          code: `(defn grade [score]
+  (cond
+    (>= score 90) "优秀"
+    (>= score 60) "及格"
+    :else "不及格"))
+
+(println (grade 85))
+(println (grade 95))
+
+(when true
+  (println "when 的真分支")
+  (println "可以写多个表达式"))
+
+(defn classify [x]
+  (case x
+    :a "第一个"
+    :b "第二个"
+    "其他"))
+(println (classify :b))
+
+(println (if-let [v (some #(when (> % 3) %) [1 2 4])]
+          v
+          "没有找到"))`,
+          codeCaption: "if、cond、when 与 case",
+          keyPoints: [
+            "if 是表达式，返回分支的值。",
+            "when 把多个表达式隐式包进 do。",
+            "cond 用条件与结果成对描述多分支。",
+            "case 适合常量值的离散匹配。"
+          ]
+        },
+        {
+          title: "第 7 章 · 局部绑定与循环",
+          body: [
+            "let 用来创建局部绑定，写法是 let 后跟一个向量，向量里交替出现名称与表达式。绑定在整个 let 体内有效，名字不能重复，这有助于避免遮蔽带来的混乱。",
+            "Clojure 没有传统意义上的可变循环变量，重复执行通常依靠 loop 与 recur。recur 会重新绑定循环变量并跳回 loop 开头，编译器要求它出现在尾部位置。",
+            "doseq 用于遍历序列并产生副作用，dotimes 执行固定次数。大多数情况下，map、filter 与 reduce 这样的序列函数比显式循环更符合 Clojure 的风格。"
+          ],
+          code: `(let [x 10
+             y 20]
+  (println (+ x y)))
+
+(println (loop [i 1 acc 0]
+           (if (> i 10)
+             acc
+             (recur (inc i) (+ acc i)))))
+
+(doseq [i (range 5)]
+  (println "第" i "次"))
+
+(dotimes [i 3]
+  (println "dotimes:" i))
+
+(println (reduce + (range 1 11)))`,
+          codeCaption: "let、loop/recur 与 doseq",
+          keyPoints: [
+            "let 创建不可变的局部绑定。",
+            "loop 与 recur 实现尾递归式循环。",
+            "recur 必须出现在尾部位置。",
+            "优先使用序列函数而非显式循环。"
+          ]
+        },
+        {
+          title: "第 8 章 · 集合：向量、列表、映射与集合",
+          body: [
+            "向量用方括号表示，支持按下标快速访问，是最常用的序列类型。列表用括号表示，通常用于函数调用与宏展开，取头尾用 first 与 rest。",
+            "映射用花括号表示，存储键值对，关键字作键时可以用关键字当函数取值。集合也用花括号但带井号前缀，元素唯一且不保证顺序。映射与集合是组织结构化数据的常用工具。",
+            "这些集合默认都是不可变的，类似操作会返回新的集合而非修改原对象。conj 添加元素、assoc 关联键值、dissoc 移除键、get 取值，是日常最常用的操作。"
+          ],
+          code: `(def v [1 2 3])
+(def l '(1 2 3))
+(def m {:name "Clojure" :born 2007})
+(def s #{1 2 3})
+
+(println (nth v 0))
+(println (first l))
+(println (:name m))
+(println (get m :born))
+(println (contains? s 2))
+
+(println (conj v 4))
+(println (assoc m :creator "Rich Hickey"))
+(println (dissoc m :born))
+(println (count v))`,
+          codeCaption: "四种核心集合与常用操作",
+          keyPoints: [
+            "向量用方括号，列表用括号，映射用花括号。",
+            "集合用井号加花括号，元素唯一。",
+            "集合不可变，操作返回新值而非修改原值。",
+            "关键字可作函数从映射中取值。"
+          ]
+        },
+        {
+          title: "第 9 章 · 序列处理",
+          body: [
+            "序列库是 Clojure 最强大的部分之一。map 对每个元素应用函数，filter 保留满足条件的元素，remove 则相反，take 与 drop 从序列头尾截取。",
+            "reduce 把序列归约为单个值，可以带初始值。这些函数都返回惰性序列，只有在真正需要结果时才计算，因此可以写出流水线式的数据处理代码。",
+            "线程宏把嵌套调用改写成线性流程：箭头宏把值作为第一个参数传递，双箭头宏把值插入到最后一个参数位置。它们极大提升了多层变换的可读性。"
+          ],
+          code: `(println (map inc [1 2 3]))
+(println (filter odd? (range 10)))
+(println (remove odd? [1 2 3 4]))
+(println (take 5 (range)))
+(println (reduce + 0 (range 1 11)))
+
+(def data [{:name "A" :score 80}
+           {:name "B" :score 95}
+           {:name "C" :score 70}])
+
+(println (->> data
+              (filter #(>= (:score %) 75))
+              (map :name)
+              (vec)))
+
+(println (-> [1 2 3]
+             (conj 4)
+             (map inc)
+             vec))`,
+          codeCaption: "map/filter/reduce 与线程宏",
+          keyPoints: [
+            "map、filter、reduce 是序列处理三件套。",
+            "惰性序列只在需要时计算，支持流水线组合。",
+            "单箭头把值作为第一个参数传入。",
+            "双箭头把值插入到最后一个参数位置。"
+          ]
+        },
+        {
+          title: "第 10 章 · 不可变数据与持久结构",
+          body: [
+            "Clojure 的集合默认不可变，看似修改的操作其实返回新集合。这并非简单复制，底层使用持久化数据结构，新旧版本共享大部分结构，因此效率很高。",
+            "不可变性带来巨大好处：值可以安全地在线程间共享，函数没有隐藏的状态副作用，缓存与撤销也变得容易。eq 比较的是结构内容，而不是对象地址。",
+            "如果确实需要可变状态，可以使用 atom、ref 或 volatile。它们把变化显式隔离出来，让程序中哪些部分会变化一目了然，这是 Clojure 管理状态的基本思路。"
+          ],
+          code: `(def a [1 2 3])
+(def b (conj a 4))
+(println "a =" a)
+(println "b =" b)
+(println (identical? a b))
+(println (= a [1 2 3]))
+
+(def m {:x 1})
+(def m2 (assoc m :y 2))
+(println m)
+(println m2)
+
+(def counter (atom 0))
+(swap! counter inc)
+(swap! counter + 5)
+(println @counter)`,
+          codeCaption: "持久数据结构与 atom 可变引用",
+          keyPoints: [
+            "集合不可变，操作返回共享结构的新版本。",
+            "持久化数据结构避免整体复制，性能良好。",
+            "不可变值天然线程安全，便于推理与测试。",
+            "需要可变状态时使用 atom 并显式修改。"
+          ]
+        },
+        {
+          title: "第 11 章 · 解构",
+          body: [
+            "解构让代码可以从集合中优雅地取出需要的部分。向量解构用方括号按顺序绑定元素，映射解构用花括号按键名绑定值，还能用冒号 keys 一次绑定多个键。",
+            "函数参数也支持解构，这让函数签名本身就能说明期望的数据结构。剩余参数用 & 配合变量名接收，默认绑定用冒号 or 指定缺省值，键名与局部变量可以一一对应。",
+            "嵌套解构可以处理层级数据，把深层字段直接绑定为局部名字。解构是 Clojure 提升代码可读性的重要工具，用好了能大幅减少样板代码。"
+          ],
+          code: `(let [[a b & rest] [1 2 3 4]]
+  (println a b rest))
+
+(defn greet [{:keys [name age]}]
+  (str "你好，" name "，今年" age "岁"))
+(println (greet {:name "小明" :age 20}))
+
+(let [{:keys [x y] :or {y 10}} {:x 5}]
+  (println x y))
+
+(defn describe [[first-name last-name]]
+  (str first-name "·" last-name))
+(println (describe ["张" "三"]))`,
+          codeCaption: "向量解构、映射解构与参数解构",
+          keyPoints: [
+            "向量解构按顺序绑定，可用 & 接收剩余元素。",
+            "映射解构用冒号 keys 批量绑定键。",
+            "冒号 or 为缺失的键提供默认值。",
+            "函数参数支持解构，使签名更清晰。"
+          ]
+        },
+        {
+          title: "第 12 章 · 命名空间与组织代码",
+          body: [
+            "命名空间用 ns 声明，是组织 Clojure 代码的基本单位。通常每个文件对应一个命名空间，文件名把点号换成路径分隔符，便于工具定位。",
+            "require 用来加载其他命名空间，可以加别名方便调用。use 会把符号直接引入当前命名空间，但由于可能造成名字冲突，现代 Clojure 更推荐 require 加别名。",
+            "冒号 refer 可以选择性引入特定符号，冒号 only 则限定范围。命名空间的变量是全局绑定，但通过私有标记与合理拆分，仍然可以保持良好的模块边界。"
+          ],
+          code: `(ns langrings.demo
+  (:require [clojure.string :as str]))
+
+(println (str/upper-case "hello"))
+(println (str/join "," ["a" "b" "c"]))
+(println (str/split "a,b,c" #","))
+(println (str/trim "  空格  "))
+
+(ns-publics 'langrings.demo)
+(println (find-ns 'clojure.string))`,
+          codeCaption: "ns、require 别名与 clojure.string",
+          keyPoints: [
+            "ns 声明命名空间，通常一文件一名。",
+            "require 加载命名空间，as 指定别名。",
+            "现代 Clojure 推荐 require 加别名而非 use。",
+            "clojure.string 提供常用字符串函数。"
+          ]
+        },
+        {
+          title: "第 13 章 · 宏",
+          body: [
+            "宏是 Clojure 最具特色的能力，它在编译期接收代码并返回新的代码。由于代码本身就是数据结构，宏可以对代码做变换，这是普通函数做不到的。",
+            "定义宏使用 defmacro。宏体内常用反引号生成代码模板，用波浪号插入求值的表达式，波浪号加艾特符号则把序列展开到模板中。",
+            "线程宏、when、doseq 等许多核心语法其实是宏。编写宏要克制：能用函数解决的就不要写宏，宏主要用于引入新语法或消除重复样板。"
+          ],
+          code: `(defmacro unless [test & body]
+  \`(if (not ~test)
+     (do ~@body)))
+
+(println (unless false (println "条件为假，执行这里")))
+(println (unless true (println "不会执行")))
+
+(defmacro my-when [test & body]
+  \`(if ~test
+     (do ~@body)
+     nil))
+
+(println (my-when true 1 2 3))
+(println (macroexpand '(unless false (println "hi"))))`,
+          codeCaption: "defmacro、语法引用与宏展开",
+          keyPoints: [
+            "宏在编译期变换代码，接收的是代码数据。",
+            "defmacro 定义宏，反引号生成代码模板。",
+            "波浪号插入求值结果，波浪号加艾特展开序列。",
+            "能用函数解决就不要写宏。"
+          ]
+        },
+        {
+          title: "第 14 章 · 并发与状态",
+          body: [
+            "Clojure 的并发模型建立在不可变值之上。atom 提供独立的、同步更新的可变引用，swap! 用函数计算新值，compare-and-set 保证多线程下的原子性。",
+            "ref 配合 dosync 与 alter 实现软件事务内存，把多个引用的一致性修改放在一个事务里，冲突时自动重试。agent 则适合异步的独立状态更新。",
+            "future 把任务放到线程池异步执行，解引用时等待结果。core.async 用通道与 go 宏实现 CSP 风格的并发，让异步流程写起来像同步代码。"
+          ],
+          code: `(def counter (atom 0))
+(dotimes [_ 100]
+  (swap! counter inc))
+(println "计数：" @counter)
+
+(def account (ref 100))
+(dosync
+  (alter account + 50)
+  (alter account - 20))
+(println "余额：" @account)
+
+(def task (future
+            (Thread/sleep 50)
+            (+ 1 2)))
+(println "异步结果：" @task)
+
+(println "比较并设置：" (compare-and-set! counter 100 200))
+(println "最终值：" @counter)`,
+          codeCaption: "atom、ref 事务、future 与原子更新",
+          keyPoints: [
+            "atom 用 swap! 做原子的函数式更新。",
+            "ref 与 dosync 提供软件事务内存。",
+            "future 异步执行任务，解引用等待结果。",
+            "不可变值让状态变化显式且可控。"
+          ]
+        },
+        {
+          title: "第 15 章 · ClojureScript 与学习路线",
+          body: [
+            "ClojureScript 把 Clojure 编译成 JavaScript，可以运行在浏览器与 Node.js 中。它与 Clojure 共享语法与大部分核心库，让前后端能够使用同一门语言。",
+            "通过 JavaScript 互操作可以调用浏览器 API 与 npm 包，React 生态也有对应的封装。除了 JVM 与浏览器，Clojure 还有运行在 .NET 上的变体，生态相当多元。",
+            "学习路线建议：先熟悉 REPL 与基本语法，再掌握函数与序列处理，然后理解不可变与解构，接着学习宏与命名空间，最后进入并发和 ClojureScript。多写小练习是掌握 Lisp 的最好方式。"
+          ],
+          code: `; ClojureScript 片段：编译后运行在 JavaScript 环境
+(println "Hello from ClojureScript")
+
+(defn square [x] (* x x))
+(println (mapv square [1 2 3 4]))
+
+(def data [{:name "Clojure" :born 2007}
+           {:name "Groovy" :born 2003}])
+(println (->> data
+              (sort-by :born)
+              (mapv :name)))
+
+; 调用 JavaScript 的 console.log
+(.log js/console "浏览器控制台输出")`,
+          codeCaption: "ClojureScript 风格代码与集合处理",
+          keyPoints: [
+            "ClojureScript 把 Clojure 编译为 JavaScript。",
+            "与 Clojure 共享语法和大部分核心库。",
+            "可通过 js/ 前缀与 JavaScript 互操作。",
+            "学习路线：REPL → 函数序列 → 不可变 → 宏 → 并发。"
+          ]
+        }
+      ]
+    }
+  ]
+});
+
 /* --- languages/cobol.js --- */
 /* COBOL · 语言档案（已校准）
    依据：Wikipedia COBOL 时间线、IBM 文档、百度百科
@@ -3258,6 +3763,1004 @@ void main() {
   ]
 });
 
+/* --- languages/elixir.js --- */
+/* Elixir · 语言档案（已校准）
+   依据：Elixir 官方历史、Hex 包仓库发布记录、Phoenix 官方时间线
+   关键事实：2012 年 José Valim 创建 Elixir，构建在 Erlang VM（BEAM）之上；
+   2014 年 Phoenix 框架发布；2016 年 1.3；2021 年 1.12；2024 年 1.17。
+   函数式、并发、容错，擅长 Web 开发与数据管道。*/
+LANG_REGISTRY.push({
+  id: "elixir",
+  name: "Elixir",
+  zhName: "灵药语言",
+  born: 2012,
+  creator: "José Valim",
+  color: "#6e4a7e",
+  paradigm: "函数式 / 动态类型 / 并发 / Actor 模型",
+  tagline: "站在 Erlang VM 的肩膀上，用优雅的函数式语法写出高并发、高容错的系统。",
+  flagship: false,
+
+  rings: [
+    {
+      year: 2012,
+      version: "Elixir 0.1",
+      title: "语言诞生",
+      desc: "José Valim 创建 Elixir，构建在成熟的 Erlang VM（BEAM）之上，目标是保留 Erlang 的并发与容错能力，同时提供更现代化、更友好的语法与工具链。"
+    },
+    {
+      year: 2014,
+      version: "Phoenix 1.0",
+      title: "Web 框架问世",
+      desc: "Chris McCord 发布 Phoenix 框架，借助 BEAM 的并发能力提供高性能的通道与实时功能，让 Elixir 在 Web 开发领域迅速获得关注。"
+    },
+    {
+      year: 2016,
+      version: "Elixir 1.3",
+      title: "语法与工具成熟",
+      desc: "Elixir 1.3 发布，引入 with 表达式、更完善的 Enum 与 Stream 支持，语言在错误处理和惰性求值方面更加得心应手，工程实践趋于稳定。"
+    },
+    {
+      year: 2019,
+      version: "Elixir 1.9",
+      title: "发布体验改善",
+      desc: "Elixir 1.9 引入 mix release，开发者无需额外依赖就能把应用打包成自包含的发布包，部署流程大幅简化，生产环境使用更加便捷。"
+    },
+    {
+      year: 2021,
+      version: "Elixir 1.12",
+      title: "实用特性增强",
+      desc: "Elixir 1.12 带来 then 等便捷函数、改进的编译器诊断与更好的类型规范支持，日常数据流水线写法更加流畅，开发体验持续提升。"
+    },
+    {
+      year: 2023,
+      version: "Elixir 1.15",
+      title: "工具链精进",
+      desc: "Elixir 1.15 继续改进编译器、错误提示与静态分析能力，类型系统的 groundwork 逐步推进，语言在保持简洁的同时变得更可靠。"
+    },
+    {
+      year: 2024,
+      version: "Elixir 1.17",
+      title: "持续进化",
+      desc: "Elixir 1.17 发布，编译器与类型相关工具进一步完善，错误信息更清晰，生态中的 Phoenix、LiveView 与 Nx 等库也同步走向成熟。"
+    }
+  ],
+
+  influencedBy: ["erlang", "ruby", "haskell"],
+  influences: ["ruby"],
+
+  tutorials: [
+    {
+      id: "elixir-zero",
+      title: "Elixir 零基础完整教程",
+      desc: "从变量与模式匹配到函数、集合、管道、结构体与并发编程，系统掌握这门运行在 Erlang VM 上的现代函数式语言。",
+      level: "系统课程",
+      chapters: [
+        {
+          title: "第 1 章 · 认识 Elixir",
+          body: [
+            "Elixir 由 José Valim 于 2012 年创建，构建在成熟的 Erlang VM（也叫 BEAM）之上。它保留了 Erlang 引以为傲的并发、分布式与容错能力，同时提供一套更现代、更接近 Ruby 的友好语法。",
+            "Elixir 是一门函数式语言：数据不可变，函数是一等公民，程序通过模式匹配与管道组合来表达。它运行在虚拟机上，代码可以被编译成字节码，并与 Erlang 生态的库无缝互操作。",
+            "Elixir 擅长高并发 Web 服务、实时通信与数据管道，Phoenix 与 LiveView 是它的明星框架。本教程从零开始，不要求任何函数式或 Erlang 基础，最后会带你认识并发与生态。"
+          ],
+          keyPoints: [
+            "2012 年由 José Valim 创建，运行在 Erlang VM（BEAM）上。",
+            "函数式、数据不可变，强调模式匹配与管道组合。",
+            "继承 Erlang 的并发、分布式与容错能力。",
+            "Phoenix 与 LiveView 让它在 Web 与实时应用领域大放异彩。"
+          ],
+          code: `# Elixir 中几乎一切都是表达式，用 IO.inspect 查看结果
+IO.inspect(1 + 2)
+IO.inspect(:ok)
+IO.inspect("hello")
+IO.inspect([1, 2, 3])`,
+          codeCaption: "用 IO.inspect 观察表达式的值"
+        },
+        {
+          title: "第 2 章 · 环境与第一个程序",
+          body: [
+            "安装 Elixir 后，可以用 elixir -v 确认版本，用 iex 进入交互式 shell，边写边看结果。脚本文件通常以 .exs 为扩展名，直接用 elixir hello.exs 运行，不需要先编译。",
+            "新建 hello.exs，用 IO.puts 输出一行文本。Elixir 的注释以井号开头，行尾不需要分号。变量名用小写字母加下划线，函数与模块名也有各自的命名约定。",
+            "字符串插值写作井号加大括号，可以在字符串里嵌入表达式的结果。IO.puts 会自动换行，而 IO.write 不会。掌握这几个基础操作，就能开始写代码并观察结果了。"
+          ],
+          code: `# hello.exs —— 用 elixir hello.exs 运行
+IO.puts("Hello, LangRings!")
+name = "José"
+IO.puts("你好，#{name}！")
+IO.puts("1 + 2 = #{1 + 2}")
+
+# IO.write 不自动换行
+IO.write("这一行不换行")
+IO.puts("接上一行")`,
+          codeCaption: "第一个 Elixir 脚本",
+          keyPoints: [
+            "用 elixir 命令运行 .exs 脚本，用 iex 交互式练习。",
+            "井号开头是注释，语句末尾不需要分号。",
+            "IO.puts 自动换行，IO.write 不换行。",
+            "字符串插值写作井号加大括号，可嵌入表达式。"
+          ]
+        },
+        {
+          title: "第 3 章 · 基本数据类型",
+          body: [
+            "Elixir 的常见基本类型有整数、浮点数、布尔值、原子、字符串与 nil。整数任意精度，浮点数用小数点表示。布尔值 true 和 false 本质上也是原子，nil 表示空值。",
+            "原子以冒号开头，如 :ok 和 :error，常用来表示状态或标签，比较时非常高效。字符串用双引号创建，底层是 UTF-8 编码的二进制，可以用 is_binary 判断。",
+            "用 is_integer、is_float、is_atom、is_boolean 等函数可以检查类型。Elixir 是动态类型语言，变量的类型随赋值的值而定，但值本身一旦创建就不可变。"
+          ],
+          code: `IO.inspect(42)
+IO.inspect(3.14159)
+IO.inspect(true)
+IO.inspect(nil)
+IO.inspect(:ok)
+IO.inspect("hello")
+
+IO.inspect(is_integer(42))
+IO.inspect(is_float(3.14))
+IO.inspect(is_atom(:ok))
+IO.inspect(is_binary("hello"))`,
+          codeCaption: "基本数据类型与类型判断",
+          keyPoints: [
+            "整数、浮点数、布尔值、原子、字符串与 nil 是基本类型。",
+            "原子以冒号开头，适合表示状态与标签。",
+            "字符串是 UTF-8 二进制，用 is_binary 判断。",
+            "变量无需声明类型，值本身不可变。"
+          ]
+        },
+        {
+          title: "第 4 章 · 运算符与模式匹配",
+          body: [
+            "Elixir 支持加减乘除、乘方与取模等算术运算。斜杠运算符总返回浮点数，需要整数除法时用 div，取余用 rem，乘方用两个星号。比较与逻辑运算也一应俱全。",
+            "等号在 Elixir 中不是赋值，而是匹配运算符。它会尝试让左右两边相等，成功时把变量绑定到对应的值。如果变量已经绑定，再次匹配就要求新值与旧值相同。",
+            "用下划线可以匹配任何值但不绑定，用列表或元组模式还能一次性解构多个值。模式匹配贯穿 Elixir 的函数定义、case 分支与 with 表达式，是理解这门语言的关键。"
+          ],
+          code: `IO.inspect(7 / 2)
+IO.inspect(div(7, 2))
+IO.inspect(rem(7, 3))
+IO.inspect(2 ** 10)
+IO.inspect(5 > 3 and 2 < 4)
+IO.inspect(not false)
+
+x = 1
+{x, y} = {1, 2}
+IO.inspect(x)
+IO.inspect(y)
+
+[first | rest] = [1, 2, 3]
+IO.inspect(first)
+IO.inspect(rest)`,
+          codeCaption: "运算符与等号匹配",
+          keyPoints: [
+            "斜杠运算返回浮点数，整数除法用 div，取余用 rem。",
+            "等号是匹配运算符，会让左右两边尝试匹配。",
+            "下划线可忽略值，元组与列表模式可一次性解构。",
+            "模式匹配是 Elixir 代码组织的核心思想。"
+          ]
+        },
+        {
+          title: "第 5 章 · 函数与守卫",
+          body: [
+            "函数必须定义在模块里，用 def 定义公有函数，用 defp 定义私有函数。简短函数可以用逗号加 do: 的写法，多行函数则用 do ... end 块。函数名通常用小写字母加下划线。",
+            "Elixir 允许对同一个函数定义多个子句，调用时按书写顺序尝试匹配。配合守卫 when 可以限定匹配条件，例如负数与正数分别处理，这让分支逻辑变得非常清晰。",
+            "函数参数可以有默认值，用两个反斜杠加默认值表示。调用函数时省略对应参数即可使用默认值。函数还能多重定义以支持不同参数个数，这些能力让接口设计更加灵活。"
+          ],
+          code: `defmodule MathUtil do
+  def square(x), do: x * x
+
+  def abs(x) when x < 0, do: -x
+  def abs(x), do: x
+
+  def add(a, b \\ 0), do: a + b
+end
+
+IO.inspect(MathUtil.square(5))
+IO.inspect(MathUtil.abs(-3))
+IO.inspect(MathUtil.abs(7))
+IO.inspect(MathUtil.add(3))
+IO.inspect(MathUtil.add(3, 4))`,
+          codeCaption: "模块中的函数、多子句与守卫",
+          keyPoints: [
+            "def 定义公有函数，defp 定义私有函数。",
+            "同一函数可定义多个子句，按顺序匹配。",
+            "when 守卫可限定匹配条件，让分支更清晰。",
+            "参数默认值用两个反斜杠表示，调用时可省略。"
+          ]
+        },
+        {
+          title: "第 6 章 · 条件与分支",
+          body: [
+            "Elixir 提供 if、unless、case、cond 与 with 等条件结构。if 和 unless 适合简单二选一，写法可以用关键字形式，也可以用 do ... end 块，条件为真时执行 then 分支。",
+            "case 对一个表达式做模式匹配，用箭头列出各个分支，下划线兜底。cond 则从多个条件中选第一个为真的分支，适合没有统一匹配对象、需要逐个判断的场景。",
+            "with 用于串联一系列可能失败的操作，只有全部匹配成功才执行 do 块，否则把失败值交给 else 分支处理。它是 Elixir 中组织复杂错误处理的常用工具。"
+          ],
+          code: `score = 85
+
+label = if score >= 60, do: "及格", else: "不及格"
+IO.puts(label)
+
+grade = case score do
+  n when n >= 90 -> "优秀"
+  n when n >= 60 -> "及格"
+  _ -> "不及格"
+end
+IO.puts(grade)
+
+cond do
+  score >= 90 -> IO.puts("等级 A")
+  score >= 60 -> IO.puts("等级 B")
+  true -> IO.puts("等级 C")
+end`,
+          codeCaption: "if、case 与 cond",
+          keyPoints: [
+            "if 与 unless 适合简单二选一，支持关键字写法。",
+            "case 按模式匹配选择分支，下划线用于兜底。",
+            "cond 选择第一个为真的条件，适合多重判断。",
+            "with 串联可能失败的操作，交给 else 处理失败。"
+          ]
+        },
+        {
+          title: "第 7 章 · 列表与元组",
+          body: [
+            "列表用方括号表示，可以存放任意类型的值。列表底层是链表，访问头部很快，随机访问较慢。用竖线可以把列表拆成头与尾，也可以把一个值接到列表前面构造新列表。",
+            "元组用花括号表示，是连续存储的有序集合，按索引访问很快，但修改时会复制整个元组。关键字列表本质上是一个由二元元组组成的列表，常用来传递选项。",
+            "Elixir 标准库提供了 length、hd、tl、elem、tuple_size 等函数，以及 ++ 和 -- 运算符合并或剔除列表元素。理解列表与元组的不同特性，有助于写出高效代码。"
+          ],
+          code: `list = [1, 2, 3]
+tuple = {:ok, "hello"}
+
+IO.inspect(list)
+IO.inspect(tuple)
+IO.inspect([0 | list])
+IO.inspect(length(list))
+IO.inspect(hd(list))
+IO.inspect(tl(list))
+IO.inspect(elem(tuple, 1))
+IO.inspect(tuple_size(tuple))
+IO.inspect(list ++ [4])
+IO.inspect(list -- [2])`,
+          codeCaption: "列表与元组的常用操作",
+          keyPoints: [
+            "列表底层是链表，擅长顺序遍历与头部操作。",
+            "元组按索引连续存储，随机访问快，修改会复制。",
+            "竖线可拆分或构造列表，++ 与 -- 合并或剔除元素。",
+            "length、hd、tl、elem 是常用的基础函数。"
+          ]
+        },
+        {
+          title: "第 8 章 · 映射与关键字列表",
+          body: [
+            "映射（Map）是键值对的集合，用百分号加大括号创建。键可以是任何类型，但日常最常用原子作键，此时可以写成 name: 这样的简写形式。取值用方括号加键名或点号。",
+            "Map 模块提供 get、put、delete、keys、values 等函数。更新已有键时可以用更新语法，它要求被更新的键必须存在，能在拼写错误时尽早暴露问题。",
+            "关键字列表是由二元元组构成的列表，键必须是原子且可以有重复。它常用于函数选项参数，因为有序且小巧；映射则更适合存储结构化数据，两者各有适用场景。"
+          ],
+          code: `person = %{name: "José", age: 30}
+IO.inspect(person.name)
+IO.inspect(person[:name])
+IO.inspect(Map.get(person, :city, "未知"))
+
+person = Map.put(person, :city, "Tokyo")
+person = %{person | age: 31}
+IO.inspect(person)
+
+opts = [color: "red", size: 10]
+IO.inspect(Keyword.get(opts, :color))
+IO.inspect(Keyword.fetch!(opts, :size))
+IO.inspect(Keyword.keys(opts))`,
+          codeCaption: "映射与关键字列表",
+          keyPoints: [
+            "映射用百分号加大括号创建，原子键可写简写形式。",
+            "Map.get 可设默认值，更新语法要求键必须存在。",
+            "关键字列表是二元元组列表，键必须是原子。",
+            "映射适合结构化数据，关键字列表适合选项参数。"
+          ]
+        },
+        {
+          title: "第 9 章 · 枚举与管道",
+          body: [
+            "Enum 模块是处理集合的瑞士军刀，提供 map、filter、reduce、sort、group_by 等大量函数。它们接受一个集合和一个函数作为参数，返回新的集合或汇总结果，不会修改原数据。",
+            "管道运算符把左边表达式的结果作为右边函数的第一个参数传进去。连续的变换可以写成一条流水线，从上到下阅读，比层层嵌套的函数调用清晰得多。",
+            "捕获运算符可以把函数简写为井号加括号加序号的形式，例如把乘二写成对第一个参数的运算。管道、Enum 与捕获运算符配合使用，是 Elixir 最有代表性的数据处理的写法。"
+          ],
+          code: `[1, 2, 3, 4, 5]
+|> Enum.map(&(&1 * &1))
+|> Enum.filter(&(&1 > 5))
+|> Enum.sum()
+|> IO.inspect()
+
+total = Enum.reduce([1, 2, 3, 4], 0, fn x, acc -> acc + x end)
+IO.inspect(total)
+
+IO.inspect(Enum.sort([3, 1, 2]))
+IO.inspect(Enum.group_by([1, 2, 3, 4], &rem(&1, 2)))`,
+          codeCaption: "Enum 与管道组成数据流水线",
+          keyPoints: [
+            "Enum 提供 map、filter、reduce 等丰富函数。",
+            "管道把左侧结果作为右侧函数的第一个参数。",
+            "捕获运算符可简写匿名函数，如 &(&1 * 2)。",
+            "Enum 函数返回新值，不会修改原始数据。"
+          ]
+        },
+        {
+          title: "第 10 章 · 字符串与字符列表",
+          body: [
+            "Elixir 的字符串是 UTF-8 编码的二进制，用双引号创建，可以用 String 模块处理。String.length 按字素簇计数，能正确处理中文等字符，区别于按字节计算的 byte_size。",
+            "常用的字符串函数有 upcase、downcase、trim、split、replace、contains? 与 slice 等。它们都返回新字符串，因为 Elixir 中的数据不可变。字符串可以用尖括号连接。",
+            "字符列表是单引号括起来的整数列表，每个元素是字符的码点，主要用于与 Erlang 老代码互操作。用 String.to_charlist 和 List.to_string 可以在两者之间转换。"
+          ],
+          code: `s = "Hello, LangRings!"
+IO.puts(String.upcase(s))
+IO.puts(String.downcase(s))
+IO.inspect(String.length("你好世界"))
+IO.inspect(byte_size("你好世界"))
+IO.inspect(String.split("a,b,c", ","))
+IO.puts(String.replace("foo", "o", "0"))
+IO.puts(String.trim("  hi  "))
+IO.inspect(String.contains?(s, "Lang"))
+IO.inspect(String.to_charlist("abc"))
+IO.puts(List.to_string([104, 105]))`,
+          codeCaption: "String 模块与字符列表",
+          keyPoints: [
+            "字符串是 UTF-8 二进制，字符串函数都返回新值。",
+            "String.length 按字符计数，byte_size 按字节计数。",
+            "split、replace、trim 是常用字符串操作。",
+            "字符列表是码点列表，用于与 Erlang 代码互操作。"
+          ]
+        },
+        {
+          title: "第 11 章 · 模块与属性",
+          body: [
+            "模块用 defmodule 定义，是函数与数据结构的组织单位。模块名以大写字母开头，通常用点号分层，例如 MyApp.Utils。文件名与模块名不必一致，但保持一致的命名便于维护。",
+            "模块属性用艾特符号定义，例如 @moduledoc 写模块文档，@doc 写函数文档。属性可以在编译时作为常量使用，也可以积累注解信息，是 Elixir 元编程的重要基础。",
+            "ExDoc 工具可以读取这些文档注释生成网页文档，在 iex 中也能用 h 帮助函数查看函数说明。良好的模块划分与文档习惯，会让大型项目的代码更清晰，也让文档工具给出更好的提示。"
+          ],
+          code: `defmodule Circle do
+  @moduledoc "圆的计算工具"
+  @pi 3.14159
+
+  @doc "计算面积"
+  def area(r), do: @pi * r * r
+
+  @doc "计算周长"
+  def perimeter(r), do: 2 * @pi * r
+end
+
+IO.inspect(Circle.area(2))
+IO.inspect(Circle.perimeter(2))
+IO.inspect(Circle.__info__(:attributes))`,
+          codeCaption: "模块、文档属性与常量属性",
+          keyPoints: [
+            "defmodule 定义模块，模块名用点号分层。",
+            "@moduledoc 与 @doc 为模块和函数添加文档。",
+            "模块属性可作为编译期常量使用。",
+            "ExDoc 能根据文档属性生成项目文档。"
+          ]
+        },
+        {
+          title: "第 12 章 · 递归与高阶函数",
+          body: [
+            "因为数据不可变且没有传统循环，Elixir 常用递归处理重复任务。递归函数需要明确的终止条件，每次调用处理一部分数据，再把剩余部分交给自己，这与列表的头尾结构天然契合。",
+            "匿名函数用 fn ... end 定义，用点号加括号调用，例如 f.(1)。捕获运算符能把已有函数转成可传递的值。把函数作为参数或返回值，这样的函数称为高阶函数。",
+            "Enum.reduce 把集合归约为单个值，是递归的常用替代。尾递归写法能让虚拟机优化调用栈，避免深递归导致栈溢出，编写递归时要有意识地让最后一步是递归调用。"
+          ],
+          code: `defmodule Factorial do
+  def of(0), do: 1
+  def of(n) when n > 0, do: n * of(n - 1)
+end
+
+IO.inspect(Factorial.of(6))
+
+add = fn a, b -> a + b end
+IO.inspect(add.(3, 4))
+
+[1, 2, 3]
+|> Enum.map(&(&1 * 2))
+|> IO.inspect()
+
+[1, 2, 3]
+|> Enum.reduce(0, add)
+|> IO.inspect()`,
+          codeCaption: "递归、匿名函数与高阶函数",
+          keyPoints: [
+            "递归需要终止条件，与列表头尾结构天然契合。",
+            "匿名函数用 fn 定义，用点号加括号调用。",
+            "接收函数为参数的函数称为高阶函数。",
+            "尾递归可被虚拟机优化，避免栈溢出。"
+          ]
+        },
+        {
+          title: "第 13 章 · 结构体与协议",
+          body: [
+            "结构体是映射之上的一层约定，用 defstruct 定义字段与默认值，用百分号加模块名创建。结构体保证字段集合固定，访问不存在的字段会在编译期报错，适合描述领域模型。",
+            "结构体的更新同样使用更新语法，但字段必须已定义。与普通映射不同，结构体不参与字典式协议，除非显式实现，这让数据在函数边界处更明确、更可靠。",
+            "协议定义了一组函数，不同类型可以分别实现，类似其他语言的接口。defprotocol 定义协议，defimpl 为具体类型实现。Elixir 标准库的 String.Chars 与 Inspect 都是协议。"
+          ],
+          code: `defmodule User do
+  defstruct name: "匿名", age: 0
+end
+
+u = %User{name: "小红", age: 20}
+IO.inspect(u)
+IO.inspect(u.name)
+u = %{u | age: 21}
+IO.inspect(u)
+
+defprotocol Area do
+  def area(shape)
+end
+
+defimpl Area, for: Map do
+  def area(%{width: w, height: h}), do: w * h
+end
+
+IO.inspect(Area.area(%{width: 3, height: 4}))`,
+          codeCaption: "结构体定义与协议实现",
+          keyPoints: [
+            "defstruct 定义结构体，用百分号加模块名创建。",
+            "结构体字段固定，拼写错误会在编译期暴露。",
+            "协议定义函数契约，defimpl 为类型提供实现。",
+            "String.Chars 与 Inspect 是标准库中的协议。"
+          ]
+        },
+        {
+          title: "第 14 章 · 并发与消息传递",
+          body: [
+            "Elixir 的并发建立在 BEAM 的轻量级进程之上，这些进程由虚拟机调度，创建成本极低，一台机器同时运行数十万个也不稀奇。进程之间不共享内存，只通过发送消息通信。",
+            "spawn 创建一个新进程，send 发送消息，receive 接收消息。每个进程都有自己的邮箱，消息按到达顺序处理。这种隔离模型让并发程序更少出现竞态条件，也更容易推理。",
+            "Task 模块封装了一次性异步任务，用 async 启动、await 等待结果。GenServer 则是通用服务器行为，用一组回调管理状态与消息，是构建长期运行服务的基础抽象。"
+          ],
+          code: `pid = spawn(fn ->
+  receive do
+    {:hello, from} -> send(from, :world)
+  end
+end)
+
+send(pid, {:hello, self()})
+
+receive do
+  msg -> IO.inspect(msg)
+after
+  1000 -> IO.puts("等待超时")
+end
+
+task = Task.async(fn -> 1 + 2 end)
+IO.inspect(Task.await(task))`,
+          codeCaption: "spawn、消息传递与 Task",
+          keyPoints: [
+            "BEAM 进程轻量，由虚拟机调度，不共享内存。",
+            "spawn 创建进程，send 与 receive 完成通信。",
+            "每个进程有独立邮箱，消息按顺序处理。",
+            "Task 封装异步任务，GenServer 管理长期状态。"
+          ]
+        },
+        {
+          title: "第 15 章 · 异常处理与生态",
+          body: [
+            "Elixir 用 try/rescue 处理异常，raise 抛出一个运行时异常。由于函数式风格更倾向让错误显式地体现在返回值中，日常代码更常用 {:ok, value} 与 {:error, reason} 这样的元组约定。",
+            "with 表达式配合模式匹配，能把一连串返回标签元组的操作串起来，只在全部成功时继续，失败时进入 else 分支统一处理。这让错误路径清晰且不易遗漏。",
+            "生态方面，Mix 是构建工具，Hex 是包仓库，ExUnit 是测试框架，Phoenix 与 LiveView 负责 Web 与实时界面，Nx 则面向数值计算与机器学习。建议先练熟 Enum 与管道，再深入并发。"
+          ],
+          code: `try do
+  raise "示例异常"
+rescue
+  e in RuntimeError -> IO.puts("捕获异常：#{e.message}")
+end
+
+result = with {:ok, n} <- Map.fetch(%{a: 21}, :a) do
+  n * 2
+else
+  :error -> 0
+end
+IO.inspect(result)
+
+case Integer.parse("3.14") do
+  {n, _rest} -> IO.inspect(n)
+  :error -> IO.puts("不是数字")
+end`,
+          codeCaption: "异常处理、with 与标签元组",
+          keyPoints: [
+            "try/rescue 处理异常，raise 抛出运行时异常。",
+            "常用 {:ok, value} 与 {:error, reason} 表达结果。",
+            "with 串联成功路径，else 统一处理失败。",
+            "Mix、Hex、ExUnit、Phoenix 构成主要生态。"
+          ]
+        }
+      ]
+    }
+  ]
+});
+
+/* --- languages/erlang.js --- */
+/* Erlang · 语言档案（已校准）
+   依据：Erlang 官方历史、Ericsson 技术报告、OTP 发布记录
+   关键事实：1986 年由 Joe Armstrong、Robert Virding、Mike Williams 在 Ericsson 内部创造；
+   1991 年对外开源；1996 年 OTP 框架发布；2019 年 OTP 22；2024 年 OTP 27。
+   为电信行业设计的并发容错语言，Actor 模型的经典代表。*/
+LANG_REGISTRY.push({
+  id: "erlang",
+  name: "Erlang",
+  zhName: "爱立信并发语言",
+  born: 1986,
+  creator: "Joe Armstrong / Robert Virding / Mike Williams（Ericsson）",
+  color: "#a90533",
+  paradigm: "函数式 / 并发 / 容错 / Actor 模型",
+  tagline: "为电信系统而生的并发容错语言，用轻量级进程与消息传递构建永不停机的服务。",
+  flagship: false,
+
+  rings: [
+    {
+      year: 1986,
+      version: "Erlang 内部版本",
+      title: "在 Ericsson 诞生",
+      desc: "Joe Armstrong、Robert Virding 与 Mike Williams 在 Ericsson 创造出 Erlang，目标是解决电信设备中对高并发、热升级与极高可靠性的严苛需求。"
+    },
+    {
+      year: 1991,
+      version: "Erlang 0.9",
+      title: "对外发布",
+      desc: "Erlang 对外公开并走向开源，独特的函数式语法、轻量级进程与消息传递机制开始被外部开发者认识，逐渐积累起最早的社区。"
+    },
+    {
+      year: 1996,
+      version: "OTP 1.0",
+      title: "OTP 框架发布",
+      desc: "Open Telecom Platform（OTP）框架发布，提供 GenServer、Supervisor 等标准行为模式与监督树，让构建容错系统的最佳实践变得可复用。"
+    },
+    {
+      year: 2008,
+      version: "OTP R12",
+      title: "迈入多核时代",
+      desc: "OTP 引入对称多处理支持，Erlang 调度器能够充分利用多核 CPU，让这门为并发而生的语言在硬件多核化浪潮中继续保持优势。"
+    },
+    {
+      year: 2014,
+      version: "OTP 17",
+      title: "引入 Map 类型",
+      desc: "OTP 17 发布，带来原生 Map 数据类型与更完善的映射语法，补足了长期以来记录与元组在灵活键值存储上的短板。"
+    },
+    {
+      year: 2019,
+      version: "OTP 22",
+      title: "持续现代化",
+      desc: "OTP 22 发布，改进编译器、网络与加密相关组件，并持续优化运行时，让老牌语言在现代基础设施上保持竞争力。"
+    },
+    {
+      year: 2024,
+      version: "OTP 27",
+      title: "持续进化",
+      desc: "OTP 27 发布，进一步改进文档、工具链与运行时性能。Erlang 依旧是构建高可用分布式系统的可靠选择，并支撑着大量新兴语言。"
+    }
+  ],
+
+  influencedBy: ["prolog", "lisp", "ml"],
+  influences: ["elixir", "go", "rust"],
+
+  tutorials: [
+    {
+      id: "erlang-zero",
+      title: "Erlang 零基础完整教程",
+      desc: "从变量绑定与模式匹配到函数、列表、进程、OTP 行为模式与分布式，系统掌握这门为高并发与容错而生的语言。",
+      level: "系统课程",
+      chapters: [
+        {
+          title: "第 1 章 · 认识 Erlang",
+          body: [
+            "Erlang 于 1986 年由 Joe Armstrong、Robert Virding 与 Mike Williams 在 Ericsson 创造，最初是为了编写电信交换机的控制软件。它追求极致的可靠性与并发能力，曾支撑达到多个九的可用性目标。",
+            "Erlang 是函数式语言，变量一旦绑定就不能改变，没有可变状态与共享内存。并发由轻量级进程承担，进程间只通过消息传递通信，这让程序结构清晰，也天然适合分布式部署。",
+            "OTP 框架是 Erlang 的另一大支柱，其中的监督树与 GenServer 让容错系统有章可循。本教程从零起步，不要求函数式或通信行业背景，最终会带你上手 OTP 与简单并发程序。"
+          ],
+          keyPoints: [
+            "1986 年由 Joe Armstrong 等人在 Ericsson 创造。",
+            "为电信行业设计，追求高并发与极高可靠性。",
+            "变量只绑定一次，进程间通过消息传递通信。",
+            "OTP 框架提供监督树与 GenServer 等成熟模式。"
+          ],
+          code: `%% 在 erl shell 中直接输入表达式，用句点结束
+1 + 2.
+{ok, hello}.
+[1, 2, 3].
+self().`,
+          codeCaption: "在 erl shell 中观察表达式",
+          note: "在本教程中，代码若以模块形式给出，请用 erlc 编译后再用 erl 运行；若是 shell 表达式，则直接在 erl 提示符后输入。"
+        },
+        {
+          title: "第 2 章 · 环境与第一个程序",
+          body: [
+            "安装 Erlang/OTP 后，用 erl 进入交互式 shell，用 q(). 退出。shell 中每条表达式以句点加回车结束，q(). 中的句点是语法的一部分，初学时最容易漏掉。",
+            "写程序要创建 .erl 文件，用 -module 声明模块名，用 -export 声明对外函数，编译用 erlc hello.erl，运行可用 erl -noshell -s hello start -s init stop。",
+            "io:format 用来格式化输出，波浪号加 s 对应字符串，波浪号加 p 打印任意 Erlang 项，波浪号加 n 表示换行。参数用列表包裹，这是 Erlang 输出的基本写法。"
+          ],
+          code: `-module(hello).
+-export([start/0]).
+
+start() ->
+    io:format("Hello, LangRings!~n"),
+    Name = "José",
+    io:format("你好，~s！~n", [Name]),
+    io:format("1 + 2 = ~p~n", [1 + 2]).`,
+          codeCaption: "第一个 Erlang 模块",
+          keyPoints: [
+            "erl 进入 shell，q(). 退出，表达式以句点结束。",
+            "模块用 -module 与 -export 声明，erlc 负责编译。",
+            "erl -noshell -s 模块 函数 可直接运行程序。",
+            "io:format 的 ~s、~p、~n 分别输出字符串、任意项与换行。"
+          ]
+        },
+        {
+          title: "第 3 章 · 数据类型与变量",
+          body: [
+            "Erlang 的基本类型包括整数、浮点数、原子、字符串、元组与列表。原子以小写字母开头，用来表示固定标签，如 ok 与 error；需要特殊字符时可以用单引号包起来。",
+            "字符串本质上是整数列表，每个元素是字符的 Unicode 码点，因此列表操作对字符串同样适用。元组用花括号包裹，适合固定数量字段；列表用方括号，适合可变长度序列。",
+            "变量以大写字母开头，如 X 或 Total。变量只能绑定一次，再次用等号匹配时要求新值与旧值相等，否则匹配失败。这种单赋值特性让 Erlang 程序没有隐藏的状态变化。"
+          ],
+          code: `N = 42,
+Pi = 3.14159,
+Flag = true,
+Atom = ok,
+Str = "hello",
+Tuple = {x, 1},
+List = [1, 2, 3],
+io:format("~p ~p ~p ~p ~p ~p ~p~n", [N, Pi, Flag, Atom, Str, Tuple, List]).`,
+          codeCaption: "基本类型与变量绑定",
+          keyPoints: [
+            "整数、浮点数、原子、字符串、元组与列表是常见类型。",
+            "原子以小写字母开头，表示固定的标签或状态。",
+            "字符串是整数列表，可用列表函数处理。",
+            "变量大写开头且只能绑定一次，等号是匹配操作。"
+          ]
+        },
+        {
+          title: "第 4 章 · 运算符与模式匹配",
+          body: [
+            "Erlang 支持常见的算术、比较与逻辑运算符。除法运算符返回浮点数，整数除法用 div，取余用 rem。比较时要注意等于用双等号，严格比较用三个等号。",
+            "等号是匹配运算符而不是简单赋值。左侧是模式，右侧是值，匹配成功时把模式中的变量绑定到对应的部分。若变量已绑定，则要求值与之前一致。",
+            "模式可以出现在函数头、case 分支与 receive 子句中。用元组或列表模式能一次解构多个字段，用下划线可忽略不需要的值，这是 Erlang 代码最鲜明的风格。"
+          ],
+          code: `io:format("~p~n", [7 / 2]),
+io:format("~p~n", [7 div 2]),
+io:format("~p~n", [7 rem 3]),
+{X, Y} = {1, 2},
+io:format("X=~p Y=~p~n", [X, Y]),
+[Head | Tail] = [1, 2, 3],
+io:format("Head=~p Tail=~p~n", [Head, Tail]),
+3 = 1 + 2,
+io:format("匹配成功~n").`,
+          codeCaption: "运算符与模式匹配",
+          keyPoints: [
+            "斜杠返回浮点数，整数除法用 div，取余用 rem。",
+            "等号是匹配运算符，左侧是模式，右侧是值。",
+            "下划线可忽略值，元组与列表模式可解构数据。",
+            "模式匹配广泛用于函数头、case 与 receive。"
+          ]
+        },
+        {
+          title: "第 5 章 · 列表与元组",
+          body: [
+            "列表由方括号表示，底层是链表，头部访问与递归处理都很高效。用竖线可以把列表拆成头与尾，也可以把元素接到列表前面构造新列表，这是处理列表的基本手法。",
+            "元组由花括号表示，元素连续存放，按索引访问很快，常用作固定结构的小型记录。element 取指定位置元素，tuple_size 取元组大小，setelement 返回更新后的新元组。",
+            "lists 模块提供了大量列表函数：append 或双加号拼接、seq 生成区间、reverse 反转、nth 按序取值、flatten 展平嵌套列表。掌握它们能大幅减少手写递归。"
+          ],
+          code: `L = [1, 2, 3],
+T = {ok, "hello"},
+io:format("~p~n", [L ++ [4]]),
+io:format("~p~n", [L -- [2]]),
+io:format("~p~n", [hd(L)]),
+io:format("~p~n", [tl(L)]),
+io:format("~p~n", [length(L)]),
+io:format("~p~n", [lists:seq(1, 5)]),
+io:format("~p~n", [element(2, T)]),
+io:format("~p~n", [tuple_size(T)]).`,
+          codeCaption: "列表与元组的常用操作",
+          keyPoints: [
+            "列表底层是链表，用竖线拆分或构造头尾。",
+            "元组按索引连续存储，适合固定字段结构。",
+            "双加号拼接列表，双减号剔除元素。",
+            "lists 模块提供 seq、reverse、flatten 等实用函数。"
+          ]
+        },
+        {
+          title: "第 6 章 · 模块与函数",
+          body: [
+            "Erlang 代码组织在模块中，文件名与模块名必须一致。每个模块用 -module 声明名称，用 -export 列出对外可见的函数及其参数个数，例如 foo/1 表示一个参数的函数。",
+            "函数由若干子句构成，子句之间用分号隔开，最后一个子句用句点结束。调用时按书写顺序匹配第一个成功的子句，因此更特殊的模式要写在更通用的模式之前。",
+            "守卫用 when 关键字附加在函数头，可以比较数值或检查类型。私有函数不需要导出，只能在模块内部调用。同一模块内的函数之间用逗号分隔定义，互不共享可变状态。"
+          ],
+          code: `-module(math_util).
+-export([square/1, my_abs/1, add/2]).
+
+square(X) ->
+    X * X.
+
+my_abs(X) when X < 0 ->
+    -X;
+my_abs(X) ->
+    X.
+
+add(A, B) ->
+    A + B.`,
+          codeCaption: "模块、函数子句与守卫",
+          keyPoints: [
+            "文件名与 -module 声明的模块名必须一致。",
+            "-export 列出对外函数及参数个数，如 add/2。",
+            "函数子句用分号隔开，按顺序匹配第一个成功者。",
+            "when 守卫可附加额外的匹配条件。"
+          ]
+        },
+        {
+          title: "第 7 章 · 条件分支",
+          body: [
+            "Erlang 用 case、if 与函数子句实现分支。case 对一个表达式进行模式匹配，每个分支是一个模式加箭头，末尾可用下划线兜底。分支之间用分号，整体以 end 结束。",
+            "if 由一系列守卫组成，选择第一个为真的分支，所有守卫都为假时会抛异常，因此通常写一个 true 分支作为兜底。if 更适合基于数值范围判断的场景。",
+            "函数子句本身就是一种分支方式，很多情况下比 case 更简洁。由于模式匹配可以深入元组与列表内部，Erlang 的分支代码往往在解构数据的同时完成判断。"
+          ],
+          code: `-module(grades).
+-export([grade/1, describe/1]).
+
+grade(Score) when Score >= 90 ->
+    a;
+grade(Score) when Score >= 60 ->
+    b;
+grade(_) ->
+    c.
+
+describe(X) ->
+    case X of
+        {ok, Value} -> {got, Value};
+        error -> failed;
+        Other -> {other, Other}
+    end.`,
+          codeCaption: "函数子句与 case 分支",
+          keyPoints: [
+            "case 对表达式做模式匹配，下划线用于兜底。",
+            "分支之间用分号，整个 case 以 end 结束。",
+            "if 选择第一个守卫为真的分支，常设 true 兜底。",
+            "函数子句常比 case 更简洁，是常用的分支方式。"
+          ]
+        },
+        {
+          title: "第 8 章 · 递归与尾递归",
+          body: [
+            "Erlang 没有可变变量与传统循环，重复任务靠递归完成。递归函数先写终止条件，再写递推关系，每个子句处理一部分数据，这与列表的头尾结构配合得非常自然。",
+            "普通递归会在调用栈上累积未完成的运算，数据很大时可能消耗大量内存。尾递归则把中间结果作为参数传给下一次调用，虚拟机可以复用栈帧，实现常量空间的循环。",
+            "编写尾递归的要点是让递归调用成为函数体的最后一个动作，并用一个累加器参数保存中间结果。lists:foldl 等库函数背后正是这种模式，是 Erlang 的常用优化手段。"
+          ],
+          code: `-module(factorial).
+-export([of/1, tail/1]).
+
+of(0) ->
+    1;
+of(N) when N > 0 ->
+    N * of(N - 1).
+
+tail(N) ->
+    tail(N, 1).
+
+tail(0, Acc) ->
+    Acc;
+tail(N, Acc) when N > 0 ->
+    tail(N - 1, Acc * N).`,
+          codeCaption: "普通递归与尾递归阶乘",
+          keyPoints: [
+            "Erlang 用递归代替传统循环，必须有终止条件。",
+            "普通递归会累积调用栈，深递归可能耗尽内存。",
+            "尾递归把中间结果放进累加器，可被虚拟机优化。",
+            "递归调用是函数体最后一步时才算尾递归。"
+          ]
+        },
+        {
+          title: "第 9 章 · 高阶函数与列表处理",
+          body: [
+            "fun 用来定义匿名函数，可以以变量形式传递。它用 end 结束，参数写在 fun 之后的括号里。高阶函数就是接收函数作为参数或返回函数的函数，Erlang 的列表处理大量采用这种风格。",
+            "lists:map 对列表每个元素应用函数并返回新列表，lists:filter 保留满足条件的元素，lists:foldl 从左到右把列表归约为一个值。这三者覆盖了绝大多数日常数据处理需求。",
+            "列表推导也是一种简洁的数据生成方式，用方括号加竖线描述元素与生成器，还能附加过滤条件。它比手写递归更短，也让数据变换的意图一目了然。"
+          ],
+          code: `-module(list_demo).
+-export([main/0]).
+
+main() ->
+    Double = fun(X) -> X * 2 end,
+    io:format("~p~n", [lists:map(Double, [1, 2, 3])]),
+    Even = fun(X) -> X rem 2 =:= 0 end,
+    io:format("~p~n", [lists:filter(Even, [1, 2, 3, 4])]),
+    io:format("~p~n", [lists:foldl(fun(X, Acc) -> Acc + X end, 0, [1, 2, 3, 4])]),
+    io:format("~p~n", [X * X || X <- [1, 2, 3, 4], X rem 2 =:= 0]).`,
+          codeCaption: "fun、map、filter、foldl 与列表推导",
+          keyPoints: [
+            "fun 定义匿名函数，可作为值传递。",
+            "lists:map 变换元素，lists:filter 筛选元素。",
+            "lists:foldl 把列表归约为单个值。",
+            "列表推导用生成器和过滤条件简洁地生成列表。"
+          ]
+        },
+        {
+          title: "第 10 章 · 字符串与二进制",
+          body: [
+            "Erlang 的字符串本质是整数列表，因此可以按列表方式遍历与匹配，但每个字符占一个数，存储效率不高。处理大量文本时，使用二进制更节省内存，也更贴近底层字节。",
+            "二进制用双尖括号表示，双尖括号加字符串字面量可以直接创建二进制。byte_size 返回字节数，binary_to_list 与 list_to_binary 完成两者之间的转换。",
+            "string 模块提供了 uppercase、lowercase、split、trim 等现代化字符串函数，能正确处理 Unicode。处理 UTF-8 文本时要注意码点与字节的区别，必要时用 unicode 模块转换。"
+          ],
+          code: `-module(text_demo).
+-export([main/0]).
+
+main() ->
+    S = "hello",
+    io:format("~p~n", [S]),
+    io:format("~s~n", [string:uppercase(S)]),
+    Bin = <<"hello">>,
+    io:format("~p~n", [Bin]),
+    io:format("~p~n", [byte_size(Bin)]),
+    io:format("~p~n", [binary_to_list(Bin)]),
+    io:format("~p~n", [list_to_binary("world")]).`,
+          codeCaption: "字符串列表与二进制",
+          keyPoints: [
+            "字符串是整数列表，可用列表函数处理。",
+            "二进制用双尖括号表示，存储文本更高效。",
+            "byte_size 返回字节数，可转换为列表或二进制。",
+            "string 模块提供 Unicode 友好的字符串函数。"
+          ]
+        },
+        {
+          title: "第 11 章 · 记录与映射",
+          body: [
+            "记录用 -record 定义，是元组之上的语法糖，可以有字段名与默认值。访问字段时用变量名加井号加记录名再加字段名，编译后其实就是元组索引，效率很高但字段集合固定。",
+            "映射用井号加花括号创建，键与值之间用双箭头，字段不必预先声明。maps:get 按键取值，更新已有键用单箭头加冒号，要求键必须存在，能在拼写错误时及时报错。",
+            "映射支持任意键类型，也能用模式匹配提取字段，在需要灵活结构时比记录更合适。现代 Erlang 代码中映射已成为主流，记录则多见于老代码或需要极致性能的场景。"
+          ],
+          code: `-module(data_demo).
+-export([main/0]).
+
+-record(user, {name = "匿名", age = 0}).
+
+main() ->
+    U = #user{name = "小红", age = 20},
+    io:format("~p~n", [U]),
+    io:format("~s~n", [U#user.name]),
+    M = #{name => "小明", age => 21},
+    io:format("~p~n", [maps:get(name, M)]),
+    M2 = M#{age := 22},
+    io:format("~p~n", [M2]).`,
+          codeCaption: "记录与映射的定义和使用",
+          keyPoints: [
+            "记录用 -record 定义，字段固定且可设默认值。",
+            "映射用井号加花括号创建，键可以是任意类型。",
+            "maps:get 取值，单箭头加冒号可更新已有键。",
+            "映射更灵活，是现代 Erlang 的常用数据结构。"
+          ]
+        },
+        {
+          title: "第 12 章 · 进程与消息传递",
+          body: [
+            "Erlang 的进程由虚拟机管理，不依赖操作系统线程，创建和切换的开销极小。每个进程拥有独立堆与邮箱，进程之间不共享内存，唯一通信方式是发送消息。",
+            "spawn 创建新进程并返回一个进程标识符。感叹号是发送操作符，把消息放入对方邮箱。receive 从自己的邮箱中取消息，用模式匹配挑选要处理的那一封。",
+            "receive 可以带 after 子句设置超时，避免永久等待。消息模式能解构元组，配合自进程标识符可以实现请求与响应，这是许多 OTP 行为模式的底层基础。"
+          ],
+          code: `-module(process_demo).
+-export([main/0]).
+
+main() ->
+    Self = self(),
+    Pid = spawn(fun() ->
+        receive
+            {hello, From} -> From ! {world, self()}
+        end
+    end),
+    Pid ! {hello, Self},
+    receive
+        {world, Sender} -> io:format("收到来自 ~p 的消息~n", [Sender])
+    after 1000 ->
+        io:format("等待超时~n")
+    end.`,
+          codeCaption: "spawn、消息发送与接收",
+          keyPoints: [
+            "Erlang 进程轻量，由虚拟机调度，不共享内存。",
+            "spawn 创建进程，感叹号发送消息。",
+            "receive 用模式匹配从邮箱取消息。",
+            "after 子句设置超时，避免无限等待。"
+          ]
+        },
+        {
+          title: "第 13 章 · 错误处理与容错",
+          body: [
+            "Erlang 把错误分为 error、exit 与 throw 三类。try ... of ... catch ... after ... end 可以捕获异常，catch 中写明异常类别与原因的模式，after 中的清理代码总会被执行。",
+            "Erlang 的容错哲学是「让它崩溃」：进程出错后立即退出，由监督者负责重启。监督进程通过 link 或 monitor 感知子进程退出，并按预设策略恢复，而不是在出错处层层捕获。",
+            "监督树把这些关系组织成层级结构，配合重启策略与强度设置，系统可以自动从局部故障中恢复。这种设计让 Erlang 系统长时间运行仍然稳定，是 OTP 的核心价值。"
+          ],
+          code: `-module(error_demo).
+-export([main/0]).
+
+main() ->
+    try safe_div(10, 0) of
+        Value -> io:format("结果：~p~n", [Value])
+    catch
+        error:badarith -> io:format("除数不能为零~n")
+    end,
+    spawn(fun() -> exit(normal) end),
+    io:format("主进程继续运行~n").
+
+safe_div(A, B) ->
+    A / B.`,
+          codeCaption: "try/catch 与进程崩溃隔离",
+          keyPoints: [
+            "异常分为 error、exit 与 throw，try/catch 可捕获。",
+            "after 中的清理代码无论是否异常都会执行。",
+            "Erlang 主张让出错进程崩溃，由监督者重启。",
+            "监督树是构建高可用系统的核心机制。"
+          ]
+        },
+        {
+          title: "第 14 章 · OTP 与 GenServer",
+          body: [
+            "OTP 是 Open Telecom Platform 的缩写，是随 Erlang 一起提供的一整套库与行为模式。gen_server、gen_event 与 supervisor 等行为把常见并发结构标准化，开发者只需实现回调。",
+            "GenServer 代表一个长期运行、持有状态的服务进程。实现时要导出 start_link 与若干回调：init 初始化状态，handle_call 处理同步请求，handle_cast 处理异步消息。",
+            "返回值里的状态会传给下一次回调，从而在不使用可变变量的前提下保存状态。配合监督树，GenServer 崩溃后会自动重启，业务代码因此可以把精力集中在逻辑本身。"
+          ],
+          code: `-module(counter).
+-behaviour(gen_server).
+-export([start_link/0, inc/0, value/0]).
+-export([init/1, handle_call/3, handle_cast/2, handle_info/2,
+         terminate/2, code_change/3]).
+
+start_link() ->
+    gen_server:start_link({local, ?MODULE}, ?MODULE, [], []).
+
+inc() ->
+    gen_server:call(?MODULE, inc).
+
+value() ->
+    gen_server:call(?MODULE, value).
+
+init([]) ->
+    {ok, 0}.
+
+handle_call(inc, _From, State) ->
+    {reply, State + 1, State + 1};
+handle_call(value, _From, State) ->
+    {reply, State, State}.
+
+handle_cast(_Msg, State) ->
+    {noreply, State}.
+
+handle_info(_Info, State) ->
+    {noreply, State}.
+
+terminate(_Reason, _State) ->
+    ok.
+
+code_change(_OldVsn, State, _Extra) ->
+    {ok, State}.`,
+          codeCaption: "一个完整的 GenServer 计数器",
+          keyPoints: [
+            "OTP 用行为模式标准化常见并发结构。",
+            "GenServer 持有状态，通过回调处理请求。",
+            "init 初始化状态，handle_call 处理同步调用。",
+            "回调返回的新状态会传给下一次调用。"
+          ]
+        },
+        {
+          title: "第 15 章 · 分布式与学习路线",
+          body: [
+            "Erlang 生来面向分布式系统。节点是有名称的 Erlang 运行时实例，用 -sname 或 -name 启动。节点之间可以互相连接，进程无论在本地还是远程，发送消息的语法完全一致。",
+            "rpc:call 可以在远程节点执行函数调用，net_adm:ping 检查节点是否可达。热代码升级允许在不停止系统的情况下替换模块，这是电信设备不间断运行需求留下的珍贵能力。",
+            "生态方面，rebar3 是主流构建工具，hex 托管第三方包，Common Test 与 EUnit 负责测试，Riak 与 RabbitMQ 等知名系统验证了 Erlang 在分布式领域的实力。建议先精通模式匹配与递归，再深入 OTP。"
+          ],
+          code: `%% 启动命名节点：erl -sname demo
+node().
+%% 连接其他节点后测试连通性
+net_adm:ping('other@host').
+%% 在远程节点调用 erlang:node/0
+rpc:call('other@host', erlang, node, []).
+%% 查看当前节点上注册的进程名
+registered().`,
+          codeCaption: "在 shell 中体验节点与远程调用",
+          keyPoints: [
+            "节点是有名称的 Erlang 运行时，可用 -sname 启动。",
+            "本地与远程进程的消息发送语法完全相同。",
+            "rpc:call 可在远程节点执行函数调用。",
+            "rebar3、hex 与 Common Test 构成主要生态。"
+          ]
+        }
+      ]
+    }
+  ]
+});
+
 /* --- languages/fortran.js --- */
 /* Fortran · 语言档案（已校准）
    依据：Wikipedia Fortran 时间线、科普中国、ANSI/ISO 标准记录
@@ -3817,6 +5320,483 @@ end program c_interop`,
   ]
 });
 
+/* --- languages/fsharp.js --- */
+/* F# · 语言档案（已校准）
+   依据：F# 官方历史、Microsoft Research 资料、.NET 发布记录
+   关键事实：2002 年由 Don Syme 在 Microsoft Research 开始设计；
+   2005 年发布首个版本；2010 年 F# 2.0 随 Visual Studio 2010 发布；
+   2016 年 F# 4.0；2024 年 F# 8。
+   .NET 平台上的函数式语言，数据科学与函数式编程的首选。*/
+LANG_REGISTRY.push({
+  id: "fsharp",
+  name: "F#",
+  zhName: "函数式夏普",
+  born: 2005,
+  creator: "Don Syme / Microsoft Research",
+  color: "#378bba",
+  paradigm: "函数式 / 静态类型 / 多范式 / .NET",
+  tagline: "在 .NET 上把函数式的简洁与类型系统的严谨结合起来，是数据建模与科学计算的得力工具。",
+  flagship: false,
+
+  rings: [
+    {
+      year: 2002,
+      version: "设计启动",
+      title: "项目起源",
+      desc: "Don Syme 在 Microsoft Research 开始设计一门运行在 .NET 上的函数式语言，目标是让 ML 家族的强类型与函数式思想融入主流开发平台。"
+    },
+    {
+      year: 2005,
+      version: "F# 1.0",
+      title: "首个版本",
+      desc: "F# 第一个公开版本发布，带来类型推断、判别联合、模式匹配与异步工作流等特性，展示了函数式风格与 .NET 生态结合的潜力。"
+    },
+    {
+      year: 2010,
+      version: "F# 2.0",
+      title: "进入 Visual Studio",
+      desc: "F# 2.0 随 Visual Studio 2010 正式发布，成为微软官方支持的语言之一，工具链与类库支持大幅改善，用户群体迅速扩大。"
+    },
+    {
+      year: 2013,
+      version: "F# 3.0",
+      title: "类型提供者",
+      desc: "F# 3.0 引入类型提供者与查询表达式，让外部数据源能够以强类型方式直接出现在代码里，极大提升了数据访问体验。"
+    },
+    {
+      year: 2016,
+      version: "F# 4.0",
+      title: "生态成熟",
+      desc: "F# 4.0 发布，加强与 C# 的互操作，引入更多语言特性与跨平台支持，函数式编程在 .NET 社区中变得更加普及。"
+    },
+    {
+      year: 2020,
+      version: "F# 5.0",
+      title: "现代语法",
+      desc: "F# 5.0 随 .NET 5 发布，加入字符串插值、改进包管理与编译器诊断，让日常代码更简洁，也降低了新语言学习门槛。"
+    },
+    {
+      year: 2024,
+      version: "F# 8",
+      title: "持续进化",
+      desc: "F# 8 发布，继续增强编译器、工具链与语言特性，在保持函数式内核的同时，更好地融入现代 .NET 与跨平台开发。"
+    }
+  ],
+
+  influencedBy: ["ml", "haskell", "csharp"],
+  influences: ["scala", "csharp"],
+
+  tutorials: [
+    {
+      id: "fsharp-zero",
+      title: "F# 零基础完整教程",
+      desc: "从 let 绑定与类型推断到函数、列表、判别联合、模式匹配、管道、异步与 .NET 互操作，系统掌握 .NET 上的函数式语言。",
+      level: "系统课程",
+      chapters: [
+        {
+          title: "第 1 章 · 认识 F#",
+          body: [
+            "F# 由 Don Syme 于 2002 年在 Microsoft Research 开始设计，2005 年发布首个版本。它属于 ML 语言家族，运行在 .NET 平台上，把函数式的表达力与静态类型的严谨性带给了主流开发者。",
+            "F# 强调不可变数据、类型推断、模式匹配与管道组合，同时也支持面向对象和命令式风格，是典型的多范式语言。它可以与 C# 等 .NET 语言无缝互操作，复用庞大的类库生态。",
+            "F# 在数据科学、金融建模、编译器与工具开发等领域尤其受欢迎。本教程从零开始，不需要 .NET 或函数式基础，最后会带你认识异步编程、类型提供者和实际学习路线。"
+          ],
+          keyPoints: [
+            "2002 年由 Don Syme 在 Microsoft Research 设计，2005 年发布首版。",
+            "属于 ML 家族，运行在 .NET 平台上。",
+            "强调不可变数据、类型推断、模式匹配与管道。",
+            "多范式语言，擅长数据建模与科学计算。"
+          ],
+          code: `// F# 的每个表达式都有值，用 printfn 格式化输出
+printfn "%d" (1 + 2)
+printfn "%A" [1; 2; 3]
+printfn "%s" "Hello, LangRings!"`,
+          codeCaption: "用 printfn 观察表达式"
+        },
+        {
+          title: "第 2 章 · 环境与第一个程序",
+          body: [
+            "安装 .NET SDK 后，dotnet fsi 可以启动 F# Interactive，直接在提示符里输入表达式并立即看到结果。脚本文件以 .fsx 为扩展名，用 dotnet fsi hello.fsx 运行，适合练习和原型开发。",
+            "创建项目则使用 dotnet new console -lang F#，用 dotnet run 运行编译后的程序。F# 的注释用两个斜线，语句之间不需要分号，缩进用来表示代码块结构。",
+            "let 用来绑定值或函数，是 F# 最基础的关键字。printfn 负责格式化输出，百分号 d 对应整数，百分号 s 对应字符串，百分号 A 可以打印任意值，末尾自动换行。"
+          ],
+          code: `// hello.fsx —— 用 dotnet fsi hello.fsx 运行
+let name = "José"
+printfn "Hello, LangRings!"
+printfn "你好，%s！" name
+printfn "1 + 2 = %d" (1 + 2)
+printfn "列表是 %A" [1; 2; 3]`,
+          codeCaption: "第一个 F# 脚本",
+          keyPoints: [
+            "dotnet fsi 启动交互式环境，.fsx 是脚本文件扩展名。",
+            "项目用 dotnet new console -lang F# 创建。",
+            "注释用两个斜线，缩进表示代码块，不需要分号。",
+            "printfn 的 %d、%s、%A 分别输出整数、字符串与任意值。"
+          ]
+        },
+        {
+          title: "第 3 章 · 绑定与基本类型",
+          body: [
+            "F# 用 let 绑定值，例如 let n = 42。默认情况下绑定不可改变，这让程序更容易推理。类型由编译器自动推断，绝大多数时候不需要写出类型标注，需要时再用冒号加类型明确指定。",
+            "常见类型有 int 整数、float 浮点、string 字符串、bool 布尔与 unit 单元。unit 只有一个值，写作空括号，通常出现在没有有意义返回值的函数里。",
+            "字符串用双引号表示，可以用加号连接。布尔值只有 true 和 false。用 printfn 配合格式占位符可以输出不同类型的值，其中百分号 b 对应布尔值，百分号 f 对应浮点数。"
+          ],
+          code: `let n = 42
+let pi = 3.14159
+let ok = true
+let msg = "hello"
+let nothing = ()
+
+printfn "%d %f %b %s" n pi ok msg
+printfn "%A" nothing
+printfn "%s" ("a" + "b")`,
+          codeCaption: "let 绑定与基本类型",
+          keyPoints: [
+            "let 绑定默认不可变，类型由编译器自动推断。",
+            "常见类型有 int、float、string、bool 与 unit。",
+            "unit 只有一个值，写作空括号。",
+            "需要时可用冒号加类型显式标注。"
+          ]
+        },
+        {
+          title: "第 4 章 · 运算符与表达式",
+          body: [
+            "F# 支持加减乘除、取余与乘方等运算。整数相除得到整数，浮点数相除得到浮点数。乘方运算符是两个星号，主要用于浮点数，整数幂可以用 pown 函数。",
+            "比较运算符返回布尔值，逻辑与、逻辑或、逻辑非分别写作 &&、|| 与 not。相等比较用单等号，因为赋值已经由 let 承担，这与许多语言不同。",
+            "F# 中一切皆表达式，if 有返回值，函数调用也有返回值。代码块的值由最后一行表达式决定，这一特性让代码可以自然地组合，而不需要到处写 return。"
+          ],
+          code: `printfn "%d" (7 / 2)
+printfn "%f" (7.0 / 2.0)
+printfn "%d" (7 % 3)
+printfn "%f" (2.0 ** 10.0)
+printfn "%d" (pown 2 10)
+printfn "%b" (5 > 3 && 2 < 4)
+printfn "%b" (not false)`,
+          codeCaption: "算术、比较与逻辑运算",
+          keyPoints: [
+            "整数相除得整数，浮点数相除得浮点数。",
+            "乘方用两个星号，整数幂可用 pown。",
+            "比较相等用单等号，not 表示逻辑非。",
+            "一切皆表达式，代码块的值是最后一行表达式。"
+          ]
+        },
+        {
+          title: "第 5 章 · 函数定义与柯里化",
+          body: [
+            "用 let 函数名 参数 = 表达式 的形式定义函数。F# 的函数默认接受一个参数，多个参数之间用空格隔开，本质上是返回函数的高阶函数，这种形式称为柯里化。",
+            "柯里化带来了偏应用：只提供一部分参数，就能得到一个等待剩余参数的新函数。这让函数复用非常方便，例如先固定加法的一侧，再对不同数字使用。",
+            "F# 函数名通常由小写字母与下划线组成。函数可以嵌套定义，也可以作为参数传递。递归函数需要在 let 后加 rec 关键字，否则编译器无法在函数体内引用自身。"
+          ],
+          code: `let square x = x * x
+let add a b = a + b
+let absValue x = if x < 0 then -x else x
+
+let addOne = add 1
+
+printfn "%d" (square 5)
+printfn "%d" (add 3 4)
+printfn "%d" (addOne 10)
+printfn "%d" (absValue (-7))`,
+          codeCaption: "函数、柯里化与偏应用",
+          keyPoints: [
+            "用 let 定义函数，多个参数之间用空格隔开。",
+            "柯里化让偏应用变得自然，可固定部分参数。",
+            "递归函数需要在 let 后加 rec 关键字。",
+            "函数可嵌套定义，也能作为参数传递。"
+          ]
+        },
+        {
+          title: "第 6 章 · 条件与模式匹配",
+          body: [
+            "F# 用 if then elif else 表达条件分支，每个分支都必须有值，而且类型一致。由于 if 本身是表达式，可以直接把结果绑定到变量，不需要额外的赋值语句。",
+            "match 表达式更强大，它把值与一系列模式逐一比较，执行第一个匹配的分支。模式可以是常量、变量、通配符、元组、列表或判别联合，用竖线引出每个分支。",
+            "下划线是通配符，匹配任何值但不绑定。编译器会检查分支是否覆盖所有可能，若遗漏会给出警告。这种穷尽性检查让很多错误在编译期就被发现。"
+          ],
+          code: `let grade score =
+    if score >= 90 then "优秀"
+    elif score >= 60 then "及格"
+    else "不及格"
+
+printfn "%s" (grade 85)
+
+let describe value =
+    match value with
+    | Some x -> sprintf "得到 %A" x
+    | None -> "没有值"
+
+printfn "%s" (describe (Some 42))
+printfn "%s" (describe None)`,
+          codeCaption: "if 表达式与 match 匹配",
+          keyPoints: [
+            "if 是表达式，各分支必须返回相同类型的值。",
+            "match 把值与模式逐一比较，执行首个匹配分支。",
+            "下划线匹配任意值但不绑定。",
+            "编译器会检查模式匹配是否穷尽。"
+          ]
+        },
+        {
+          title: "第 7 章 · 列表与元组",
+          body: [
+            "列表用方括号加分号表示，例如 [1; 2; 3]，元素类型必须一致。空列表写作方括号。用双冒号可以把元素接到列表前面，这也是递归处理列表时拆解结构的基本方式。",
+            "元组用逗号分隔的多个值表示，元素类型可以不同，常用于把几个相关值打包返回。用括号加逗号可以解构元组，例如 let (x, y) = 一个二元组。",
+            "List 模块提供了 map、filter、fold、head、tail、length、sum 等常用函数。它们都不修改原列表，而是返回新列表或汇总值，符合不可变数据的设计。"
+          ],
+          code: `let nums = [1; 2; 3]
+let pair = (1, "hello")
+
+printfn "%A" nums
+printfn "%A" pair
+printfn "%A" (0 :: nums)
+printfn "%d" (List.length nums)
+printfn "%d" (List.head nums)
+printfn "%A" (List.tail nums)
+printfn "%A" (List.map (fun x -> x * x) nums)
+printfn "%d" (List.sum nums)`,
+          codeCaption: "列表、元组与 List 模块",
+          keyPoints: [
+            "列表元素类型一致，用双冒号在头部添加元素。",
+            "元组元素类型可不同，用于打包多个值。",
+            "List 模块提供 map、filter、fold 等函数。",
+            "列表不可变，操作返回新值而不会修改原列表。"
+          ]
+        },
+        {
+          title: "第 8 章 · 记录与判别联合",
+          body: [
+            "记录用 type 定义，由具名字段组成，例如包含姓名与年龄的人。用花括号创建记录值，用点号访问字段。记录默认不可变，更新时用 with 语法生成一份新记录。",
+            "判别联合用来描述一个值可以是几种不同形态之一，每种形态可以携带不同类型的数据。例如形状可以是圆形或矩形，各自携带不同的参数。",
+            "判别联合与模式匹配配合得天衣无缝：match 的每个分支对应一种形态，并在分支里直接解构出携带的数据。这种组合让领域模型表达得非常清晰且类型安全。"
+          ],
+          code: `type Person = { Name: string; Age: int }
+
+type Shape =
+    | Circle of float
+    | Rectangle of float * float
+
+let person = { Name = "小红"; Age = 20 }
+let older = { person with Age = 21 }
+
+let area shape =
+    match shape with
+    | Circle r -> System.Math.PI * r * r
+    | Rectangle (w, h) -> w * h
+
+printfn "%s" person.Name
+printfn "%A" older
+printfn "%f" (area (Circle 2.0))
+printfn "%f" (area (Rectangle (3.0, 4.0)))`,
+          codeCaption: "记录与判别联合建模",
+          keyPoints: [
+            "记录由具名字段组成，用 with 语法生成更新后的新记录。",
+            "判别联合描述一个值的多种可能形态。",
+            "每种形态可携带不同类型的数据。",
+            "判别联合与模式匹配组合可清晰表达领域模型。"
+          ]
+        },
+        {
+          title: "第 9 章 · 深入模式匹配",
+          body: [
+            "模式匹配可以嵌套在列表、元组与记录结构里，一次完成检查与解构。例如匹配列表时，可以用单元素模式、头尾模式与空列表模式覆盖所有情况。",
+            "在 let 绑定中也能使用模式，例如用元组模式一次绑定多个变量。若模式无法匹配，会抛出运行时异常，因此 let 模式适合确定能匹配的场景。",
+            "match 还支持 when 守卫，在模式匹配成功后再附加条件判断。as 模式可以给整个匹配到的值起一个名字，方便在分支中同时使用整体与局部。"
+          ],
+          code: `let describe value =
+    match value with
+    | [x] -> sprintf "单个元素 %A" x
+    | first :: rest -> sprintf "首元素 %A，其余 %d 个" first (List.length rest)
+    | [] -> "空列表"
+
+let classify n =
+    match n with
+    | x when x > 0 -> "正数"
+    | 0 -> "零"
+    | _ -> "负数"
+
+let (x, y) = (1, 2)
+printfn "%d %d" x y
+printfn "%s" (describe [1])
+printfn "%s" (describe [1; 2; 3])
+printfn "%s" (describe [])
+printfn "%s" (classify 5)`,
+          codeCaption: "列表模式、守卫与元组解构",
+          keyPoints: [
+            "模式可嵌套在列表、元组与记录结构中。",
+            "let 绑定也能使用模式，一次解构多个值。",
+            "when 守卫在模式匹配后再附加条件。",
+            "匹配分支应覆盖所有可能，下划线用于兜底。"
+          ]
+        },
+        {
+          title: "第 10 章 · 管道与函数组合",
+          body: [
+            "管道运算符把左边的值作为最后一个参数传给右边的函数。连续的变换可以自上而下写成一条链，读者顺着数据流阅读，比层层嵌套的调用清晰得多。",
+            "反向管道运算符把函数写在左边、值写在右边，适合强调函数作用的场景。两个大于号组成的组合运算符可以把两个函数合成一个新函数，先执行左边再执行右边。",
+            "管道与 List、Array、Seq 模块配合得尤其好：先映射，再过滤，最后归约，每一步都一目了然。这是 F# 处理数据最常用、也最具辨识度的写法。"
+          ],
+          code: `let square x = x * x
+let isEven x = x % 2 = 0
+
+let result =
+    [1; 2; 3; 4; 5]
+    |> List.map square
+    |> List.filter isEven
+    |> List.sum
+
+printfn "%d" result
+printfn "%d" (square <| 4)
+
+let squareTwice = square >> square
+printfn "%d" (squareTwice 3)`,
+          codeCaption: "管道、反向管道与函数组合",
+          keyPoints: [
+            "管道把左侧值作为右侧函数的最后一个参数。",
+            "反向管道把函数写在左、值写在右。",
+            "两个大于号可把两个函数组合成新函数。",
+            "管道与集合模块配合可写出清晰的数据流水线。"
+          ]
+        },
+        {
+          title: "第 11 章 · 数组、列表与序列",
+          body: [
+            "数组用方括号加竖线表示，元素在内存中连续存放，支持按索引快速访问，但大小固定。列表是链式结构，擅长逐项处理与递归，两者各有适用场景。",
+            "序列用 seq 表达式生成，是惰性求值的集合，只在需要时产生下一个元素，适合处理大文件或无限数据流。Array、List、Seq 三个模块都提供 map、filter、fold 等类似函数。",
+            "数组索引用方括号加下标访问，从零开始。序列可以通过 Seq.toList 或 Seq.toArray 转成具体集合，转换之后就能使用相应的模块函数继续处理。"
+          ],
+          code: `let arr = [| 1; 2; 3 |]
+let lst = [1; 2; 3]
+let seqNums = seq { 1 .. 5 }
+
+printfn "%A" arr
+printfn "%d" arr.[0]
+printfn "%A" (Array.map (fun x -> x * 2) arr)
+printfn "%A" (lst |> List.rev)
+printfn "%A" (seqNums |> Seq.filter (fun x -> x % 2 = 0) |> Seq.toList)`,
+          codeCaption: "数组、列表与序列的使用",
+          keyPoints: [
+            "数组连续存储，支持按索引快速访问。",
+            "列表是链式结构，适合递归与逐项处理。",
+            "序列惰性求值，适合大数据或无限数据流。",
+            "Array、List、Seq 模块提供相似的转换函数。"
+          ]
+        },
+        {
+          title: "第 12 章 · 字符串与格式化",
+          body: [
+            "F# 的字符串用双引号表示，底层就是 .NET 的 System.String，可以直接调用 ToUpper、ToLower、Contains、Split 与 Length 等成员，也能复用所有 .NET 字符串能力。",
+            "printfn 使用格式字符串输出：百分号 s 对应字符串，百分号 d 对应整数，百分号 f 对应浮点数，百分号 b 对应布尔值，百分号 A 用结构化方式打印任意值。",
+            "sprintf 与 printfn 格式相同，但不打印而是返回字符串，常用于构造消息。printf 系列函数是类型安全的，格式符与参数不匹配时编译器会报错。"
+          ],
+          code: `let s = "Hello, LangRings!"
+
+printfn "%s" (s.ToUpper())
+printfn "%s" (s.ToLower())
+printfn "%d" s.Length
+printfn "%b" (s.Contains("Lang"))
+printfn "%A" (s.Split(','))
+printfn "%s" (System.String.Concat("a", "b"))
+
+let message = sprintf "%s 有 %d 个字符" s s.Length
+printfn "%s" message`,
+          codeCaption: "字符串成员与格式化输出",
+          keyPoints: [
+            "F# 字符串就是 .NET 的 System.String。",
+            "ToUpper、Contains、Split 等成员可直接调用。",
+            "printfn 的格式符类型安全，不匹配会编译报错。",
+            "sprintf 返回格式化后的字符串。"
+          ]
+        },
+        {
+          title: "第 13 章 · 类型推断与泛型",
+          body: [
+            "F# 拥有强大的类型推断，编译器能根据函数体自动推导参数与返回值类型，大多数代码无需类型标注。当推断结果不符合预期时，可以用冒号加类型显式说明。",
+            "泛型用单引号开头的类型变量表示，例如撇号加小写字母 a 代表任意类型。identity x = x 会被推断为从任意类型到同一类型的函数，同一个函数可用于整数、字符串或自定义类型。",
+            "显式类型标注常用于公开 API、消除歧义或记录设计意图。记录与判别联合也可以带泛型参数，从而定义可复用的数据结构，例如通用的容器类型。"
+          ],
+          code: `let identity (x: 'a) = x
+printfn "%A" (identity 42)
+printfn "%A" (identity "hello")
+
+let length (xs: 'a list) = List.length xs
+printfn "%d" (length [1; 2; 3])
+
+type Point = { X: float; Y: float }
+
+let distance (p1: Point) (p2: Point) =
+    sqrt ((p1.X - p2.X) ** 2.0 + (p1.Y - p2.Y) ** 2.0)
+
+printfn "%f" (distance { X = 0.0; Y = 0.0 } { X = 3.0; Y = 4.0 })`,
+          codeCaption: "泛型函数与显式类型标注",
+          keyPoints: [
+            "类型推断让大多数代码无需写出类型。",
+            "单引号开头的类型变量表示泛型，如撇号加小写字母 a。",
+            "显式标注可用于公开 API 或消除歧义。",
+            "记录与判别联合也支持泛型参数。"
+          ]
+        },
+        {
+          title: "第 14 章 · 面向对象与 .NET 互操作",
+          body: [
+            "F# 虽以函数式为主，但也能定义类。用 type 类名 参数 = 开始，用 let 定义私有字段，用 member 定义属性与方法。需要变化的字段必须显式写成 let mutable。",
+            "F# 可以直接使用整个 .NET 类库，例如 System.DateTime、System.Text.StringBuilder 或第三方 NuGet 包。调用方式与 C# 基本一致，只是语法略有不同。",
+            "这种互操作让 F# 能渐进式引入现有项目：核心逻辑用函数式写法，需要时调用成熟的 .NET 库。理解成员访问的语法，是把 F# 用在真实工程里的关键一步。"
+          ],
+          code: `type Counter(initial: int) =
+    let mutable current = initial
+
+    member this.Inc() =
+        current <- current + 1
+        current
+
+    member this.Value = current
+
+let counter = Counter(10)
+printfn "%d" (counter.Inc())
+printfn "%d" counter.Value
+
+let now = System.DateTime.Now
+printfn "%A" now`,
+          codeCaption: "定义类与调用 .NET 类型",
+          keyPoints: [
+            "type 可定义类，member 定义属性与方法。",
+            "可变字段必须显式写作 let mutable。",
+            "F# 可直接调用 .NET 类库与 NuGet 包。",
+            "互操作让 F# 能渐进式融入现有项目。"
+          ]
+        },
+        {
+          title: "第 15 章 · 异步编程与学习路线",
+          body: [
+            "异步工作流是 F# 的招牌特性之一。用 async 花括号定义异步计算，用 do! 等待另一个异步操作，用 return 给出结果。它不依赖回调嵌套，写起来像同步代码一样直观。",
+            "Async.Parallel 可以并发执行一组异步计算，Async.RunSynchronously 等待结果，Async.StartAsTask 则转为 .NET 的 Task，方便与其他语言协作。",
+            "生态方面，F# Interactive 用于快速验证，Paket 与 NuGet 管理依赖，Fable 可把 F# 编译到 JavaScript，Saturn 与 Giraffe 用于 Web 开发。建议先扎实掌握函数、模式匹配与管道，再深入异步和类型提供者。"
+          ],
+          code: `let sleepThenValue ms value = async {
+    do! Async.Sleep ms
+    return value
+}
+
+let result =
+    [1; 2; 3]
+    |> List.map (fun x -> sleepThenValue 10 x)
+    |> Async.Parallel
+    |> Async.RunSynchronously
+
+printfn "%A" result
+
+let task = sleepThenValue 10 42 |> Async.StartAsTask
+printfn "%d" task.Result`,
+          codeCaption: "异步工作流与并发执行",
+          keyPoints: [
+            "async 花括号定义异步计算，do! 等待其他异步操作。",
+            "Async.Parallel 并发执行多个异步计算。",
+            "Async.StartAsTask 可转为 .NET 的 Task。",
+            "Fable、Saturn 与 F# Interactive 是重要生态工具。"
+          ]
+        }
+      ]
+    }
+  ]
+});
+
 /* --- languages/go.js --- */
 /* Go · 语言档案（已校准）
    依据：go.dev 官方 Release History、Go 语言发展史资料 */
@@ -4107,6 +6087,556 @@ LANG_REGISTRY.push({
             '通过真实项目（爬虫、API、CLI）巩固。',
             '用 go fmt / go vet / go test 保证质量。',
             '深入方向：net/http、context、sync、pprof 调优。'
+          ]
+        }
+      ]
+    }
+  ]
+});
+
+/* --- languages/groovy.js --- */
+/* Groovy · 语言档案（已校准）
+   依据：Groovy 官方历史、Apache Groovy 发布公告、Gradle 官方资料
+   关键事实：2003 年 James Strachan 与 Bob McWhirter 启动项目；2007 年 1.0；
+   2012 年 Gradle 采用 Groovy 作为构建脚本语言；2015 年 2.4；2020 年 3.0；2023 年 4.0。*/
+LANG_REGISTRY.push({
+  id: "groovy",
+  name: "Groovy",
+  zhName: "Groovy 语言",
+  born: 2003,
+  creator: "James Strachan / Bob McWhirter",
+  color: "#4298b8",
+  paradigm: "动态类型 / JVM / 面向对象 / 脚本",
+  tagline: "运行在 JVM 上的灵活动态语言，既像脚本一样轻快，又能无缝调用 Java，更是 Gradle 构建脚本的灵魂。",
+  flagship: false,
+
+  rings: [
+    {
+      year: 2003,
+      version: "Groovy 项目启动",
+      title: "项目诞生",
+      desc: "James Strachan 与 Bob McWhirter 启动 Groovy，希望为 Java 平台带来一门像 Python 与 Ruby 那样简洁灵活的动态语言。"
+    },
+    {
+      year: 2007,
+      version: "Groovy 1.0",
+      title: "第一个正式版",
+      desc: "Groovy 1.0 发布，确立了与 Java 高度互操作的语法、闭包、动态能力与构建器特性，开始在生产环境中站稳脚跟。"
+    },
+    {
+      year: 2012,
+      version: "Gradle 采用 Groovy",
+      title: "构建生态爆发",
+      desc: "Gradle 选择 Groovy 作为构建脚本语言，借助 DSL 描述构建过程。这一决定让 Groovy 进入几乎所有 Java 项目的工具链。"
+    },
+    {
+      year: 2015,
+      version: "Groovy 2.4",
+      title: "重要稳定版",
+      desc: "Groovy 2.4 发布，带来静态类型检查、静态编译与性能改进，同时保持动态特性，成为被广泛使用的长期版本。"
+    },
+    {
+      year: 2020,
+      version: "Groovy 3.0",
+      title: "语法现代化",
+      desc: "Groovy 3.0 发布，引入 Parrot 解析器、do while 循环、Java 风格 lambda 等语法，并持续提升对最新 Java 版本的兼容。"
+    },
+    {
+      year: 2023,
+      version: "Groovy 4.0",
+      title: "持续进化",
+      desc: "Groovy 4.0 强化 sealed 类型、记录类与 switch 表达式等现代特性，进一步缩短与 Java 语法的距离，生态保持活跃。"
+    }
+  ],
+
+  influencedBy: ["java", "ruby", "python"],
+  influences: ["kotlin", "scala"],
+
+  tutorials: [
+    {
+      id: "groovy-zero",
+      title: "Groovy 零基础完整教程",
+      desc: "从第一行 println 到变量、闭包、集合、元编程与 DSL，循序渐进掌握这门 JVM 上灵活而强大的动态语言。",
+      level: "系统课程",
+      chapters: [
+        {
+          title: "第 1 章 · 认识 Groovy",
+          body: [
+            "Groovy 诞生于 2003 年，由 James Strachan 与 Bob McWhirter 发起，目标是给 Java 平台带来一门更简洁、更灵活的语言。它运行在 JVM 上，语法与 Java 相似，却更加轻快。",
+            "Groovy 是动态类型语言，变量可以不声明类型；它同时支持闭包、元编程与构建器，写脚本和写应用都很顺手。最重要的是，它能直接调用 Java 类库，学习成本因此大幅降低。",
+            "2007 年发布 1.0 后，Groovy 逐渐被生产环境接受。2012 年 Gradle 采用它作为构建脚本语言，让几乎所有 Java 项目都间接接触到了 Groovy，这也是它最广泛的应用场景。"
+          ],
+          keyPoints: [
+            "2003 年启动，目标是让 Java 平台拥有灵活的动态语言。",
+            "运行在 JVM 上，与 Java 类库完全互操作。",
+            "支持动态类型、闭包、元编程与构建器。",
+            "Gradle 构建脚本让 Groovy 进入主流 Java 工具链。"
+          ]
+        },
+        {
+          title: "第 2 章 · 环境与第一个程序",
+          body: [
+            "安装 Groovy 很简单：从官网下载解压后把 bin 目录加入 PATH， macOS 用户也可以用 Homebrew。安装后用 groovy -v 验证版本，用 groovysh 进入交互式命令行练习。",
+            "Groovy 脚本以 .groovy 为扩展名，无需定义类与 main 方法，代码从上到下直接执行。一行代码就能完成任务，这正是脚本语言最直观的地方。",
+            "运行方式是 groovy hello.groovy。println 输出并换行，print 不换行。注释支持双斜杠与斜杠星号，与 Java 一致。Groovy 代码甚至可以不用分号结尾。"
+          ],
+          code: `// hello.groovy —— 第一个 Groovy 程序
+println "Hello, LangRings!"
+
+def name = "Groovy"
+def year = 2003
+println "你好，\${name}！诞生于 \${year} 年"
+
+/* 多行注释
+   分号通常可以省略 */
+print "这一行不换行"
+println "接上一行"`,
+          codeCaption: "第一个 Groovy 脚本与字符串插值",
+          keyPoints: [
+            "用 groovy 命令运行 .groovy 脚本，用 groovysh 交互练习。",
+            "脚本无需 main 方法，代码直接从上到下执行。",
+            "println 换行，print 不换行，行尾分号可省略。",
+            "双引号字符串支持 \${} 插值，是 Groovy 的常用特性。"
+          ]
+        },
+        {
+          title: "第 3 章 · 变量与基本类型",
+          body: [
+            "Groovy 用 def 声明变量，此时类型在运行时推断；也可以显式写出类型，例如 int、String、List。变量声明后，Groovy 会在底层自动装箱为对应的包装类型。",
+            "Groovy 的数字支持 BigDecimal 字面量，例如 3.14 默认是 BigDecimal，这比浮点数更适合金额计算。整数可以用下划线分隔，例如 1_000_000，提高可读性。",
+            "Groovy 一切皆对象，没有Java那种原始类型的区别。用 getClass 可以查看变量所属的类，class 属性则能拿到完整的类型名称，动态特性让类型检查发生在运行时。"
+          ],
+          code: `def i = 42
+def d = 3.14
+def s = "Groovy"
+def flag = true
+def nothing = null
+
+println i.getClass().simpleName
+println d.getClass().simpleName
+println s.getClass().simpleName
+println flag.getClass().simpleName
+println nothing
+
+int explicit = 7
+String text = "显式类型"
+println "explicit = \${explicit}, text = \${text}"`,
+          codeCaption: "def 声明、类型推断与显式类型",
+          keyPoints: [
+            "def 声明变量，类型在运行时推断。",
+            "Groovy 的小数字面量默认是 BigDecimal，适合精确计算。",
+            "Groovy 中一切皆对象，可随时用 getClass 查看类型。",
+            "也可以像 Java 一样显式声明类型。"
+          ]
+        },
+        {
+          title: "第 4 章 · 运算符与表达式",
+          body: [
+            "Groovy 的算术运算符与 Java 类似，但更强大：两个整数相除得到 BigDecimal，乘方用两个星号表示。取模、自增自减与复合赋值运算符都可以使用。",
+            "Groovy 增加了一些实用运算符：in 判断元素是否属于集合，太空船运算符返回负零正表示比较结果，安全导航运算符可以在对象为 null 时避免空指针异常。",
+            "Elvis 运算符是三目运算符的简写，当左侧为真值就取它，否则取右侧默认值，非常适合处理空值。逻辑运算依旧是 &&、|| 与感叹号。"
+          ],
+          code: `println 2 ** 10
+println 7 / 2
+println 7.intdiv(2)
+println 5 % 3
+println "c" in ["a", "b", "c"]
+println 3 <=> 5
+
+def user = null
+println user?.name
+println user?.name ?: "匿名用户"
+
+def score = 85
+println score >= 60 && score < 100`,
+          codeCaption: "乘方、in、安全导航与 Elvis 运算符",
+          keyPoints: [
+            "乘方用两个星号，in 可判断集合是否包含元素。",
+            "安全导航运算符避免 null 对象引发的空指针异常。",
+            "Elvis 运算符为表达式提供简洁的默认值写法。",
+            "太空船运算符用负零正三个值表示比较结果。"
+          ]
+        },
+        {
+          title: "第 5 章 · 输入与输出",
+          body: [
+            "println 是最常用的输出方法，它会调用对象的 toString 再打印并换行。print 不换行，printf 则支持格式化字符串，沿用 C 风格的百分号占位符。",
+            "读取控制台输入可以用 System.console 的 readLine，也可以在脚本里使用 BufferedReader 包装 System.in。Groovy 的 Elvis 运算符能很方便地给空输入设置默认值。",
+            "双引号字符串支持插值，单引号字符串是纯文本。三引号字符串可以保留换行与缩进，适合写多行文本。字符串插值本质是 GString，它在输出时才求值。"
+          ],
+          code: `print "请输入姓名："
+def name = System.console()?.readLine() ?: "匿名"
+println "你好，\${name}！"
+
+def age = 25
+printf("姓名：%s，年龄：%d%n", name, age)
+
+def plain = '这里 \${name} 不会被插值'
+def gstring = "这里 \${name} 会被插值"
+println plain
+println gstring
+
+def multi = '''第一行
+第二行'''
+println multi`,
+          codeCaption: "输入输出、GString 与三引号字符串",
+          keyPoints: [
+            "println 换行，print 不换行，printf 支持格式化。",
+            "System.console 的 readLine 读取一行输入。",
+            "双引号字符串会插值，单引号字符串是纯文本。",
+            "三引号字符串保留换行，适合多行文本。"
+          ]
+        },
+        {
+          title: "第 6 章 · 选择结构",
+          body: [
+            "Groovy 的 if 语句与 Java 写法一致，条件为真时执行对应分支。Groovy 对真值判断更宽松：非空字符串、非零数字、非空集合都视为真，null 与空值视为假。",
+            "switch 在 Groovy 中得到了增强，case 不仅匹配常量，还能匹配类型、范围与正则表达式。这让 switch 可以替代不少冗长的 if 判断链。",
+            "Groovy 还有 Elvis 运算符与三目运算符用于简单条件取值。结合 asType 与 in 运算符，可以写出表达力很强却依然易读的条件逻辑。"
+          ],
+          code: `def score = 85
+
+if (score >= 90) {
+    println "优秀"
+} else if (score >= 60) {
+    println "及格"
+} else {
+    println "不及格"
+}
+
+def grade = score >= 90 ? "A" : score >= 60 ? "B" : "C"
+println "等级：\${grade}"
+
+switch (score) {
+    case 90..100: println "A 档"; break
+    case 60..<90: println "B 档"; break
+    default: println "C 档"
+}
+
+def value = "Groovy"
+switch (value) {
+    case String: println "这是一个字符串"
+    break
+}`,
+          codeCaption: "if、三目运算符与增强 switch",
+          keyPoints: [
+            "Groovy 的真值判断宽松，非空值通常视为真。",
+            "switch 的 case 支持范围与类型匹配。",
+            "三目运算符适合简单的二选一赋值。",
+            "范围表达式用两个点或三个点表示。"
+          ]
+        },
+        {
+          title: "第 7 章 · 循环结构",
+          body: [
+            "Groovy 支持 Java 风格的 for、while 与 do while 循环，同时提供了更简洁的写法。for-in 循环可以直接遍历范围、列表或映射，代码比传统 for 紧凑得多。",
+            "数字对象有 times、upto 与 downto 方法，把常见计数循环写得非常自然。每个数字都能调用这些方法，块里的 it 代表当前数字。",
+            "集合的 each 方法是最常用的遍历方式，支持单参数与键值对两种形式。循环里用 break 退出、continue 跳过本轮，在闭包中它们的行为与 Java 中一致。"
+          ],
+          code: `for (i in 1..5) {
+    print "\${i} "
+}
+println ""
+
+5.times { i -> print "\${i + 1} " }
+println ""
+
+3.upto(6) { print "\${it} " }
+println ""
+
+def sum = 0
+for (i in 1..10) {
+    sum += i
+}
+println "1 到 10 的和 = \${sum}"
+
+def list = ["a", "b", "c"]
+list.eachWithIndex { item, idx ->
+    println "\${idx}: \${item}"
+}`,
+          codeCaption: "for-in、times、upto 与 eachWithIndex",
+          keyPoints: [
+            "for-in 直接遍历范围与集合，写法简洁。",
+            "times、upto、downto 把计数循环变成方法调用。",
+            "each 与 eachWithIndex 是遍历集合的常用方法。",
+            "闭包默认参数名是 it，也可显式声明。"
+          ]
+        },
+        {
+          title: "第 8 章 · 字符串与 GString",
+          body: [
+            "Groovy 的字符串有单引号与双引号两种：单引号是普通字符串，双引号支持插值，插值后的结果是一个 GString 对象。需要保留换行的多行文本可以用三引号。",
+            "字符串方法非常丰富：toUpperCase 与 toLowerCase 转换大小写，trim 去空白，split 切分，replace 替换，contains 判断包含，startsWith 判断前缀。",
+            "插值表达式里可以写任意 Groovy 代码，例如方法调用与算术运算。要注意 GString 与 String 并不总是相等，需要时可用 toString 显式转换。"
+          ],
+          code: `def name = "Groovy"
+def gs = "你好，\${name}！1 + 2 = \${1 + 2}"
+println gs.getClass().simpleName
+println gs.toString()
+
+def s = "  Hello, LangRings  "
+println s.trim()
+println s.toUpperCase()
+println s.toLowerCase()
+println s.contains("LangRings")
+println s.replace("LangRings", "Groovy")
+println s.split(",").size()
+
+def multi = """第一行
+第二行：\${name}"""
+println multi`,
+          codeCaption: "GString 插值与字符串常用方法",
+          keyPoints: [
+            "双引号字符串支持插值，结果是 GString。",
+            "单引号字符串是纯文本，不做插值。",
+            "trim、split、replace、contains 是常用方法。",
+            "必要时用 toString 把 GString 转成 String。"
+          ]
+        },
+        {
+          title: "第 9 章 · 列表与映射",
+          body: [
+            "列表用方括号创建，可以存放任意类型的元素。索引从零开始，负索引从末尾倒数，用范围切片可以一次取出多个元素。列表支持追加、插入、排序与去重等操作。",
+            "映射用方括号加键值对创建，键默认是字符串，访问时用方括号加键名或点语法。映射的遍历可以用 each，同时拿到键与值两个参数。",
+            "Groovy 为集合提供了大量函数式方法：collect 变换元素，findAll 按条件筛选，inject 归约，any 与 every 做存在性判断。链式调用让数据处理非常流畅。"
+          ],
+          code: `def list = [1, 2, 3, 4, 5]
+println list[0]
+println list[-1]
+println list[1..3]
+list << 6
+println list
+
+println list.collect { it * it }
+println list.findAll { it % 2 == 0 }
+println list.inject(0) { acc, n -> acc + n }
+println list.any { it > 5 }
+
+def map = [name: "Groovy", born: 2003]
+println map.name
+println map["born"]
+map.creator = "James Strachan"
+map.each { k, v -> println "\${k} = \${v}" }`,
+          codeCaption: "List 与 Map 的创建、访问与函数式处理",
+          keyPoints: [
+            "列表与映射都用方括号创建，语法简洁。",
+            "负索引从末尾倒数，范围可用来切片。",
+            "collect、findAll、inject 是常用集合方法。",
+            "映射支持点语法访问，遍历时可同时拿到键值。"
+          ]
+        },
+        {
+          title: "第 10 章 · 闭包",
+          body: [
+            "闭包是 Groovy 最重要的特性之一，本质是一段可以当作值传递的代码块，用花括号定义。闭包可以赋值给变量、作为参数传入方法，也能从方法中返回。",
+            "闭包能捕获定义处的局部变量，形成闭包。默认参数名是 it，也可以显式声明多个参数。调用闭包用 call 方法，或者像方法一样直接用括号加参数。",
+            "闭包可以指定 owner 与 delegate，这让它成为实现 DSL 的关键。集合的 each、collect、findAll 等方法都接受闭包，掌握闭包就等于掌握了 Groovy 的表达力核心。"
+          ],
+          code: `def square = { x -> x * x }
+println square(5)
+println square.call(6)
+
+def factor = 3
+def multiply = { x -> x * factor }
+println multiply(4)
+
+def add = { a, b -> a + b }
+println add(2, 3)
+
+def apply = { value, func -> func(value) }
+println apply(10) { it * 2 }
+
+def result = [1, 2, 3].collect { it * 10 }
+println result`,
+          codeCaption: "闭包定义、捕获变量与作为参数传递",
+          keyPoints: [
+            "闭包用花括号定义，可赋值、传参和返回。",
+            "闭包捕获外部变量，形成闭包。",
+            "默认参数名是 it，也可用箭头显式声明。",
+            "集合方法与闭包配合是 Groovy 的核心写法。"
+          ]
+        },
+        {
+          title: "第 11 章 · 类与对象",
+          body: [
+            "Groovy 可以用 class 定义类，写法比 Java 简洁：字段默认是私有的，并自动生成 getter 与 setter。构造器参数可以直接写在类声明中，编译器会生成带参构造。",
+            "创建对象用 new，访问属性时可以直接用点语法，底层会自动调用 getter 或 setter。Groovy 还支持命名参数构造，让对象创建过程更清晰。",
+            "Groovy 类默认实现 Comparable 等接口的行为很灵活，也支持继承、接口与抽象类。脚本文件本身会被编译成一个类，顶层语句会放进 run 方法中执行。"
+          ],
+          code: `class Person {
+    String name
+    int age
+
+    Person(String name, int age) {
+        this.name = name
+        this.age = age
+    }
+
+    String introduce() {
+        "我叫\${name}，今年\${age}岁。"
+    }
+
+    boolean isAdult() {
+        age >= 18
+    }
+}
+
+def p = new Person("小红", 20)
+println p.introduce()
+println p.adult
+p.age = 21
+println "现在 \${p.age} 岁"
+
+def q = new Person(name: "小明", age: 16)
+println q.introduce()`,
+          codeCaption: "类定义、属性访问与命名参数构造",
+          keyPoints: [
+            "class 定义类，字段自动生成 getter 与 setter。",
+            "点语法访问属性，底层调用访问器方法。",
+            "Groovy 支持命名参数形式的构造调用。",
+            "脚本文件本身会被编译成一个类。"
+          ]
+        },
+        {
+          title: "第 12 章 · 元编程",
+          body: [
+            "元编程是 Groovy 的招牌能力：可以在运行时为类添加方法、拦截方法调用、动态创建对象。这让框架能用很少的代码实现强大的功能。",
+            "metaClass 是每个对象都有的元对象，通过它可以给已有类动态添加方法，即使这个类来自 Java 标准库。methodMissing 与 propertyMissing 可以统一处理不存在的方法或属性。",
+            "Expando 是一种可动态增减属性的对象，适合快速构造临时数据结构。元编程功能强大，但过度使用会降低代码可读性，应当在框架或 DSL 场景中谨慎使用。"
+          ],
+          code: `String.metaClass.shout = { -> delegate.toUpperCase() + "!" }
+println "hello".shout()
+
+class Dynamic {
+    def methodMissing(String name, args) {
+        "调用了不存在的方法：\${name}"
+    }
+}
+def d = new Dynamic()
+println d.sayHello("Groovy")
+
+def expando = new Expando()
+expando.name = "LangRings"
+expando.greet = { "你好，\${name}" }
+println expando.greet()
+
+println 5.times { print it }`,
+          codeCaption: "metaClass、methodMissing 与 Expando",
+          keyPoints: [
+            "metaClass 可在运行时为类添加方法。",
+            "methodMissing 统一处理不存在的方法调用。",
+            "Expando 支持动态添加属性与闭包。",
+            "元编程强大但应谨慎使用，避免滥用。"
+          ]
+        },
+        {
+          title: "第 13 章 · 构建器与 DSL",
+          body: [
+            "构建器是 Groovy 实现 DSL 的常用手段。通过 Builder 类与闭包结合，可以用接近自然语言的语法创建树形结构或配置数据，代码既简洁又直观。",
+            "标准库提供 MarkupBuilder 与 JsonBuilder，分别用来生成 XML 与 JSON。闭包的 delegate 被切换到构建器上，于是里面的方法调用会被解释为节点或字段。",
+            "Gradle 的构建脚本正是这种思想的典型应用：用一段 Groovy 代码描述依赖、任务与插件，比传统的 XML 配置更易读写。自定义 DSL 时通常用方法链加闭包。"
+          ],
+          code: `import groovy.json.JsonOutput
+
+def data = [name: "LangRings", langs: ["Groovy", "Clojure"]]
+def json = JsonOutput.toJson(data)
+println JsonOutput.prettyPrint(json)
+
+class HtmlBuilder {
+    String content = ""
+    def html(Closure c) {
+        content += "<html>"
+        c.delegate = this
+        c.call()
+        content += "</html>"
+        content
+    }
+    def body(Closure c) {
+        content += "<body>"
+        c.call()
+        content += "</body>"
+    }
+    def p(String text) { content += "<p>\${text}</p>" }
+}
+
+def b = new HtmlBuilder()
+println b.html {
+    body {
+        p "你好，Groovy DSL"
+    }
+}`,
+          codeCaption: "JsonBuilder 输出与自建简易 DSL",
+          keyPoints: [
+            "构建器用闭包描述树形结构，是 DSL 的核心工具。",
+            "JsonBuilder 与 MarkupBuilder 分别生成 JSON 与 XML。",
+            "闭包的 delegate 决定其中方法调用的去向。",
+            "Gradle 构建脚本是 Groovy DSL 的经典应用。"
+          ]
+        },
+        {
+          title: "第 14 章 · 与 Java 互操作",
+          body: [
+            "Groovy 运行在 JVM 上，可以直接使用任何 Java 类库：import 后照常 new 对象、调用方法即可。这种无缝互操作是 Groovy 最大的实用优势之一。",
+            "Groovy 集合可以传给期望 Java 接口的方法，闭包也能自动转换为 SAM 接口的实现。反过来，Groovy 类也能被 Java 代码正常引用，只是需要把 Groovy 库加入依赖。",
+            "Gradle 使用 Groovy 编写构建脚本，是它最著名的应用场景。理解了 Groovy 的语法与闭包，读懂并改造 build.gradle 文件就变得轻松许多。"
+          ],
+          code: `import java.time.LocalDate
+import java.util.ArrayList
+
+def today = LocalDate.now()
+println "今天：\${today}"
+println "明年：\${today.plusYears(1)}"
+
+def list = new ArrayList<Integer>()
+list.add(3)
+list.add(1)
+list.add(2)
+println list.sort()
+
+def comparator = { a, b -> a <=> b } as Comparator
+println comparator.compare(2, 5)
+
+// Gradle 构建脚本片段示意
+// dependencies {
+//     implementation "org.codehaus.groovy:groovy:3.0.9"
+// }`,
+          codeCaption: "调用 Java 类库、闭包转接口与 Gradle 片段",
+          keyPoints: [
+            "Groovy 可直接 import 并使用 Java 类。",
+            "闭包可通过 as 转换为 SAM 接口实现。",
+            "Groovy 类也能被 Java 代码引用。",
+            "Gradle 的 build.gradle 是 Groovy DSL 的典型应用。"
+          ]
+        },
+        {
+          title: "第 15 章 · Spock 测试与学习路线",
+          body: [
+            "Spock 是 Groovy 生态中最受欢迎的测试框架，它用 given、when、then 这样的自然语言标签组织测试，可读性和表达力都很出色，尤其适合行为驱动开发。",
+            "Groovy 生态还包括 Grails Web 框架、Grab 依赖管理、GPars 并发库等。由于语法与 Java 接近，Java 开发者往往能在很短时间内上手 Groovy。",
+            "学习路线建议：先熟悉脚本语法与集合方法，再重点攻克闭包，然后了解类与元编程，最后结合 Gradle 构建脚本与 Spock 测试实战。闭包是贯穿 Groovy 各处的红线。"
+          ],
+          code: `// 用普通 Groovy 代码模拟 Spock 测试数据驱动的思想
+def cases = [
+    [score: 95, expected: "A"],
+    [score: 75, expected: "B"],
+    [score: 55, expected: "C"]
+]
+
+def grade = { int score ->
+    score >= 90 ? "A" : score >= 60 ? "B" : "C"
+}
+
+cases.each { c ->
+    def actual = grade(c.score)
+    assert actual == c.expected : "输入 \${c.score}，期望 \${c.expected}，实际 \${actual}"
+    println "通过：\${c.score} -> \${actual}"
+}`,
+          codeCaption: "模拟 Spock 数据驱动测试与断言",
+          keyPoints: [
+            "Spock 用 given/when/then 组织测试，可读性强。",
+            "Grails、GPars、Grab 是 Groovy 生态的重要成员。",
+            "Java 开发者上手 Groovy 通常很快。",
+            "学习路线：脚本 → 集合 → 闭包 → 元编程 → Gradle 与 Spock。"
           ]
         }
       ]
@@ -7567,6 +10097,1082 @@ end`,
   ]
 });
 
+/* --- languages/matlab.js --- */
+/* MATLAB · 语言档案（已校准）
+   依据：MATLAB 官方历史、MathWorks 发布说明、LINPACK 发展史
+   关键事实：1970 年代 Cleve Moler 编写 Fortran 数值辅助程序；
+   1984 年 MathWorks 成立并发布 MATLAB 1.0；1990 年代工具箱生态成形；
+   2004 年 MATLAB 7（R14）；2020 年后以 R202x 版本持续更新。
+   定位：矩阵计算、工程仿真与科学可视化的标准环境。*/
+LANG_REGISTRY.push({
+  id: "matlab",
+  name: "MATLAB",
+  zhName: "矩阵实验室",
+  born: 1984,
+  creator: "Cleve Moler / MathWorks",
+  color: "#e16737",
+  paradigm: "数值计算 / 矩阵语言 / 命令式与函数式",
+  tagline: "以矩阵为核心的科学计算环境，把复杂的数值算法浓缩成简洁表达式，是工程与科研的必备工具。",
+  flagship: false,
+
+  rings: [
+    {
+      year: 1979,
+      version: "LINPACK Fortran 例程",
+      title: "源于数值计算",
+      desc: "Cleve Moler 为提高学生使用 LINPACK 与 EISPACK 数值库的效率，编写了一批 Fortran 辅助程序。这些交互式例程是 MATLAB 的直接前身，矩阵计算的思想由此奠基。"
+    },
+    {
+      year: 1984,
+      version: "MATLAB 1.0",
+      title: "正式诞生",
+      desc: "Cleve Moler 与 Jack Little、Steve Bangert 共同创立 MathWorks，并发布 MATLAB 1.0。它把 Fortran 例程用 C 语言重写，加入可编程语法与绘图功能，从此走向商业化。"
+    },
+    {
+      year: 1992,
+      version: "MATLAB 4 / 工具箱",
+      title: "工具箱生态成形",
+      desc: "MATLAB 4 带来更完善的图形与句柄图形系统，各个专业领域的工具箱相继出现。信号处理、控制系统、图像处理等工具箱让不同学科的工程师都能直接用上现成算法。"
+    },
+    {
+      year: 2004,
+      version: "MATLAB 7 (R14)",
+      title: "迈向现代",
+      desc: "MATLAB 7 发布，引入新版编辑器、匿名函数、函数句柄与更强大的数组类型。这一代版本在易用性与语言表达力上大幅提升，巩固了它在工程计算中的地位。"
+    },
+    {
+      year: 2016,
+      version: "R2016b",
+      title: "隐式扩展与字符串",
+      desc: "R2016b 引入隐式扩展，让不同尺寸的数组可以直接按元素运算，代码更接近数学写法；同时推出 string 字符串类型与实时脚本，改善了文本处理与交互式教学体验。"
+    },
+    {
+      year: 2020,
+      version: "R2020a",
+      title: "智能与云端",
+      desc: "这一时期的 MATLAB 深度整合人工智能、深度学习与云计算工具箱，实时编辑器支持在文档里混合代码、输出与说明，让算法探索和成果分享都更加顺畅。"
+    },
+    {
+      year: 2024,
+      version: "R2024b",
+      title: "持续进化",
+      desc: "MATLAB 保持每年两次的发布节奏，不断优化性能、图形渲染与工具箱覆盖。它仍是高校教学、工业研发与科学仿真中的主力语言之一。"
+    }
+  ],
+
+  influencedBy: ["fortran", "c", "cobol"],
+  influences: ["python", "r", "julia"],
+
+  tutorials: [
+    {
+      id: "matlab-zero",
+      title: "MATLAB 零基础完整教程",
+      desc: "从第一行 disp 到矩阵运算、流程控制、函数与绘图，再到文件读写和 Simulink 生态，循序渐进掌握这门以矩阵为第一公民的工程计算语言。",
+      level: "系统课程",
+      chapters: [
+        {
+          title: "第 1 章 · 认识 MATLAB",
+          body: [
+            "MATLAB 的名字来自 Matrix Laboratory，意为矩阵实验室。它最初是 Cleve Moler 为方便学生调用 LINPACK 与 EISPACK 数值库而写的 Fortran 辅助程序，后来由 MathWorks 公司商业化，于 1984 年推出首个版本。",
+            "MATLAB 把矩阵作为最基本的数据对象，标量只是特殊的一乘一矩阵。它的语法贴近数学书写习惯，一条语句就能完成整段向量化计算，因此在信号处理、控制系统与数值仿真中大受欢迎。",
+            "MATLAB 还是一个完整的开发环境：命令窗口、编辑器、工作区与专业工具箱集成在一起。本教程从零开始，先讲变量与矩阵，再讲流程控制、函数与绘图，最后认识 Simulink 与学习路线。"
+          ],
+          keyPoints: [
+            "名字源自矩阵实验室，一切数据都以矩阵为核心。",
+            "诞生于 Fortran 数值计算辅助程序，1984 年商业化。",
+            "语法贴近数学书写，向量化计算是最大特色。",
+            "集开发环境、绘图与专业工具箱于一体。"
+          ],
+          code: `% 矩阵是 MATLAB 的核心
+A = [1 2; 3 4];
+b = [5; 6];
+x = A \\ b;
+disp(x);`,
+          codeCaption: "用一条语句求解线性方程组"
+        },
+        {
+          title: "第 2 章 · 环境与第一个程序",
+          body: [
+            "安装 MATLAB 后，主界面由命令窗口、左侧当前文件夹、右侧工作区和下方命令历史组成。命令窗口适合即时试验，编辑器用来写脚本，两者配合可以边写边看结果。",
+            "新建脚本文件 hello.m，用 disp 输出文本，用 fprintf 做格式化输出。文件名必须以字母开头且不含空格，运行时在命令窗口输入文件名即可，末尾的分号用来抑制输出。",
+            "MATLAB 语句从上到下执行，不需要 main 函数。注释以百分号开头，选中代码按 F9 可以单独运行选中的部分，这是调试时非常实用的技巧。"
+          ],
+          code: `% hello.m —— 第一个 MATLAB 脚本
+disp('Hello, LangRings!');
+x = 1 + 2;
+fprintf('1 + 2 = %d\\n', x);
+name = 'Matz';
+fprintf('你好, %s!\\n', name);`,
+          codeCaption: "第一个 MATLAB 脚本",
+          keyPoints: [
+            "命令窗口用于即时试验，编辑器用于编写脚本。",
+            "脚本文件名以字母开头，运行时直接输入文件名。",
+            "分号可以抑制语句输出，百分号开头是注释。",
+            "选中代码按 F9 可单独执行，便于调试。"
+          ]
+        },
+        {
+          title: "第 3 章 · 变量与基本类型",
+          body: [
+            "MATLAB 变量无需声明类型，赋值即创建，变量名区分大小写且以字母开头。默认数值类型是双精度浮点数 double，此外还有单精度 single、整数类型、逻辑值 logical 与字符 char。",
+            "用 who 查看当前变量名单，用 whos 查看名称、尺寸、字节数与类型。clear 可以清除变量，clc 清空命令窗口，这两个命令在日常调试中会被反复使用。",
+            "字符用单引号包围，本质上是一个字符数组。从 R2016b 起还有 string 字符串类型，它用双引号包围，支持更自然的拼接与比较，处理文本时更加方便。"
+          ],
+          code: `x = 42;
+y = 3.14;
+flag = true;
+ch = 'A';
+txt = "MATLAB 字符串";
+whos
+clear y
+who`,
+          codeCaption: "变量、类型与工作区查看",
+          keyPoints: [
+            "变量无需声明，赋值即创建，且区分大小写。",
+            "默认数值类型是双精度 double。",
+            "who 列出变量，whos 显示尺寸与类型等详情。",
+            "clear 清除变量，clc 清空命令窗口。"
+          ]
+        },
+        {
+          title: "第 4 章 · 矩阵与数组基础",
+          body: [
+            "创建矩阵用方括号，同一行元素用空格或逗号分隔，不同行用分号分隔。标量是特殊矩阵，向量是只有一行或一列的矩阵，理解这一点就理解了大半 MATLAB 语法。",
+            "索引从 1 开始，与多数编程语言不同。A(2,3) 表示第二行第三列，冒号表示整行或整列，A(2,:) 取第二行，A(:,3) 取第三列。end 关键字代表最后一个索引。",
+            "冒号运算符还能生成等差数列，1:5 得到一到五。linspace 按数量生成等距向量，zeros、ones、eye 则创建常用的特殊矩阵，它们是初始化数组的常用手段。"
+          ],
+          code: `A = [1 2 3; 4 5 6; 7 8 9];
+row = A(2, :);
+col = A(:, 3);
+elem = A(2, 3);
+last = A(end, end);
+v = 1:5;
+w = linspace(0, 1, 5);
+Z = zeros(2, 3);
+disp(row); disp(col); disp(w);`,
+          codeCaption: "矩阵创建与索引",
+          keyPoints: [
+            "方括号创建矩阵，空格分隔同行元素，分号换行。",
+            "索引从 1 开始，冒号代表整行或整列。",
+            "end 表示最后一个索引，可简化边界访问。",
+            "冒号、linspace、zeros 是常用的构造工具。"
+          ]
+        },
+        {
+          title: "第 5 章 · 运算符与表达式",
+          body: [
+            "MATLAB 区分矩阵运算与逐元素运算。星号是标准矩阵乘法，反斜杠是左除，用来求解线性方程组；而在运算符前加一个点，例如点乘与点除，就变成对元素逐个计算。",
+            "加减法对矩阵与逐元素是一致的，乘方运算同样分矩阵幂与逐元素幂。两个整数相除默认得到浮点数，这与某些语言不同，因为 MATLAB 默认类型是 double。",
+            "关系运算符返回逻辑矩阵，可以与逻辑与、或、非组合。把逻辑矩阵作为索引，就能按条件取出元素，这种逻辑索引是筛选数据最直观的方式。"
+          ],
+          code: `A = [1 2; 3 4];
+B = [5 6; 7 8];
+C = A + B;
+D = A * B;
+E = A .* B;
+F = A \\ B;
+g = 2 ^ 10;
+h = 7 / 2;
+idx = A > 2;
+disp(D); disp(E); disp(F);`,
+          codeCaption: "矩阵运算与逐元素运算的区别",
+          keyPoints: [
+            "星号是矩阵乘法，点星号是逐元素乘法。",
+            "反斜杠为左除，可直接求解线性方程组。",
+            "默认数值类型是双精度浮点数。",
+            "关系运算产生逻辑矩阵，可用于逻辑索引。"
+          ]
+        },
+        {
+          title: "第 6 章 · 输入与输出",
+          body: [
+            "input 函数从命令窗口读取数据，第二个参数传入字母 s 时把输入当作文本。disp 直接显示变量内容，fprintf 则支持格式化输出，百分号 d 对应整数，百分号 f 对应浮点数。",
+            "sprintf 把格式化结果存成字符串而不直接打印，适合拼接提示文本。格式化串里可以指定宽度与精度，例如保留两位小数，让输出整齐美观。",
+            "save 把工作区变量保存为 mat 文件，load 再读回来。处理外部数据时常用 readtable 与 writetable，它们能直接读写带表头的表格文件。"
+          ],
+          code: `name = input('请输入姓名：', 's');
+age = input('请输入年龄：');
+fprintf('%s 今年 %d 岁\\n', name, age);
+s = sprintf('圆周率约为 %.4f', pi);
+disp(s);
+save('data.mat', 'name', 'age');
+clear name age
+load('data.mat');
+disp(name);`,
+          codeCaption: "输入输出与工作区保存",
+          keyPoints: [
+            "input 加参数 s 表示把输入当作字符串读取。",
+            "disp 直接显示，fprintf 支持格式化输出。",
+            "sprintf 生成字符串而不打印。",
+            "save 与 load 用于保存和恢复工作区变量。"
+          ]
+        },
+        {
+          title: "第 7 章 · 选择结构",
+          body: [
+            "if 语句以 end 结尾，条件成立时执行对应分支，elseif 实现多分支，else 处理其余情况。条件表达式结果是逻辑值，非零数值在用作条件时也视为真。",
+            "switch 语句根据表达式的值匹配 case，case 后可以是一个值或由花括号包围的多个候选值，otherwise 处理所有未匹配的情况，适合离散取值的分派。",
+            "MATLAB 没有三元运算符，但可以把简单判断写成逻辑表达式。注意代码缩进虽不影响语法，却极大影响可读性，养成缩进习惯非常重要。"
+          ],
+          code: `score = 85;
+if score >= 90
+    disp('优秀');
+elseif score >= 60
+    disp('及格');
+else
+    disp('不及格');
+end
+
+switch score / 10
+    case {9, 10}
+        disp('A');
+    case {8, 7}
+        disp('B');
+    otherwise
+        disp('C');
+end`,
+          codeCaption: "if 与 switch 选择结构",
+          keyPoints: [
+            "if 块以 end 结束，elseif 实现多分支判断。",
+            "switch 的 case 可用花括号列出多个候选值。",
+            "otherwise 处理所有未被匹配的分支。",
+            "条件应为逻辑值，非零数值也视为真。"
+          ]
+        },
+        {
+          title: "第 8 章 · 循环结构",
+          body: [
+            "for 循环让计数器依次取遍一个向量，最常见的写法是 for i = 1:n。循环体以 end 结尾，配合步长可以写成 1:2:10，表示每次递增二。",
+            "while 循环在条件为真时反复执行，适合迭代次数事先未知的场景。break 立即退出循环，continue 跳过本次迭代直接进入下一轮，含义与其他语言一致。",
+            "MATLAB 强项在于向量化：能用 sum、cumsum、矩阵运算完成的事，尽量不写循环。循环在 MATLAB 中相对较慢，把思路转化为整块数组运算往往能带来数量级的加速。"
+          ],
+          code: `s = 0;
+for i = 1:10
+    s = s + i;
+end
+fprintf('1 到 10 的和 = %d\\n', s);
+
+i = 1;
+while i <= 5
+    fprintf('i = %d\\n', i);
+    i = i + 1;
+end
+
+v = 1:10;
+total = sum(v);
+fprintf('向量化结果 = %d\\n', total);`,
+          codeCaption: "for、while 与向量化对比",
+          keyPoints: [
+            "for 让计数器遍历向量，可用步长控制递增。",
+            "while 在条件为真时持续执行。",
+            "break 退出循环，continue 跳过本次迭代。",
+            "向量化运算通常远快于显式循环。"
+          ]
+        },
+        {
+          title: "第 9 章 · 数组与矩阵运算",
+          body: [
+            "size 返回矩阵各维度长度，length 返回最长维度，numel 返回元素总数。sum、mean、max、min 等统计函数可以指定作用维度，默认按列计算。",
+            "转置运算符是单引号，reshape 在不改变元素顺序的前提下重排尺寸。冒号把矩阵拉直成列向量，这在需要统一处理所有元素时非常方便。",
+            "find 返回满足条件的元素位置，而更常用的是直接用逻辑矩阵索引取值。例如 A(A>4) 一次取出所有大于四的元素，代码简洁且易于理解。"
+          ],
+          code: `A = [1 2 3; 4 5 6];
+[m, n] = size(A);
+colSum = sum(A, 1);
+rowMean = mean(A, 2);
+B = A';
+C = reshape(A, 3, 2);
+flat = A(:);
+idx = find(A > 4);
+vals = A(A > 4);
+fprintf('尺寸 %d x %d，共 %d 个元素\\n', m, n, numel(A));`,
+          codeCaption: "矩阵尺寸、统计与逻辑索引",
+          keyPoints: [
+            "size 返回各维长度，numel 返回元素总数。",
+            "sum、mean 等函数可指定按行或按列计算。",
+            "单引号转置，reshape 改变尺寸但不改变元素。",
+            "逻辑索引能按条件直接提取元素。"
+          ]
+        },
+        {
+          title: "第 10 章 · 字符串与元胞数组",
+          body: [
+            "字符数组用单引号创建，支持 upper、lower、length 等函数，strsplit 按分隔符切分，strjoin 把片段重新连接。字符串 string 类型用双引号创建，拼接与比较更直观。",
+            "元胞数组用花括号创建，每个单元可以存放不同类型的数据，用花括号索引取出实际内容。它适合把文本、数字与矩阵混合组织在一起。",
+            "结构体用点号定义字段，例如 st.name 与 st.age，可以按名字组织相关信息。处理表格数据时，table 类型更进一步，兼具列名与列式访问能力。"
+          ],
+          code: `s = 'Hello, MATLAB';
+disp(upper(s));
+disp(length(s));
+parts = strsplit(s, ',');
+disp(strjoin(parts, '-'));
+
+txt = "MATLAB 字符串";
+disp(txt + " 很好用");
+
+c = {'apple', 3.14, true};
+disp(c{1});
+
+st.name = '小明';
+st.age = 20;
+fprintf('%s 今年 %d 岁\\n', st.name, st.age);`,
+          codeCaption: "字符、字符串、元胞与结构体",
+          keyPoints: [
+            "字符数组用单引号，string 类型用双引号。",
+            "strsplit 切分字符串，strjoin 重新拼接。",
+            "元胞数组可混合类型，用花括号索引取内容。",
+            "结构体用点号访问字段，适合组织记录。"
+          ]
+        },
+        {
+          title: "第 11 章 · 函数",
+          body: [
+            "函数以 function 开头，格式为 function 输出 = 函数名(输入)，并以 end 结尾。函数文件名通常与函数名一致，函数内部变量是局部变量，不会污染基础工作区。",
+            "脚本文件也可以包含函数，但函数必须放在文件末尾，且脚本中的函数只能被该脚本及同文件其他函数调用。多个函数可以依次写在同一文件里，第一个是主函数。",
+            "匿名函数用 at 符号加括号定义，适合快速创建简单函数并作为参数传递。nargin 与 nargout 能查询实际传入和请求的参数个数，varargin 支持可变数量的输入。"
+          ],
+          code: `r = 3;
+a = circleArea(r);
+fprintf('半径 %d 的圆面积 = %.2f\\n', r, a);
+
+f = @(x) x ^ 2 + 1;
+disp(f(4));
+
+function area = circleArea(radius)
+    area = pi * radius ^ 2;
+end`,
+          codeCaption: "局部函数与匿名函数",
+          keyPoints: [
+            "function 定义函数，变量默认是局部的。",
+            "脚本内的函数必须写在文件末尾。",
+            "at 符号定义匿名函数，便于快速传参。",
+            "nargin、varargin 处理可变输入。"
+          ]
+        },
+        {
+          title: "第 12 章 · 脚本、作用域与调试",
+          body: [
+            "脚本直接操作基础工作区的变量，适合把一系列命令串起来执行；函数拥有独立工作区，只能通过输入输出交换数据。理解这一点，就能避免许多难以察觉的变量冲突。",
+            "global 声明全局变量，让不同函数共享同一份数据，但要谨慎使用，因为它破坏了函数的独立性。persistent 变量则在函数调用之间保持值，适合计数或缓存。",
+            "调试时可以设置断点、单步执行并查看工作区数值。try catch 结构能捕获运行错误，在 catch 块中记录原因，让程序在异常情况下仍能给出友好提示。"
+          ],
+          code: `global GLOBAL_COUNT
+GLOBAL_COUNT = 0;
+increment();
+increment();
+fprintf('计数 = %d\\n', GLOBAL_COUNT);
+
+try
+    x = 10 / 0;
+catch err
+    fprintf('捕获错误：%s\\n', err.message);
+end
+
+function increment()
+    global GLOBAL_COUNT
+    GLOBAL_COUNT = GLOBAL_COUNT + 1;
+end`,
+          codeCaption: "全局变量与异常捕获",
+          keyPoints: [
+            "脚本共享基础工作区，函数拥有独立工作区。",
+            "global 共享数据，persistent 在调用间保持值。",
+            "breakpoint 与单步执行是常用调试手段。",
+            "try catch 用于捕获并报告运行错误。"
+          ]
+        },
+        {
+          title: "第 13 章 · 绘图与可视化",
+          body: [
+            "plot 是最基本的二维绘图函数，传入 x 与 y 向量即可画线。第三个参数可以指定线型与颜色，例如蓝色实线或红色虚线，LineWidth 属性控制线宽。",
+            "hold on 让多张图叠加在同一坐标系，xlabel、ylabel、title 添加标签与标题，legend 显示图例，grid on 打开网格。figure 则新建图形窗口。",
+            "subplot 把窗口切成网格，分别绘制多张子图。MATLAB 还支持三维曲线、曲面与等高线，配合工具箱可以做出出版级质量的图形。"
+          ],
+          code: `x = linspace(0, 2*pi, 100);
+figure;
+plot(x, sin(x), 'b-', 'LineWidth', 2);
+hold on;
+plot(x, cos(x), 'r--', 'LineWidth', 2);
+xlabel('x');
+ylabel('y');
+title('正弦与余弦曲线');
+legend('sin(x)', 'cos(x)');
+grid on;
+
+subplot(1, 2, 1);
+plot(x, sin(x));
+subplot(1, 2, 2);
+plot(x, cos(x));`,
+          codeCaption: "二维绘图与子图布局",
+          keyPoints: [
+            "plot 绘制二维曲线，可指定颜色与线型。",
+            "hold on 叠加图形，legend 显示图例。",
+            "xlabel、ylabel、title 添加说明，grid on 显示网格。",
+            "subplot 在一个窗口内排列多张子图。"
+          ]
+        },
+        {
+          title: "第 14 章 · 文件读写与数据导入",
+          body: [
+            "readtable 把带表头的表格文件读成 table 类型，列可以通过点号访问，writetable 则把 table 写回文件。对于纯数值文件，load 与 save 操作 mat 格式最快捷。",
+            "fopen 打开文件并返回文件标识，fprintf 配合标识把格式化文本写入文件，最后用 fclose 关闭。务必成对打开与关闭，否则可能造成数据未刷新。",
+            "处理大规模数据时还可以用 datastore，它按块读取而不把整份数据装入内存。理解不同格式的取舍，是写出健壮数据脚本的关键。"
+          ],
+          code: `T = readtable('scores.csv');
+disp(T(1:3, :));
+avg = mean(T.Score);
+fprintf('平均分 = %.2f\\n', avg);
+
+T.Result = T.Score >= 60;
+writetable(T, 'out.csv');
+
+fid = fopen('note.txt', 'w');
+fprintf(fid, 'hello %s\\n', 'MATLAB');
+fclose(fid);`,
+          codeCaption: "表格文件与文本文件读写",
+          keyPoints: [
+            "readtable 与 writetable 处理带表头的表格文件。",
+            "table 的列可用点号按列名访问。",
+            "fopen 与 fclose 必须成对使用。",
+            "datastore 适合按块读取大规模数据。"
+          ]
+        },
+        {
+          title: "第 15 章 · 工具箱、Simulink 与学习路线",
+          body: [
+            "工具箱是 MATLAB 生态的核心，信号处理、控制系统、图像处理、优化与人工智能等数十个工具箱提供大量经过验证的函数。Simulink 则通过框图建模，对动态系统进行多域仿真。",
+            "学习路线建议：先熟练矩阵索引与逻辑索引，再掌握脚本、函数与可视化，然后针对自己的专业深入一个工具箱，最后用 Simulink 做系统级建模。",
+            "MATLAB 与 Python、C 与 Java 都能互操作，可以把 MATLAB 算法集成到更大的工程系统里。坚持向量化思维，你的代码会既简洁又高效。"
+          ],
+          code: `% 一阶系统的阶跃响应
+t = linspace(0, 5, 200);
+tau = 1;
+y = 1 - exp(-t / tau);
+figure;
+plot(t, y, 'LineWidth', 2);
+grid on;
+title('一阶系统阶跃响应');
+xlabel('时间 t'); ylabel('输出 y');
+
+% 多项式拟合对比
+p = polyfit(t, y, 3);
+hold on;
+plot(t, polyval(p, t), 'r--');`,
+          codeCaption: "用 MATLAB 做仿真与拟合",
+          keyPoints: [
+            "工具箱提供各领域经过验证的算法函数。",
+            "Simulink 用框图建模并仿真动态系统。",
+            "进阶路线：矩阵索引 → 函数绘图 → 专业工具箱 → Simulink。",
+            "MATLAB 可与 Python、C、Java 等语言互操作。"
+          ]
+        }
+      ]
+    }
+  ]
+});
+
+/* --- languages/objective-c.js --- */
+/* Objective-C · 语言档案（已校准）
+   依据：Brad Cox 与 Tom Love 的 Objective-C 史料、NeXT/OpenStep 时间线、Apple 开发者文档
+   关键事实：1984 年在 C 上加入 Smalltalk 式消息；1988 年著作《Object-Oriented Programming》出版；
+   1996 年 NeXT 采用；2007 年 iPhone 引爆移动开发；2014 年 Swift 出现后逐步让位。*/
+LANG_REGISTRY.push({
+  id: "objective-c",
+  name: "Objective-C",
+  zhName: "Objective-C 语言",
+  born: 1984,
+  creator: "Brad Cox / Tom Love",
+  color: "#3b6ea8",
+  paradigm: "面向对象 / 动态消息 / C 超集",
+  tagline: "在 C 语言上嫁接 Smalltalk 式消息机制，曾撑起整个 iOS 开发黄金时代，如今仍守护着庞大的存量世界。",
+  flagship: false,
+
+  rings: [
+    {
+      year: 1984,
+      version: "Objective-C",
+      title: "消息机制诞生",
+      desc: "Brad Cox 与 Tom Love 在 C 语言基础上加入 Smalltalk 风格的面向对象消息机制，创造了 Objective-C，兼顾 C 的高效与对象的灵活。"
+    },
+    {
+      year: 1988,
+      version: "《Object-Oriented Programming》",
+      title: "第一本系统著作",
+      desc: "Cox 与 Love 合著的《Object-Oriented Programming: An Evolutionary Approach》出版，系统阐述这门语言的思想，让更多人认识它。"
+    },
+    {
+      year: 1996,
+      version: "NeXT / OpenStep",
+      title: "进入工业视野",
+      desc: "NeXT 公司采用 Objective-C 作为主要开发语言，并以 OpenStep 框架构建了成熟的面向对象开发环境，为后来的 Mac OS X 埋下伏笔。"
+    },
+    {
+      year: 2001,
+      version: "Mac OS X / Cocoa",
+      title: "成为苹果主力",
+      desc: "苹果收购 NeXT 后推出 Mac OS X，Objective-C 与 Cocoa 框架成为 macOS 应用开发的主力组合，语法与运行时生态逐步成熟。"
+    },
+    {
+      year: 2007,
+      version: "iPhone SDK",
+      title: "引爆移动开发",
+      desc: "iPhone 发布并开放 SDK，Objective-C 成为 iOS 应用开发的唯一主流语言，App Store 的爆发让它迎来最辉煌的时代。"
+    },
+    {
+      year: 2014,
+      version: "Swift",
+      title: "新语言登场",
+      desc: "苹果发布 Swift，以更现代、更安全的语法逐步取代 Objective-C。新项目开始转向 Swift，老语言进入以维护为主的阶段。"
+    },
+    {
+      year: 2024,
+      version: "存量与共存",
+      title: "仍未退场",
+      desc: "大量现存 iOS 与 macOS 项目仍由 Objective-C 编写，它与 Swift 可以混编共存。读懂它依然是维护 legacy 代码的重要能力。"
+    }
+  ],
+
+  influencedBy: ["c", "smalltalk", "cpp"],
+  influences: ["swift"],
+
+  tutorials: [
+    {
+      id: "objective-c-zero",
+      title: "Objective-C 零基础完整教程",
+      desc: "从第一行 NSLog 到消息语法、Foundation 集合、类与属性、协议与 Block，循序渐进掌握这门撑起早期 iOS 生态的语言。",
+      level: "系统课程",
+      chapters: [
+        {
+          title: "第 1 章 · 认识 Objective-C",
+          body: [
+            "Objective-C 诞生于 1984 年，由 Brad Cox 与 Tom Love 在 C 语言基础上加入 Smalltalk 式的面向对象消息机制而成。它把 C 的高效与对象的灵活结合起来，是一种既贴近底层又支持动态特性的语言。",
+            "它的语法用方括号发送消息，例如向对象发出一条指令，这让它看起来与 C++ 或 Java 截然不同。对象之间的交互被表达为消息传递，运行时才决定调用哪个方法，这种动态性带来了极大的灵活性。",
+            "2007 年 iPhone 发布后，Objective-C 随着 iOS 开发迅速走红，成为 App Store 早期最重要的语言。2014 年 Swift 出现后它逐步让位，但大量存量代码与维护工作仍离不开它。"
+          ],
+          keyPoints: [
+            "1984 年由 Brad Cox 与 Tom Love 在 C 上加入 Smalltalk 消息机制创造。",
+            "语法核心是方括号消息传递，运行时才决定调用的方法。",
+            "2007 年随 iPhone 引爆移动开发，是早期 iOS 的主力语言。",
+            "2014 年 Swift 出现后逐步让位，但存量项目仍需维护。"
+          ]
+        },
+        {
+          title: "第 2 章 · 环境与第一个程序",
+          body: [
+            "学习 Objective-C 最常见的方式是使用 macOS 上的 Xcode，它自带 Clang 编译器与 Cocoa 框架。在 Linux 上也能通过 GNUstep 或 clang 加 Foundation 练习，只是生态不如苹果平台完整。",
+            "源文件以 .m 为扩展名，头文件用 .h。用 #import 引入 Foundation 框架，它比 include 更智能，能防止重复引入。main 函数通常放在 @autoreleasepool 中，以管理对象的自动释放池。",
+            "NSLog 是最常用的输出函数，它会自动附带时间戳并换行。可以用命令行 clang 加 -framework Foundation 编译，也可以直接在 Xcode 里点运行按钮。"
+          ],
+          code: `#import <Foundation/Foundation.h>
+
+int main(int argc, const char * argv[]) {
+    @autoreleasepool {
+        NSLog(@"Hello, LangRings!");
+    }
+    return 0;
+}`,
+          codeCaption: "第一个 Objective-C 程序",
+          keyPoints: [
+            "源文件用 .m 扩展名，#import 可防止头文件重复引入。",
+            "main 函数放在 @autoreleasepool 中管理自动释放池。",
+            "NSLog 输出时自动换行并附带时间等信息。",
+            "编译需要链接 Foundation 框架。"
+          ]
+        },
+        {
+          title: "第 3 章 · 变量与基本类型",
+          body: [
+            "Objective-C 是 C 的超集，因此 C 的基本类型都能直接使用：int、float、double、char 等。此外它还有 BOOL 类型，取值 YES 与 NO，以及 NSInteger 这类与平台位数无关的整数类型。",
+            "它额外提供 id 类型，可以指向任何对象。对象一律用指针表示，例如 NSString 后面跟一个星号。常见对象类型包括 NSString、NSNumber、NSArray 与 NSDictionary，它们都来自 Foundation 框架。",
+            "用 @ 符号可以创建字面量：@42 是 NSNumber，@ 后跟双引号是字符串，@[...] 是数组，@{...} 是字典。这些字面量让代码比传统构造函数简洁得多。"
+          ],
+          code: `#import <Foundation/Foundation.h>
+
+int main(int argc, const char * argv[]) {
+    @autoreleasepool {
+        int age = 28;
+        double pi = 3.14159;
+        BOOL isStudent = YES;
+        NSString *name = @"小明";
+        NSNumber *num = @42;
+
+        NSLog(@"%d %.5f %@ %@", age, pi, name, num);
+        NSLog(@"BOOL: %@", isStudent ? @"YES" : @"NO");
+    }
+    return 0;
+}`,
+          codeCaption: "基本类型、对象指针与字面量",
+          keyPoints: [
+            "Objective-C 是 C 的超集，C 的基本类型都能直接使用。",
+            "BOOL 取值为 YES 与 NO，对象通常用指针表示。",
+            "id 可指向任何对象，是动态类型的体现。",
+            "@42、@[...]、@{...} 是创建对象的字面量语法。"
+          ]
+        },
+        {
+          title: "第 4 章 · 运算符与表达式",
+          body: [
+            "Objective-C 的算术运算符与 C 完全一致：加减乘除、取模、自增自减。两个整数相除会得到整数结果，想要小数需要把其中一个操作数转换成浮点类型。位运算与复合赋值也都能直接使用。",
+            "比较运算符返回 BOOL，逻辑运算用 &&、|| 与感叹号。还有三元运算符，可以按条件在两个表达式之间选择，常用来在 NSLog 中根据判断输出不同文本。",
+            "Objective-C 没有运算符重载，但 Foundation 类提供大量语义化方法。注意对象比较要用 isEqual: 系列方法，而 == 比较的只是指针地址，这是初学者最容易踩的坑。"
+          ],
+          code: `#import <Foundation/Foundation.h>
+
+int main(int argc, const char * argv[]) {
+    @autoreleasepool {
+        int a = 7, b = 3;
+        NSLog(@"加: %d", a + b);
+        NSLog(@"整数除: %d", a / b);
+        NSLog(@"浮点除: %.2f", (float)a / b);
+        NSLog(@"取模: %d", a % b);
+        BOOL ok = (a > b) && (b != 0);
+        NSLog(@"逻辑结果: %@", ok ? @"成立" : @"不成立");
+    }
+    return 0;
+}`,
+          codeCaption: "算术、比较与逻辑运算",
+          keyPoints: [
+            "整数相除得到整数，想要小数需转换为浮点类型。",
+            "逻辑运算符是 &&、|| 与感叹号，返回 BOOL。",
+            "三元运算符可按条件在两个值之间选择。",
+            "对象内容比较用 isEqual:，== 只比较指针地址。"
+          ]
+        },
+        {
+          title: "第 5 章 · 输入与输出",
+          body: [
+            "NSLog 支持格式化字符串：百分号 d 输出整数，百分号 f 输出浮点数，百分号 @ 输出对象，百分号 c 输出字符。它自动换行并附带时间信息，调试时非常方便。",
+            "如果需要读取输入，可以回到 C 标准库的 scanf 或 fgets，再把得到的字符数组用 stringWithUTF8String 转成 NSString，就能在 Objective-C 代码里继续处理。",
+            "printf 也能用，但 NSLog 更符合 Cocoa 习惯。字符串拼接可以用 stringByAppendingString，或者用 stringWithFormat 把格式化与拼接合二为一，后者是日常最常用的写法。"
+          ],
+          code: `#import <Foundation/Foundation.h>
+
+int main(int argc, const char * argv[]) {
+    @autoreleasepool {
+        NSString *name = @"LangRings";
+        int year = 1984;
+        NSLog(@"格式化：%@ 诞生于 %d 年", name, year);
+
+        NSString *line = [NSString stringWithFormat:@"%@-%d", name, year];
+        NSLog(@"拼接结果：%@", line);
+        NSLog(@"长度：%lu", (unsigned long)[line length]);
+    }
+    return 0;
+}`,
+          codeCaption: "NSLog 格式化与字符串拼接",
+          keyPoints: [
+            "NSLog 的百分号 @ 用于输出 Objective-C 对象。",
+            "NSLog 自动换行并附带时间戳，适合调试。",
+            "stringWithFormat 把格式化与拼接合二为一。",
+            "读取输入可借助 C 标准库再转成 NSString。"
+          ]
+        },
+        {
+          title: "第 6 章 · 选择结构",
+          body: [
+            "if 语句的写法与 C 相同：条件为真时执行对应分支，else 处理其余情况。Objective-C 中向 nil 发送消息会安全地返回零值而不会崩溃，这让很多判空逻辑变得简单。",
+            "switch 语句适合离散值的多分支判断，每个 case 后需要 break，否则会贯穿到下一个分支。用 switch 处理枚举类型时，代码意图比长串 if 更清晰。",
+            "处理字符串条件时通常用 if 加 isEqualToString:，因为 switch 并不支持对象内容的直接匹配。先判断对象是否为 nil，再调用方法，能避免很多隐蔽的错误。"
+          ],
+          code: `#import <Foundation/Foundation.h>
+
+int main(int argc, const char * argv[]) {
+    @autoreleasepool {
+        int score = 85;
+        if (score >= 90) {
+            NSLog(@"优秀");
+        } else if (score >= 60) {
+            NSLog(@"及格");
+        } else {
+            NSLog(@"不及格");
+        }
+
+        NSString *lang = @"Objective-C";
+        if ([lang isEqualToString:@"Swift"]) {
+            NSLog(@"这是 Swift");
+        } else {
+            NSLog(@"这是 %@", lang);
+        }
+
+        switch (score / 10) {
+            case 10:
+            case 9:  NSLog(@"A"); break;
+            case 8:  NSLog(@"B"); break;
+            default: NSLog(@"其他");
+        }
+    }
+    return 0;
+}`,
+          codeCaption: "if、字符串比较与 switch",
+          keyPoints: [
+            "if / else if / else 语法与 C 一致。",
+            "向 nil 发送消息安全返回零值，不会崩溃。",
+            "字符串内容比较使用 isEqualToString:。",
+            "switch 的 case 需要 break，否则会贯穿执行。"
+          ]
+        },
+        {
+          title: "第 7 章 · 循环结构",
+          body: [
+            "Objective-C 支持 C 风格的 for、while 与 do while 循环。for 循环常用于已知次数的遍历，while 适合条件驱动的场景，do while 则保证循环体至少执行一次。",
+            "快速枚举写作 for (id obj in collection)，是遍历 NSArray 与 NSDictionary 的推荐写法。遍历过程中不能修改集合本身，否则会触发异常。",
+            "break 跳出整个循环，continue 进入下一轮。遍历字典时快速枚举得到的是键，再通过键取值；也可以用 enumerateKeysAndObjectsUsingBlock 配合块同时拿到键和值。"
+          ],
+          code: `#import <Foundation/Foundation.h>
+
+int main(int argc, const char * argv[]) {
+    @autoreleasepool {
+        for (int i = 1; i <= 5; i++) {
+            NSLog(@"第 %d 次", i);
+        }
+
+        NSArray *items = @[@"C", @"Smalltalk", @"Objective-C"];
+        for (NSString *item in items) {
+            NSLog(@"语言：%@", item);
+        }
+
+        int sum = 0, i = 1;
+        while (i <= 10) {
+            sum += i;
+            i++;
+        }
+        NSLog(@"1 到 10 的和 = %d", sum);
+    }
+    return 0;
+}`,
+          codeCaption: "for、快速枚举与 while",
+          keyPoints: [
+            "for 与 while 的语法沿用 C 语言。",
+            "快速枚举 for-in 是遍历集合的推荐写法。",
+            "遍历过程中不要修改集合，否则会抛异常。",
+            "break 跳出循环，continue 进入下一轮。"
+          ]
+        },
+        {
+          title: "第 8 章 · 字符串 NSString",
+          body: [
+            "NSString 是不可变字符串，一旦创建就不能修改；NSMutableString 是可变版本。NSString 支持 UTF-8 等多种编码，处理中文没有任何问题。",
+            "常用方法包括 length 取长度、uppercaseString 转大写、substringFromIndex 截取子串、stringByReplacingOccurrencesOfString 做替换，以及 hasPrefix 判断前缀。",
+            "比较内容一定要用 isEqualToString:，不要用 ==，后者只比较两个对象在内存中的地址是否相同。stringWithFormat 则可以像 NSLog 一样把多个值拼成字符串。"
+          ],
+          code: `#import <Foundation/Foundation.h>
+
+int main(int argc, const char * argv[]) {
+    @autoreleasepool {
+        NSString *s = @"Hello, LangRings";
+        NSLog(@"长度：%lu", (unsigned long)[s length]);
+        NSLog(@"大写：%@", [s uppercaseString]);
+        NSLog(@"前缀匹配：%@", [s hasPrefix:@"Hello"] ? @"YES" : @"NO");
+        NSLog(@"截取：%@", [s substringFromIndex:7]);
+
+        NSString *r = [s stringByReplacingOccurrencesOfString:@"LangRings"
+                                                   withString:@"Objective-C"];
+        NSLog(@"替换后：%@", r);
+
+        NSMutableString *m = [NSMutableString stringWithString:@"Hello"];
+        [m appendString:@" World"];
+        NSLog(@"可变字符串：%@", m);
+    }
+    return 0;
+}`,
+          codeCaption: "NSString 与 NSMutableString 常用方法",
+          keyPoints: [
+            "NSString 不可变，NSMutableString 可变。",
+            "length、uppercaseString、substringFromIndex 是常用方法。",
+            "stringByReplacingOccurrencesOfString 用于替换子串。",
+            "比较内容用 isEqualToString:，不要用 ==。"
+          ]
+        },
+        {
+          title: "第 9 章 · 数组与字典",
+          body: [
+            "NSArray 是有序对象集合，只能存放对象，基本类型需要先装箱成 NSNumber。可以用 arrayWithObjects 或 @[...] 字面量创建，用 objectAtIndex: 或方括号下标取值。",
+            "NSDictionary 是键值对集合，键通常是字符串，值可以是任何对象。用 @{...} 创建，通过方括号加键名或 objectForKey: 取值。作为键的对象需要遵守 NSCopying 协议。",
+            "NSMutableArray 与 NSMutableDictionary 是可变版本，支持 addObject: 与 setObject:forKey: 修改内容。遍历时可用 for-in 快速枚举，也可用 enumerate 系列方法配合块。"
+          ],
+          code: `#import <Foundation/Foundation.h>
+
+int main(int argc, const char * argv[]) {
+    @autoreleasepool {
+        NSArray *arr = @[@"C", @"Smalltalk", @"Objective-C"];
+        NSLog(@"首项：%@，总数：%lu", arr[0], (unsigned long)[arr count]);
+
+        NSDictionary *dict = @{@"name": @"Objective-C", @"year": @1984};
+        NSLog(@"名称：%@，年份：%@", dict[@"name"], dict[@"year"]);
+
+        NSMutableArray *mutable = [NSMutableArray arrayWithArray:arr];
+        [mutable addObject:@"Swift"];
+        for (NSString *item in mutable) {
+            NSLog(@"遍历：%@", item);
+        }
+
+        NSMutableDictionary *md = [NSMutableDictionary dictionary];
+        [md setObject:@"Rich Hickey" forKey:@"creator"];
+        NSLog(@"创建者：%@", md[@"creator"]);
+    }
+    return 0;
+}`,
+          codeCaption: "NSArray 与 NSDictionary 的使用",
+          keyPoints: [
+            "NSArray 与 NSDictionary 只能存放对象，基本类型需装箱。",
+            "@[...] 与 @{...} 是创建集合的字面量。",
+            "可变集合支持 addObject: 与 setObject:forKey:。",
+            "字典的键需遵守 NSCopying 协议。"
+          ]
+        },
+        {
+          title: "第 10 章 · 函数与方法",
+          body: [
+            "Objective-C 既支持 C 风格的函数，也支持面向对象的方法。函数用 C 语法定义，方法则写在 @implementation 中，通过消息语法调用。",
+            "方法声明以减号或加号开头：减号表示实例方法，加号表示类方法。返回值类型写在括号内，后面依次是方法名、参数类型与参数名，参数之间用冒号分隔。",
+            "方法可以带多个参数，每个参数都有标签，例如 initWithName:age:。这种命名方式让调用处读起来像一句自然的话，是 Objective-C 语法最鲜明的特征。"
+          ],
+          code: `#import <Foundation/Foundation.h>
+
+int add(int a, int b) {
+    return a + b;
+}
+
+@interface Calculator : NSObject
+- (int)multiplyA:(int)a byB:(int)b;
++ (NSString *)language;
+@end
+
+@implementation Calculator
+- (int)multiplyA:(int)a byB:(int)b {
+    return a * b;
+}
++ (NSString *)language {
+    return @"Objective-C";
+}
+@end
+
+int main(int argc, const char * argv[]) {
+    @autoreleasepool {
+        NSLog(@"函数相加：%d", add(3, 4));
+        Calculator *c = [[Calculator alloc] init];
+        NSLog(@"方法相乘：%d", [c multiplyA:6 byB:7]);
+        NSLog(@"类方法：%@", [Calculator language]);
+    }
+    return 0;
+}`,
+          codeCaption: "C 函数、实例方法与类方法",
+          keyPoints: [
+            "C 函数沿用传统语法，方法写在 @implementation 中。",
+            "减号声明实例方法，加号声明类方法。",
+            "多参数方法的每个参数都有标签，调用时读起来像句子。",
+            "实例方法用对象调用，类方法用类名调用。"
+          ]
+        },
+        {
+          title: "第 11 章 · 类与对象",
+          body: [
+            "类分为 @interface 与 @implementation 两部分：前者声明接口与实例变量，后者实现具体方法。所有类最终都继承自 NSObject，它提供内存管理与运行时能力。",
+            "创建对象分两步：alloc 分配内存，init 完成初始化，合起来写作 alloc 后接 init。自定义初始化方法通常以 init 开头，并在失败时返回 nil。",
+            "self 表示当前对象，super 表示父类，在初始化方法里常见先调用 [super init]。Objective-C 的方法在运行时动态派发，这正是它灵活性的来源。"
+          ],
+          code: `#import <Foundation/Foundation.h>
+
+@interface Person : NSObject {
+    NSString *_name;
+    NSInteger _age;
+}
+- (instancetype)initWithName:(NSString *)name age:(NSInteger)age;
+- (void)introduce;
+@end
+
+@implementation Person
+- (instancetype)initWithName:(NSString *)name age:(NSInteger)age {
+    self = [super init];
+    if (self) {
+        _name = name;
+        _age = age;
+    }
+    return self;
+}
+- (void)introduce {
+    NSLog(@"我叫%@，今年%ld岁", _name, (long)_age);
+}
+@end
+
+int main(int argc, const char * argv[]) {
+    @autoreleasepool {
+        Person *p = [[Person alloc] initWithName:@"小红" age:20];
+        [p introduce];
+    }
+    return 0;
+}`,
+          codeCaption: "类的声明、实现与对象创建",
+          keyPoints: [
+            "@interface 声明接口，@implementation 实现方法。",
+            "所有类都继承自 NSObject。",
+            "创建对象用 alloc 加 init，自定义初始化方法以 init 开头。",
+            "self 指当前对象，super 指父类。"
+          ]
+        },
+        {
+          title: "第 12 章 · 属性与点语法",
+          body: [
+            "属性用 @property 声明，编译器会自动生成 getter 与 setter。属性带有若干特性：nonatomic 或 atomic 决定线程安全，copy、strong、weak 决定内存语义。",
+            "点语法是访问属性的语法糖，对象加点号取属性等价于调用 getter，赋值等价于调用 setter。它是编译器提供的便利写法，本质仍是消息发送。",
+            "strong 表示强引用，只要还有一个强引用对象就不会被释放；weak 表示弱引用，对象释放后会自动置为 nil，常用来避免循环引用。copy 则常用于字符串与 Block。"
+          ],
+          code: `#import <Foundation/Foundation.h>
+
+@interface Person : NSObject
+@property (nonatomic, copy) NSString *name;
+@property (nonatomic, assign) NSInteger age;
+@end
+
+@implementation Person
+@end
+
+int main(int argc, const char * argv[]) {
+    @autoreleasepool {
+        Person *p = [[Person alloc] init];
+        p.name = @"小明";
+        p.age = 21;
+
+        NSLog(@"%@ 今年 %ld 岁", p.name, (long)p.age);
+        NSLog(@"等价于消息：%@", [p name]);
+    }
+    return 0;
+}`,
+          codeCaption: "属性声明与点语法",
+          keyPoints: [
+            "@property 让编译器自动生成访问器方法。",
+            "nonatomic 提升性能，atomic 保证线程安全。",
+            "点语法本质上是调用 getter 与 setter 的语法糖。",
+            "strong 是强引用，weak 是弱引用，可避免循环引用。"
+          ]
+        },
+        {
+          title: "第 13 章 · 协议与分类",
+          body: [
+            "协议用 @protocol 定义，声明一组方法，类遵守协议后需要实现这些方法。协议类似 Java 的接口，常用于委托模式，把事件回调交给代理对象处理。",
+            "分类用 @interface 类名加括号定义，可以在不继承、不修改原始类的前提下为它添加方法。分类是 Objective-C 非常有特色的扩展机制。",
+            "id 后跟尖括号加协议名，表示任何遵守该协议的对象。委托属性通常声明为 weak，以避免委托双方互相强引用形成循环引用，这是 Cocoa 开发中的常见约定。"
+          ],
+          code: `#import <Foundation/Foundation.h>
+
+@protocol Greeting <NSObject>
+- (NSString *)greet;
+@end
+
+@interface Person : NSObject <Greeting>
+@property (nonatomic, copy) NSString *name;
+@end
+
+@implementation Person
+- (NSString *)greet {
+    return [NSString stringWithFormat:@"你好，我是%@", self.name];
+}
+@end
+
+@interface NSString (LangRings)
+- (NSString *)lr_shout;
+@end
+
+@implementation NSString (LangRings)
+- (NSString *)lr_shout {
+    return [[self uppercaseString] stringByAppendingString:@"!"];
+}
+@end
+
+int main(int argc, const char * argv[]) {
+    @autoreleasepool {
+        id<Greeting> p = [[Person alloc] init];
+        [(Person *)p setName:@"小明"];
+        NSLog(@"%@", [p greet]);
+        NSLog(@"%@", [@"hello" lr_shout]);
+    }
+    return 0;
+}`,
+          codeCaption: "协议、遵守协议与分类扩展",
+          keyPoints: [
+            "@protocol 声明方法契约，类似其他语言的接口。",
+            "类在 @interface 后加尖括号表示遵守协议。",
+            "分类可在不修改原始类的情况下添加方法。",
+            "委托属性用 weak 修饰以避免循环引用。"
+          ]
+        },
+        {
+          title: "第 14 章 · 内存管理与 Block",
+          body: [
+            "ARC 即自动引用计数，由编译器在合适位置插入 retain 与 release，开发者不必手动管理内存。开启 ARC 后，strong、weak 等所有权修饰符决定了对象的生命周期。",
+            "Block 是一段可以捕获上下文变量的代码，用脱字符定义，能够作为参数传递。Block 默认捕获的是变量的值副本，如果想修改外部变量，需要加 __block 修饰符。",
+            "使用 Block 时要注意循环引用：如果对象持有一个 Block，而 Block 又捕获了该对象，双方就会互相强引用。通常用 __weak 声明弱引用来打破这种循环。"
+          ],
+          code: `#import <Foundation/Foundation.h>
+
+int main(int argc, const char * argv[]) {
+    @autoreleasepool {
+        __block int counter = 0;
+        void (^countBlock)(void) = ^{
+            counter++;
+            NSLog(@"计数：%d", counter);
+        };
+        countBlock();
+        countBlock();
+
+        int factor = 3;
+        int (^multiply)(int) = ^(int x) {
+            return x * factor;
+        };
+        NSLog(@"结果：%d", multiply(7));
+
+        NSArray *arr = @[@1, @2, @3];
+        [arr enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+            NSLog(@"下标 %lu 是 %@", (unsigned long)idx, obj);
+        }];
+    }
+    return 0;
+}`,
+          codeCaption: "Block、__block 与集合遍历",
+          keyPoints: [
+            "ARC 由编译器自动插入引用计数管理代码。",
+            "Block 可捕获上下文变量，用脱字符定义。",
+            "修改捕获的外部变量需要 __block 修饰。",
+            "Block 捕获对象时要用 __weak 避免循环引用。"
+          ]
+        },
+        {
+          title: "第 15 章 · Foundation 与学习路线",
+          body: [
+            "Foundation 提供字符串、集合、日期与文件路径等基础能力；Cocoa 与 Cocoa Touch 则提供界面与系统服务。理解框架的层次划分，比死记具体 API 更重要。",
+            "Xcode 的 Interface Builder 可以可视化搭建界面，Auto Layout 负责适配不同屏幕。Swift 是现代替代方案，新项目优先考虑它，但读懂 Objective-C 仍是维护存量代码的关键能力。",
+            "学习路线建议：先掌握 C 基础与消息语法，再熟悉 Foundation 常用类，然后理解属性、协议与 Block，最后动手写一个完整的小应用，在实践中体会运行时与内存管理。"
+          ],
+          code: `#import <Foundation/Foundation.h>
+
+int main(int argc, const char * argv[]) {
+    @autoreleasepool {
+        NSDate *now = [NSDate date];
+        NSDateFormatter *fmt = [[NSDateFormatter alloc] init];
+        fmt.dateFormat = @"yyyy-MM-dd HH:mm:ss";
+        NSLog(@"现在：%@", [fmt stringFromDate:now]);
+
+        NSArray *nums = @[@3, @1, @2];
+        NSArray *sorted = [nums sortedArrayUsingSelector:@selector(compare:)];
+        NSLog(@"排序后：%@", sorted);
+
+        NSString *path = @"/tmp/langrings.txt";
+        NSLog(@"文件名：%@", [path lastPathComponent]);
+    }
+    return 0;
+}`,
+          codeCaption: "Foundation 的日期、排序与路径处理",
+          keyPoints: [
+            "Foundation 提供基础数据类型与系统服务。",
+            "Cocoa 与 Cocoa Touch 构建在 Foundation 之上。",
+            "新项目推荐 Swift，Objective-C 主要用于维护存量代码。",
+            "学习路线：C 基础 → 消息语法 → Foundation → 属性协议 Block → 实战。"
+          ]
+        }
+      ]
+    }
+  ]
+});
+
 /* --- languages/perl.js --- */
 /* Perl · 语言档案（已校准）
    依据：Wikipedia Perl 时间线、perl.org 官方历史、CPAN 史料
@@ -8462,6 +12068,497 @@ LANG_REGISTRY.push({
             '框架：Laravel/Symfony/ThinkPHP，Composer + PSR 规范。',
             '通过真实项目（博客、API）巩固。',
             '深入方向：框架源码、OPcache、Swoole、PHPUnit。'
+          ]
+        }
+      ]
+    }
+  ]
+});
+
+/* --- languages/prolog.js --- */
+/* Prolog · 语言档案（已校准）
+   依据：Prolog 起源史料、日本第五代计算机计划、ISO/IEC 13211-1 标准
+   关键事实：1972 年由 Alain Colmerauer 与 Philippe Roussel 在马赛大学实现；
+   1980 年代日本第五代计算机计划推动其发展；1985 年 Quintus Prolog；
+   1995 年 ISO 标准发布。至今用于专家系统、定理证明与自然语言处理。
+   定位：以关系与规则描述知识、靠逻辑推理回答问题的声明式语言。*/
+LANG_REGISTRY.push({
+  id: "prolog",
+  name: "Prolog",
+  zhName: "逻辑编程语言",
+  born: 1972,
+  creator: "Alain Colmerauer / Philippe Roussel",
+  color: "#8e44ad",
+  paradigm: "逻辑编程 / 声明式 / 符号推理",
+  tagline: "用事实与规则描述知识，让计算机通过逻辑推理回答问题，是人工智能与符号计算的经典语言。",
+  flagship: false,
+
+  rings: [
+    {
+      year: 1972,
+      version: "首个 Prolog 实现",
+      title: "逻辑成为语言",
+      desc: "Alain Colmerauer 与 Philippe Roussel 在马赛大学实现首个 Prolog 系统。它把一阶逻辑的推理机制变成可编程的语言，用事实和规则直接表达知识。"
+    },
+    {
+      year: 1982,
+      version: "第五代计算机计划",
+      title: "迎来高光时刻",
+      desc: "日本启动第五代计算机计划，选择 Prolog 作为核心语言，投入大量资源研发并行推理机。这让它从学术圈走进大众视野，也催生了众多实现与工具。"
+    },
+    {
+      year: 1985,
+      version: "Quintus Prolog",
+      title: "走向工程实用",
+      desc: "Quintus Prolog 发布，以高性能与完善的开发环境著称，成为商业应用的首选实现。它证明了逻辑编程语言同样可以胜任大型专家系统。"
+    },
+    {
+      year: 1995,
+      version: "ISO/IEC 13211-1",
+      title: "国际标准确立",
+      desc: "国际标准化组织发布 Prolog 核心标准，统一了语法与关键内置谓词的语义。不同实现之间的可移植性因此大幅改善，语言进入稳定成熟期。"
+    },
+    {
+      year: 2005,
+      version: "SWI-Prolog 生态",
+      title: "开源与工具链",
+      desc: "SWI-Prolog 等开源实现持续壮大，提供约束求解、语法分析、Web 接口与丰富库。活跃的社区让 Prolog 在教学和研究中保持易用与开放。"
+    },
+    {
+      year: 2024,
+      version: "持续应用",
+      title: "推理传统延续",
+      desc: "Prolog 的思想仍活跃在专家系统、定理证明、自然语言处理与程序分析中。它的统一与回溯机制也深刻影响了后续逻辑与函数式语言的设计。"
+    }
+  ],
+
+  influencedBy: ["lisp"],
+  influences: ["haskell", "ruby"],
+
+  tutorials: [
+    {
+      id: "prolog-zero",
+      title: "Prolog 零基础完整教程",
+      desc: "从事实与规则出发，循序渐进掌握统一、回溯、递归、列表处理、剪枝与否定，再到专家系统、语法分析和高阶编程，理解逻辑编程的独特思维。",
+      level: "系统课程",
+      chapters: [
+        {
+          title: "第 1 章 · 认识 Prolog",
+          body: [
+            "Prolog 名字来自 Programming in Logic，1972 年由 Alain Colmerauer 与 Philippe Roussel 在马赛大学实现。它把一阶逻辑的推理机制变成可编程的语言，用事实与规则直接表达知识。",
+            "与命令式语言不同，写 Prolog 更像是在告诉计算机「已知什么」，然后向它提问。解释器通过统一与回溯自动搜索答案，程序员不必亲手编写每一步搜索过程。",
+            "Prolog 曾在第五代计算机计划中大放异彩，至今仍用于专家系统、定理证明与自然语言处理。本教程从零开始，带你建立逻辑编程的思维方式。"
+          ],
+          keyPoints: [
+            "名字意为用逻辑编程，1972 年诞生于马赛大学。",
+            "用事实与规则描述知识，而非编写操作步骤。",
+            "统一与回溯由解释器自动完成。",
+            "在人工智能与符号推理领域有长久影响。"
+          ],
+          code: `% 事实：描述已知关系
+parent(alice, bob).
+parent(bob, carol).
+
+% 规则：由已知关系推导新关系
+grandparent(X, Z) :- parent(X, Y), parent(Y, Z).
+
+% 查询示例：?- grandparent(alice, Who).`,
+          codeCaption: "事实、规则与一句话查询"
+        },
+        {
+          title: "第 2 章 · 环境与第一个程序",
+          body: [
+            "推荐使用 SWI-Prolog，它跨平台且自带图形化的 IDE。安装后在命令行输入 swipl 进入解释器，用 consult 加文件名加载程序，例如 consult(family) 会读取 family.pl。",
+            "程序由若干子句组成，每条子句以句点结束。事实写成 parent(alice, bob). 这样的形式，表示 alice 是 bob 的父辈。注释以百分号开头。",
+            "在解释器里输入查询并以句点结尾，Prolog 会给出变量取值；按分号可以要求更多答案，按回车则接受当前答案。这种交互式提问是学习的最佳方式。"
+          ],
+          code: `% 保存为 family.pl 后用 consult(family). 加载
+likes(mary, wine).
+likes(john, mary).
+likes(john, wine).
+
+% 解释器中的查询示例：
+% ?- likes(john, What).
+% What = mary ;
+% What = wine.`,
+          codeCaption: "第一个 Prolog 程序与交互查询",
+          keyPoints: [
+            "SWI-Prolog 是常用的跨平台实现。",
+            "用 consult 加载以点结尾的 .pl 文件。",
+            "事实写成形如关系(参数). 的子句。",
+            "查询后按分号可以枚举更多答案。"
+          ]
+        },
+        {
+          title: "第 3 章 · 事实、规则与查询",
+          body: [
+            "事实描述一个确定成立的关系，例如 parent(alice, bob)。规则用 :- 连接头部与体部，读作「如果体部成立，那么头部成立」，体部中多个目标用逗号连接，表示同时满足。",
+            "变量以大写字母或下划线开头，例如 X 与 Name；以小写开头的标识符是原子，也就是固定常量。这个大小写约定是 Prolog 语法的基本规则。",
+            "查询本质上是向知识库提出一个目标。解释器尝试用事实直接匹配，或用规则把目标展开成更小的目标，直到全部由事实满足。"
+          ],
+          code: `male(alice).
+parent(alice, bob).
+parent(bob, carol).
+
+father(X, Y) :- parent(X, Y), male(X).
+grandparent(X, Z) :- parent(X, Y), parent(Y, Z).
+sibling(X, Y) :- parent(P, X), parent(P, Y), X \\= Y.
+
+% ?- grandparent(alice, Who).`,
+          codeCaption: "事实、规则与变量约定",
+          keyPoints: [
+            "事实描述成立的关系，规则由 :- 连接头与体。",
+            "体部多个目标用逗号连接，表示都需成立。",
+            "变量大写开头，原子小写开头。",
+            "查询就是让解释器证明一个目标。"
+          ]
+        },
+        {
+          title: "第 4 章 · 项、原子与数据结构",
+          body: [
+            "Prolog 中一切数据都是项。项可以是原子、数字、变量或复合项。复合项由函子与若干参数组成，例如 point(1, 2)，参数本身也可以是任意项。",
+            "原子可以小写开头直接书写，也可以包含空格时用单引号包围。列表是语法糖，空表写成方括号，非空列表用竖线分隔头部与尾部，例如 [1,2,3] 等价于 [1|[2|[3|[]]]]。",
+            "运算符本质上也是函子，例如 a-b 表示一个复合项。理解项的统一结构，是理解模式匹配与程序行为的关键。"
+          ],
+          code: `% 各类项
+greeting(hello).
+quoted('hello world').
+number(42).
+list([1, 2, 3]).
+compound(point(1, 2)).
+operator_pair(a-b).
+nested(f(g(1), [2, 3])).
+
+% ?- list(L). 得到 L = [1, 2, 3].`,
+          codeCaption: "原子、数字、复合项与列表",
+          keyPoints: [
+            "Prolog 的一切数据都是项。",
+            "项分为原子、数字、变量与复合项。",
+            "列表由头部和尾部递归构成，空表是方括号。",
+            "运算符只是特定写法下的函子。"
+          ]
+        },
+        {
+          title: "第 5 章 · 统一与模式匹配",
+          body: [
+            "统一是 Prolog 的核心机制。运算符 = 尝试让两个项变得相同，过程中变量可以被绑定到值。若变量尚未取值，它可以绑定到任意项；若已有取值，则必须保持一致。",
+            "列表的解构靠统一完成。[H|T] 能匹配任何非空列表，H 得到第一个元素，T 得到剩余部分。这种写法在递归处理列表时无处不在。",
+            "统一不同于赋值，它可以双向进行：两个都含变量的项也能互相绑定。匹配失败时该条子句被放弃，解释器转而尝试其他可能。"
+          ],
+          code: `% 统一的几个例子
+% ?- f(X, a) = f(b, a).
+% X = b.
+
+% ?- [H|T] = [1, 2, 3].
+% H = 1, T = [2, 3].
+
+% ?- point(X, 2) = point(5, Y).
+% X = 5, Y = 2.
+
+% ?- a = b.
+% false.`,
+          codeCaption: "统一与列表解构",
+          keyPoints: [
+            "统一让两个项变得相同，变量在此过程中被绑定。",
+            "运算符 = 触发统一，失败即匹配失败。",
+            "[H|T] 把列表拆成头部与尾部。",
+            "统一是双向的，不同于单向赋值。"
+          ]
+        },
+        {
+          title: "第 6 章 · 查询与变量绑定",
+          body: [
+            "查询中未绑定的变量会被解释器尝试求值。如果某条事实匹配成功，变量就绑定到对应参数；如果事实有多条匹配，就会产生多个解。",
+            "Prolog 默认会寻找所有可能的解。每按一次分号，解释器就回溯并尝试下一条候选子句，直到没有更多选择为止。",
+            "下划线变量用于占位，表示这个位置的值我们不关心。它每次出现都是全新变量，不会与其他位置共享绑定。"
+          ],
+          code: `parent(alice, bob).
+parent(alice, carol).
+parent(bob, dave).
+parent(bob, erin).
+
+% ?- parent(alice, Child).
+% Child = bob ; Child = carol.
+
+% ?- parent(Parent, dave).
+% Parent = bob.
+
+% ?- parent(_, Someone).
+% Someone = bob ; Someone = carol ; ...`,
+          codeCaption: "查询、多解与匿名变量",
+          keyPoints: [
+            "查询中的变量会被绑定到满足条件的值。",
+            "按分号可让解释器回溯并寻找下一个解。",
+            "多条事实匹配就会产生多个答案。",
+            "下划线是匿名变量，不关心其取值。"
+          ]
+        },
+        {
+          title: "第 7 章 · 递归与列表处理",
+          body: [
+            "Prolog 没有循环语句，重复工作靠递归完成。递归谓词通常有两个子句：一个处理空表作为终止条件，一个处理非空表并把问题规模缩小。",
+            "处理列表时，用 [H|T] 取出头部，对尾部递归调用，再把结果组合起来。这种模式几乎适用于所有列表操作，例如求长度、求和与成员判断。",
+            "编写递归时务必保证基线条件可被触发，否则会陷入无限递归。调试时可以观察递归调用的参数是否逐步接近终止条件。"
+          ],
+          code: `% 求列表长度
+list_len([], 0).
+list_len([_|T], N) :- list_len(T, N1), N is N1 + 1.
+
+% 判断元素是否属于列表
+member_of(X, [X|_]).
+member_of(X, [_|T]) :- member_of(X, T).
+
+% 求和
+list_sum([], 0).
+list_sum([H|T], S) :- list_sum(T, S1), S is S1 + H.
+
+% ?- list_len([a, b, c], N).
+% N = 3.`,
+          codeCaption: "递归实现长度、成员判断与求和",
+          keyPoints: [
+            "Prolog 用递归代替显式循环。",
+            "递归需要基线条件与不断缩小的递归步骤。",
+            "[H|T] 是处理列表的标准模式。",
+            "缺少终止条件会导致无限递归。"
+          ]
+        },
+        {
+          title: "第 8 章 · 算术与比较",
+          body: [
+            "Prolog 的算术表达式不会自动求值，必须用 is 运算符强制计算右侧表达式并与左侧统一。is 右侧的变量必须已经绑定为数字。",
+            "比较运算符大于、小于与大于等于会先对两侧求值再比较；而等号 = 与等价比较 =:= 不同，后者把两侧都当算术表达式求值后比较。",
+            "自增写法在 Prolog 中不成立，因为变量一旦绑定就不能更改。想表达新值，就用新变量承接计算结果，例如 N1 is N + 1。"
+          ],
+          code: `% is 强制算术求值
+area(PI, R, A) :- A is PI * R * R.
+
+older(X, Y) :- age(X, AX), age(Y, AY), AX > AY.
+same_age(X, Y) :- age(X, A), age(Y, A).
+
+age(alice, 30).
+age(bob, 25).
+
+% ?- area(3.14159, 2, A).
+% A = 12.56636.
+
+% ?- older(alice, bob).
+% true.`,
+          codeCaption: "is 运算符与算术比较",
+          keyPoints: [
+            "算术表达式必须用 is 求值后才能统一。",
+            "is 右侧的变量必须已绑定为数字。",
+            "比较运算符会求值，等号则做统一。",
+            "变量不可重新赋值，用新变量承接结果。"
+          ]
+        },
+        {
+          title: "第 9 章 · 回溯、剪枝与切断",
+          body: [
+            "当某个目标失败时，Prolog 会回溯：撤销最近的变量绑定，回到还有候选子句的地方换一条继续尝试。这一机制让搜索过程完全自动化。",
+            "感叹号是切断运算符，用来提交当前选择，阻止解释器回溯到切断点之前。它能显著提升效率，也能避免产生多余的解，但会改变程序的逻辑含义。",
+            "使用切断要谨慎，因为它牺牲了纯逻辑的完整性。很多场景可以用 once 或条件表达式替代，它们更清晰地表达了只取第一个解的意图。"
+          ],
+          code: `% 带剪枝的最大值谓词
+max_of(X, Y, X) :- X >= Y, !.
+max_of(_, Y, Y).
+
+% once 只保留第一个解
+first_color(C) :- once(member(C, [red, green, blue])).
+
+% 条件表达式：成立则执行前者，否则执行后者
+classify(N, big) :- N > 100, ! ; classify(N, small).
+
+% ?- max_of(3, 5, M).
+% M = 5.`,
+          codeCaption: "回溯、切断与条件表达式",
+          keyPoints: [
+            "回溯在目标失败时撤销绑定并尝试其他子句。",
+            "感叹号提交选择并阻止回溯。",
+            "切断会改变逻辑含义，应谨慎使用。",
+            "once 与条件表达式能更清晰地限制搜索。"
+          ]
+        },
+        {
+          title: "第 10 章 · 内置谓词与列表工具",
+          body: [
+            "Prolog 标准库提供大量内置谓词。length 取列表长度，member 判断归属，append 连接列表，last、reverse 与 nth0 分别取末项、反转与按下标访问。",
+            "append 的能力不止连接：把第三个参数留作变量，它还能把一个列表拆成前后两段。这种多方向使用同一个谓词的能力，是关系式思维的体现。",
+            "format 用于格式化输出，波浪号加 w 插入项，波浪号加 n 换行。配合 nl 与 write，就能写出简单的交互输出。"
+          ],
+          code: `% 自定义 append，理解其多向性
+append_list([], L, L).
+append_list([H|T], L, [H|R]) :- append_list(T, L, R).
+
+demo :-
+    L = [1, 2, 3],
+    length(L, N),
+    member(2, L),
+    last(L, Last),
+    reverse(L, Rev),
+    nth0(1, L, Second),
+    format('长度=~w 末项=~w 反转=~w 第二项=~w~n', [N, Last, Rev, Second]).
+
+% ?- demo.`,
+          codeCaption: "列表内置谓词与格式化输出",
+          keyPoints: [
+            "length、member、append、nth0 是常用列表谓词。",
+            "同一个谓词可用于构造也可用于拆分。",
+            "format 用波浪号占位符插入各项。",
+            "nl 输出换行，write 输出项。"
+          ]
+        },
+        {
+          title: "第 11 章 · 否定即失败",
+          body: [
+            "Prolog 没有传统意义上的逻辑非，取而代之的是否定即失败：尝试证明某个目标，若证明不了就认为它的否定成立。运算符写作反斜杠加号。",
+            "这种否定是封闭世界假设的体现：知识库中没有的事实就被当作假。这与数学上的否定不完全等价，理解这一点能避免许多困惑。",
+            "否定目标中的变量如果在外部没有被绑定，通常无法得到有意义的结果，因为解释器只会去证明已知能成立的部分。应先绑定变量再做否定判断。"
+          ],
+          code: `parent(alice, bob).
+parent(bob, carol).
+
+grandparent(X, Z) :- parent(X, Y), parent(Y, Z).
+
+not_parent(X, Y) :- \\+ parent(X, Y).
+
+% ?- not_parent(carol, alice).
+% true.
+
+% ?- \\+ grandparent(carol, alice).
+% true.
+
+% 注意：否定中的变量应先绑定
+safe_check(X) :- parent(X, _), \\+ parent(X, carol).`,
+          codeCaption: "否定即失败与封闭世界假设",
+          keyPoints: [
+            "否定即失败指证明不了就认为否定成立。",
+            "运算符由反斜杠与加号组成。",
+            "它基于封闭世界假设，未被证明即为假。",
+            "否定目标中的变量通常应先被绑定。"
+          ]
+        },
+        {
+          title: "第 12 章 · 家谱、图搜索与推理",
+          body: [
+            "传递闭包是 Prolog 的经典例子：祖先关系由父子关系递归定义。先写一条直接版本，再写一条递归版本，解释器就能自动推出任意深度的祖先。",
+            "图搜索与之类似。用边描述相邻节点，路径谓词递归地拼接每一步，既能判断两点是否连通，也能在参数中构造出完整路径。",
+            "这类程序体现了声明式的力量：我们不编写搜索算法，只描述什么是答案，回溯机制自然完成遍历。再加上剪枝，就能控制搜索规模。"
+          ],
+          code: `% 祖先关系：传递闭包
+parent(alice, bob).
+parent(bob, carol).
+parent(carol, dave).
+
+ancestor(X, Y) :- parent(X, Y).
+ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y).
+
+% 图上的路径搜索
+edge(a, b).
+edge(b, c).
+edge(c, d).
+
+path(X, Y, [X, Y]) :- edge(X, Y).
+path(X, Y, [X|P]) :- edge(X, Z), path(Z, Y, P).
+
+% ?- ancestor(alice, dave).
+% true.
+% ?- path(a, d, Route).`,
+          codeCaption: "传递闭包与带路径的图搜索",
+          keyPoints: [
+            "祖先关系是传递闭包的典型例子。",
+            "递归子句让任意深度的推导成为可能。",
+            "路径谓词可在查询中构造出完整路径。",
+            "搜索由回溯自动完成，无需手写遍历。"
+          ]
+        },
+        {
+          title: "第 13 章 · 规则库与专家系统",
+          body: [
+            "专家系统是 Prolog 最经典的应用。把领域知识写成事实与规则，再用查询模拟诊断推理，就构成一个可解释的推理机，因为每条结论都能追溯到触发它的规则。",
+            "在这个极简示例里，症状作为事实，疾病由症状组合推导，建议再由疾病触发。新增一条知识只需增加一条子句，不必改动推理代码。",
+            "真实系统会引入置信度、约束求解与用户界面，但核心思想不变：知识与推理分离，规则库可独立维护和扩展。"
+          ],
+          code: `% 极简专家系统
+symptom(fever).
+symptom(cough).
+
+disease(flu) :- symptom(fever), symptom(cough).
+disease(cold) :- symptom(cough), \\+ symptom(fever).
+
+advise(flu) :- write('建议：多休息并及时就医'), nl.
+advise(cold) :- write('建议：注意保暖多喝温水'), nl.
+
+diagnose :-
+    disease(D),
+    write('可能的诊断：'), write(D), nl,
+    advise(D).
+
+% ?- diagnose.`,
+          codeCaption: "用事实与规则搭建诊断系统",
+          keyPoints: [
+            "专家系统把领域知识写成事实与规则。",
+            "每条结论都能追溯到触发它的规则。",
+            "新增知识只需增加子句，无需修改推理代码。",
+            "真实系统会进一步引入置信度与约束。"
+          ]
+        },
+        {
+          title: "第 14 章 · 定子句语法与文本分析",
+          body: [
+            "定子句语法简称 DCG，是 Prolog 描述文法的专用记号。箭头代替普通谓词定义，记号用方括号列出，写起来接近自然语言语法规则，读起来十分直观。",
+            "DCG 在底层会被翻译成普通谓词，额外携带未消费的词表参数。用 phrase 加起始符号与词表，就能判断一句话是否符合文法或生成合法句子。",
+            "它广泛用于自然语言处理与协议解析。相比手写递归下降解析器，DCG 代码更短，也更容易随着文法演进而修改。"
+          ],
+          code: `% 用 DCG 描述简单句子
+s --> np, vp.
+np --> det, noun.
+vp --> verb, np.
+
+det --> [the].
+det --> [a].
+noun --> [cat].
+noun --> [dog].
+verb --> [chases].
+
+% ?- phrase(s, [the, cat, chases, a, dog]).
+% true.
+
+% ?- phrase(s, [a, dog, chases, the, cat]).
+% true.`,
+          codeCaption: "用 DCG 描述并检验简单句子",
+          keyPoints: [
+            "DCG 用箭头定义文法规则，记号写在方括号里。",
+            "phrase 用起始符号与词表进行解析或生成。",
+            "DCG 会被翻译成带额外参数的普通谓词。",
+            "适合自然语言处理与协议解析。"
+          ]
+        },
+        {
+          title: "第 15 章 · 高阶编程与学习路线",
+          body: [
+            "Prolog 允许把谓词当作参数传递，用 call 执行目标，这类谓词称为元谓词。借助它，可以写出 apply_all 这样的通用工具，把同一操作施加到列表每个元素上。",
+            "学习路线建议：先吃透统一与回溯，再熟练递归与列表处理，然后理解剪枝、否定与搜索，最后接触 DCG、约束逻辑编程与 CLP 等扩展。",
+            "Prolog 教会你的最重要的是一种声明式思维：少关心步骤，多描述关系。这种视角会反过来提升你在其他语言中的建模能力。"
+          ],
+          code: `% 元谓词：把目标当作参数传递
+twice(Goal) :- call(Goal), call(Goal).
+
+apply_all([], _).
+apply_all([X|Xs], Goal) :- call(Goal, X), apply_all(Xs, Goal).
+
+inc(X, Y) :- Y is X + 1.
+
+show(X) :- format('元素=~w~n', [X]).
+
+demo :- apply_all([1, 2, 3], show).
+
+% ?- demo.`,
+          codeCaption: "call 与通用元谓词",
+          keyPoints: [
+            "call 把变量中的目标当作谓词执行。",
+            "元谓词让同一操作复用于不同目标。",
+            "进阶路线：统一回溯 → 递归列表 → 剪枝搜索 → DCG 与约束。",
+            "声明式思维能提升跨语言的建模能力。"
           ]
         }
       ]
@@ -10750,6 +14847,472 @@ object AsyncExample {
             "隐式类可为已有类型扩展方法。",
             "Future 表示异步结果，Await.result 等待完成。",
             "进阶方向：Akka、Spark、Play 与 Scala 3。"
+          ]
+        }
+      ]
+    }
+  ]
+});
+
+/* --- languages/sql.js --- */
+/* SQL · 语言档案（已校准）
+   依据：SEQUEL 论文、Oracle 历史、ANSI/ISO SQL 标准发布记录
+   关键事实：1974 年 Chamberlin 与 Boyce 在 IBM System R 提出 SEQUEL；
+   1979 年 Oracle 推出商用关系数据库；1986 年 ANSI SQL-86；
+   1992 年 SQL-92；1999 年 SQL:1999；2016 年 SQL:2016 加入 JSON 与时态特性。
+   定位：关系型数据库的声明式通用查询语言。*/
+LANG_REGISTRY.push({
+  id: "sql",
+  name: "SQL",
+  zhName: "结构化查询语言",
+  born: 1974,
+  creator: "Donald Chamberlin / Raymond Boyce（IBM）",
+  color: "#336791",
+  paradigm: "声明式 / 关系型查询语言 / 集合导向",
+  tagline: "用接近自然语言的语句描述「要什么」，把「怎么取」交给数据库，是关系型数据库世界的通用语。",
+  flagship: false,
+
+  rings: [
+    {
+      year: 1974,
+      version: "SEQUEL 论文",
+      title: "声明式查询诞生",
+      desc: "Donald Chamberlin 与 Raymond Boyce 在 IBM 的 System R 项目中发表 SEQUEL 论文。它用类似英语的语句表达关系查询，让用户不再需要手写遍历数据的过程。"
+    },
+    {
+      year: 1979,
+      version: "Oracle V2",
+      title: "走向商用",
+      desc: "Oracle 发布首个商用版本，把关系模型与 SQL 带到真实业务系统中。从此 SQL 不再只是实验室概念，而成为商业数据库的核心接口。"
+    },
+    {
+      year: 1986,
+      version: "ANSI SQL-86",
+      title: "第一个标准",
+      desc: "美国国家标准协会发布 SQL-86，首次统一了语法与基本特性。不同数据库产品有了共同基准，SQL 的通用性由此确立。"
+    },
+    {
+      year: 1992,
+      version: "SQL-92",
+      title: "广泛普及",
+      desc: "SQL-92 大幅扩展标准，加入连接、外键、事务隔离等特性，并定义多个兼容级别。它成为此后二十年各数据库产品争相支持的事实基线。"
+    },
+    {
+      year: 1999,
+      version: "SQL:1999",
+      title: "递归与对象特性",
+      desc: "SQL:1999 引入递归查询、公共表表达式的雏形与用户自定义类型等对象特性，还加入 analysis 函数，让复杂层次数据的处理有了标准写法。"
+    },
+    {
+      year: 2016,
+      version: "SQL:2016",
+      title: "拥抱 JSON 与时间",
+      desc: "SQL:2016 正式加入 JSON 数据类型与相关函数，并完善时态表支持，让关系数据库能更自然地处理半结构化数据与随时间变化的历史信息。"
+    },
+    {
+      year: 2023,
+      version: "SQL:2023",
+      title: "持续演进",
+      desc: "SQL:2023 进一步强化 JSON 能力与属性图查询，把图数据模式纳入标准。SQL 在半个世纪后依然活跃，持续吸收新的数据形态。"
+    }
+  ],
+
+  influencedBy: ["cobol", "fortran"],
+  influences: ["python", "java", "javascript"],
+
+  tutorials: [
+    {
+      id: "sql-zero",
+      title: "SQL 零基础完整教程",
+      desc: "从建表与第一行 SELECT 出发，循序渐进掌握过滤、排序、聚合、连接、子查询、窗口函数与事务，让声明式查询成为你得心应手的工具。",
+      level: "系统课程",
+      chapters: [
+        {
+          title: "第 1 章 · 认识 SQL",
+          body: [
+            "SQL 全称是结构化查询语言，1974 年由 Donald Chamberlin 与 Raymond Boyce 在 IBM 的 System R 项目中提出，最初名为 SEQUEL。它是一种声明式语言，你只描述想要的结果，如何取数据由数据库决定。",
+            "SQL 大致分为数据定义、数据操作与数据控制三类：建表改表属于定义，增删改查属于操作，授权与事务属于控制。它不绑定某一款产品，是关系型数据库领域的事实标准。",
+            "本教程从零开始，先学建表与最简单的查询，再逐步掌握过滤、排序、聚合、连接、子查询与窗口函数，最后了解视图、索引与事务，让你能独立完成日常数据分析任务。"
+          ],
+          keyPoints: [
+            "1974 年诞生于 IBM 的 System R 项目，原名 SEQUEL。",
+            "声明式语言，只描述结果而不描述过程。",
+            "分为数据定义、数据操作与数据控制等类别。",
+            "是关系型数据库领域跨平台通用的标准语言。"
+          ],
+          code: `-- SQL 用接近自然语言的方式描述需求
+SELECT name, age
+FROM students
+WHERE age >= 18;`,
+          codeCaption: "一条典型的 SQL 查询语句"
+        },
+        {
+          title: "第 2 章 · 环境与第一个查询",
+          body: [
+            "学习 SQL 最轻量的方式是安装 SQLite，它无需服务器，一个命令行工具即可开始练习；也可以用 MySQL 或 PostgreSQL，它们更贴近生产环境。任一方式都能跟着本教程操作。",
+            "SELECT 是查询的起点。SELECT 后面接要取的列名，FROM 指定表名，语句以分号结束。星号表示选取所有列，适合快速查看一张表的全貌。",
+            "SQL 对大小写不敏感，关键字通常大写以示区分；列名与表名则按数据库的实际定义来写。学会阅读查询结果的行列结构，是后续一切操作的基础。"
+          ],
+          code: `-- 查询学生表的所有行与所有列
+SELECT * FROM students;
+
+-- 只取需要的列
+SELECT name, age FROM students;
+
+-- 关键字大小写不敏感，但习惯上大写
+select name from students;`,
+          codeCaption: "最简单的 SELECT 查询",
+          keyPoints: [
+            "SQLite 免安装服务器，适合初学者练习。",
+            "SELECT 指定列，FROM 指定表，分号结束语句。",
+            "星号代表选取所有列。",
+            "SQL 关键字不区分大小写，习惯上用大写。"
+          ]
+        },
+        {
+          title: "第 3 章 · 关系模型与数据类型",
+          body: [
+            "关系型数据库把数据组织成二维表：每一行是一条记录，每一列是一个字段。表与表之间通过主键和外键建立关联，这种结构既直观又便于用集合运算处理。",
+            "建表时为每个字段指定类型。整数用 INTEGER，变长文本用 VARCHAR，定点数用 DECIMAL，日期用 DATE 或 TIMESTAMP，布尔值在不少数据库中用 BOOLEAN 或整数表示。",
+            "主键 PRIMARY KEY 唯一标识一行且不能为空，NOT NULL 约束保证字段必有值，DEFAULT 提供默认值。合理的表结构是写出高效查询的前提。"
+          ],
+          code: `CREATE TABLE students (
+    id INTEGER PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    age INTEGER CHECK (age >= 0),
+    email VARCHAR(100) UNIQUE,
+    enrolled DATE DEFAULT CURRENT_DATE
+);`,
+          codeCaption: "创建一张带约束的学生表",
+          keyPoints: [
+            "表由行和列组成，行是记录，列是字段。",
+            "常见类型有 INTEGER、VARCHAR、DECIMAL、DATE。",
+            "主键唯一标识记录，不能为空。",
+            "CHECK、UNIQUE、DEFAULT 是常用列约束。"
+          ]
+        },
+        {
+          title: "第 4 章 · 数据定义：改表与删表",
+          body: [
+            "CREATE TABLE 建表之后，需求变化时可以用 ALTER TABLE 调整结构，例如增加列、删除列或修改列类型。不同数据库对 ALTER 的支持细节略有差异，基本思路一致。",
+            "DROP TABLE 会删除整张表及其数据，是不可逆操作，务必谨慎。加上 IF EXISTS 可以避免表不存在时报错，让脚本可以重复执行。",
+            "TRUNCATE TABLE 只清空数据而保留结构，通常比逐行 DELETE 更快。理解定义操作与数据操作的区别，有助于写出安全可靠的数据库脚本。"
+          ],
+          code: `ALTER TABLE students ADD COLUMN phone VARCHAR(20);
+
+ALTER TABLE students DROP COLUMN phone;
+
+CREATE TABLE copy_of_students AS
+SELECT * FROM students WHERE 1 = 0;
+
+DROP TABLE IF EXISTS copy_of_students;`,
+          codeCaption: "修改表结构与删除表",
+          keyPoints: [
+            "ALTER TABLE 用于增加、删除或修改列。",
+            "DROP TABLE 删除整张表，操作不可逆。",
+            "IF EXISTS 让删除语句在表不存在时不报错。",
+            "CREATE TABLE AS 可用查询结果快速建表。"
+          ]
+        },
+        {
+          title: "第 5 章 · 基础查询：投影与别名",
+          body: [
+            "SELECT 后面列出的列称为投影，它决定结果集包含哪些字段。只取需要的列能减少数据传输，也能让结果更清晰，是良好查询习惯的第一步。",
+            "DISTINCT 关键字去掉重复行，适合统计某个字段有哪些不同取值。它作用于后面所有列的组合，而不是单独某一列。",
+            "AS 给列或表起别名，让结果标题更易读，在连接查询中还能简化书写。别名只在本次查询中有效，不会改变表本身的结构。"
+          ],
+          code: `SELECT name, age FROM students;
+
+SELECT DISTINCT age FROM students;
+
+SELECT name AS student_name, age AS student_age
+FROM students;
+
+SELECT id, name
+FROM students
+LIMIT 10;`,
+          codeCaption: "投影、去重与列别名",
+          keyPoints: [
+            "投影只返回指定列，能减少传输量。",
+            "DISTINCT 去掉重复行，作用于所有列出列的组合。",
+            "AS 为列或表起别名，提升可读性。",
+            "LIMIT 限制返回行数，便于抽样查看。"
+          ]
+        },
+        {
+          title: "第 6 章 · 条件过滤 WHERE",
+          body: [
+            "WHERE 子句按条件筛选行，只有满足条件的记录才进入结果。比较运算符包括等于、不等于、大于、小于等，文本需要用单引号包围，数字则直接书写。",
+            "AND、OR、NOT 组合多个条件，BETWEEN 判断闭区间，IN 匹配一组离散值，LIKE 做模式匹配，其中百分号代表任意长度字符，下划线代表单个字符。",
+            "SQL 中的 NULL 表示未知，不能用普通等号比较，必须用 IS NULL 或 IS NOT NULL。这是初学者最常踩的坑之一，务必牢记。"
+          ],
+          code: `SELECT * FROM students WHERE age >= 18;
+
+SELECT * FROM students
+WHERE age BETWEEN 18 AND 25;
+
+SELECT * FROM students
+WHERE name IN ('Alice', 'Bob');
+
+SELECT * FROM students WHERE name LIKE 'A%';
+
+SELECT * FROM students WHERE email IS NULL;`,
+          codeCaption: "WHERE 子句的常见写法",
+          keyPoints: [
+            "WHERE 按条件逐行筛选记录。",
+            "AND、OR、NOT 组合条件，BETWEEN 判断区间。",
+            "LIKE 用百分号和下划线做模式匹配。",
+            "NULL 必须用 IS NULL 判断，不能用等号。"
+          ]
+        },
+        {
+          title: "第 7 章 · 排序与分页",
+          body: [
+            "ORDER BY 对结果排序，默认是升序 ASC，指定 DESC 则降序。可以按多列排序，数据库先按第一列排，第一列相同时再按第二列排。",
+            "ORDER BY 出现在 WHERE 之后、LIMIT 之前，这个先后顺序是 SQL 语法的固定规则。记住它能帮你读懂更复杂的查询。",
+            "LIMIT 与 OFFSET 实现分页：LIMIT 决定取几行，OFFSET 决定跳过几行。注意不同数据库方言不同，PostgreSQL 与 MySQL 常用这套写法。"
+          ],
+          code: `SELECT name, age
+FROM students
+ORDER BY age DESC;
+
+SELECT name, age
+FROM students
+ORDER BY age DESC, name ASC;
+
+SELECT name, age
+FROM students
+ORDER BY age
+LIMIT 5 OFFSET 5;`,
+          codeCaption: "排序与分页查询",
+          keyPoints: [
+            "ORDER BY 默认升序，DESC 指定降序。",
+            "多列排序时按书写顺序依次比较。",
+            "ORDER BY 位于 WHERE 之后、LIMIT 之前。",
+            "LIMIT 加 OFFSET 实现分页取数。"
+          ]
+        },
+        {
+          title: "第 8 章 · 聚合与分组",
+          body: [
+            "聚合函数对一组值计算单个结果：COUNT 计数，SUM 求和，AVG 求平均，MAX 与 MIN 取极值。COUNT 星号统计行数，COUNT 列名则忽略该列为 NULL 的行。",
+            "GROUP BY 把行按某些列分组，聚合函数分别在每组内计算。没有 GROUP BY 时，整张表被视为一组，这就是简单的全表统计。",
+            "HAVING 对分组后的结果再过滤，与 WHERE 过滤原始行不同。它常与 GROUP BY 搭配，用来筛掉记录数不足或指标不达标的组。"
+          ],
+          code: `SELECT COUNT(*) AS total FROM students;
+
+SELECT AVG(age) AS avg_age, MAX(age) AS max_age
+FROM students;
+
+SELECT age, COUNT(*) AS cnt
+FROM students
+GROUP BY age;
+
+SELECT age, COUNT(*) AS cnt
+FROM students
+GROUP BY age
+HAVING COUNT(*) > 1;`,
+          codeCaption: "聚合函数与分组统计",
+          keyPoints: [
+            "COUNT、SUM、AVG、MAX、MIN 是常用聚合函数。",
+            "GROUP BY 按列分组，每组单独计算聚合值。",
+            "HAVING 过滤分组结果，WHERE 过滤原始行。",
+            "COUNT 星号与 COUNT 列名对 NULL 的处理不同。"
+          ]
+        },
+        {
+          title: "第 9 章 · 连接查询 JOIN",
+          body: [
+            "关系型数据库的威力在于把多张表按关联字段拼起来。INNER JOIN 只保留两表都能匹配上的行，ON 后面写匹配条件，通常是主键等于外键。",
+            "LEFT JOIN 保留左表全部行，右表无匹配时对应列显示为 NULL；RIGHT JOIN 与之相反；FULL JOIN 保留两边所有行。按需要选择连接类型非常关键。",
+            "给表起别名可以缩短语句，自连接则是把一张表和自己连接，用来查询上下级关系，例如员工与经理。连接条件写错常常导致行数意外膨胀，需要仔细检查。"
+          ],
+          code: `SELECT s.name, c.course_name
+FROM students s
+INNER JOIN enrollments e ON s.id = e.student_id
+INNER JOIN courses c ON e.course_id = c.id;
+
+SELECT s.name, c.course_name
+FROM students s
+LEFT JOIN enrollments e ON s.id = e.student_id
+LEFT JOIN courses c ON e.course_id = c.id;
+
+SELECT e1.name AS employee, e2.name AS manager
+FROM employees e1
+LEFT JOIN employees e2 ON e1.manager_id = e2.id;`,
+          codeCaption: "内连接、左连接与自连接",
+          keyPoints: [
+            "INNER JOIN 只返回双方都匹配的行。",
+            "LEFT JOIN 保留左表全部行，缺失处为 NULL。",
+            "ON 指定连接条件，通常是主键等于外键。",
+            "自连接把表与自身关联，适合查询层级关系。"
+          ]
+        },
+        {
+          title: "第 10 章 · 子查询",
+          body: [
+            "子查询是嵌套在另一条语句里的 SELECT。标量子查询返回单个值，可以作为比较对象，例如查询年龄高于平均年龄的学生。",
+            "IN 子查询判断某值是否属于结果集合，EXISTS 子查询只关心是否至少存在一行，通常效率更好。把子查询放在 FROM 后面，则相当于生成一张临时表。",
+            "相关子查询会引用外层查询的列，逐行执行，表达力强但要注意性能。多数相关子查询可以用连接改写，哪种更快取决于数据库优化器。"
+          ],
+          code: `SELECT name, age
+FROM students
+WHERE age > (SELECT AVG(age) FROM students);
+
+SELECT name FROM students
+WHERE id IN (SELECT student_id FROM enrollments);
+
+SELECT s.name
+FROM students s
+WHERE EXISTS (
+    SELECT 1 FROM enrollments e
+    WHERE e.student_id = s.id
+);
+
+SELECT t.avg_age
+FROM (SELECT AVG(age) AS avg_age FROM students) t;`,
+          codeCaption: "标量子查询、IN、EXISTS 与派生表",
+          keyPoints: [
+            "标量子查询返回单个值，可用于比较。",
+            "IN 判断属于集合，EXISTS 判断是否存在。",
+            "FROM 后的子查询相当于临时表，需起别名。",
+            "相关子查询引用外层列，逐行计算。"
+          ]
+        },
+        {
+          title: "第 11 章 · 集合运算与递归查询",
+          body: [
+            "UNION 把两个结果集合并并去重，UNION ALL 保留所有行；INTERSECT 取交集，EXCEPT 取差集。参与运算的查询必须拥有相同数量的列且类型兼容。",
+            "公共表表达式 WITH 让复杂查询拆成清晰的步骤，每个步骤像一个临时视图。它只在本次查询中有效，却能极大提升可读性。",
+            "RECURSIVE 关键字让公共表表达式引用自身，适合遍历树与图，例如从根节点向下展开组织结构。递归必须有明确的终止条件，否则会无限展开。"
+          ],
+          code: `SELECT name FROM students
+UNION
+SELECT name FROM teachers;
+
+WITH top_students AS (
+    SELECT id, name, age
+    FROM students
+    WHERE age >= 20
+)
+SELECT * FROM top_students ORDER BY age DESC;
+
+WITH RECURSIVE nums(n) AS (
+    SELECT 1
+    UNION ALL
+    SELECT n + 1 FROM nums WHERE n < 5
+)
+SELECT * FROM nums;`,
+          codeCaption: "UNION、公共表表达式与递归",
+          keyPoints: [
+            "UNION 合并结果并去重，UNION ALL 保留重复。",
+            "参与集合运算的列数与类型必须兼容。",
+            "WITH 定义公共表表达式，拆分为清晰步骤。",
+            "递归查询必须有终止条件。"
+          ]
+        },
+        {
+          title: "第 12 章 · 插入、更新与删除",
+          body: [
+            "INSERT INTO 向表中添加行，可以一次插入多条记录，用 VALUES 列出每组值。列名与值的个数、顺序必须一一对应，否则会报错。",
+            "UPDATE 修改已有行，WHERE 决定影响范围。忘记写 WHERE 会更新整张表，这是最危险的错误之一，执行前先用 SELECT 验证条件。",
+            "DELETE FROM 删除满足条件的行，同样依赖 WHERE 限定范围。数据修改语句通常位于事务中，确认无误后再提交，出现问题时可以回滚。"
+          ],
+          code: `INSERT INTO students (id, name, age)
+VALUES (1, 'Alice', 20);
+
+INSERT INTO students (id, name, age)
+VALUES (2, 'Bob', 22), (3, 'Cindy', 19);
+
+UPDATE students SET age = 21 WHERE name = 'Alice';
+
+DELETE FROM students WHERE id = 3;
+
+SELECT * FROM students;`,
+          codeCaption: "插入、更新与删除数据",
+          keyPoints: [
+            "INSERT 指定列名与 VALUES，可一次插入多行。",
+            "UPDATE 依赖 WHERE 限定范围，漏写会影响全表。",
+            "DELETE 同样必须用 WHERE 控制删除范围。",
+            "修改前先用 SELECT 验证条件是否准确。"
+          ]
+        },
+        {
+          title: "第 13 章 · 视图、索引与事务",
+          body: [
+            "视图是保存下来的查询，使用时像一张虚拟表。它能隐藏敏感列、简化复杂查询，并在底层表结构变化时提供稳定的接口。视图本身通常不存储数据。",
+            "索引为常查询的列建立有序结构，显著加速查找，但会拖慢写入并占用空间。主键自动创建索引，其余列按需建立，不必盲目给每一列都加索引。",
+            "事务把多条语句打包成一个不可分割的工作单元，具备原子性、一致性、隔离性与持久性。COMMIT 提交更改，ROLLBACK 撤销尚未提交的更改。"
+          ],
+          code: `CREATE VIEW adult_students AS
+SELECT id, name, age FROM students WHERE age >= 18;
+
+CREATE INDEX idx_students_age ON students(age);
+
+BEGIN;
+UPDATE students SET age = age + 1 WHERE id = 1;
+SELECT * FROM students WHERE id = 1;
+ROLLBACK;
+
+SELECT * FROM adult_students;`,
+          codeCaption: "视图、索引与事务回滚",
+          keyPoints: [
+            "视图是虚拟表，能简化查询并隐藏敏感数据。",
+            "索引加速查询但会拖慢写入，应按需建立。",
+            "事务保证多条语句要么全成功要么全失败。",
+            "COMMIT 提交更改，ROLLBACK 撤销更改。"
+          ]
+        },
+        {
+          title: "第 14 章 · 窗口函数",
+          body: [
+            "窗口函数在不折叠行的前提下做计算，每一行都保留自己的明细，同时得到汇总信息。ROW_NUMBER 给行编号，RANK 处理并列排名，LAG 与 LEAD 取前后行的值。",
+            "OVER 子句定义窗口范围。PARTITION BY 把数据分成若干组，ORDER BY 决定组内顺序，不写 PARTITION BY 时整张表是一个窗口。",
+            "窗口函数非常适合计算累计和、移动平均与组内排名，常用来替代复杂的自连接或相关子查询，是进阶 SQL 的必备技能。"
+          ],
+          code: `SELECT name, age,
+       ROW_NUMBER() OVER (ORDER BY age DESC) AS rn,
+       RANK()       OVER (ORDER BY age DESC) AS rk,
+       AVG(age)     OVER () AS overall_avg
+FROM students;
+
+SELECT name, age,
+       SUM(age) OVER (
+           PARTITION BY age
+           ORDER BY name
+           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+       ) AS running_sum
+FROM students;`,
+          codeCaption: "排名、整体均值与累计和",
+          keyPoints: [
+            "窗口函数保留明细行，同时返回汇总值。",
+            "ROW_NUMBER 编号，RANK 处理并列名次。",
+            "PARTITION BY 分组，ORDER BY 决定窗口顺序。",
+            "ROWS BETWEEN 可定义滑动的窗口框架。"
+          ]
+        },
+        {
+          title: "第 15 章 · JSON、字符串函数与学习路线",
+          body: [
+            "现代数据库普遍支持 JSON。SQL:2016 把 JSON 纳入标准，提供提取、修改与构造函数，让关系型表与半结构化文档可以共存于同一套查询语言中。",
+            "字符串函数也很实用：UPPER 与 LOWER 转换大小写，LENGTH 取长度，SUBSTRING 截取片段，TRIM 去掉首尾空白，CONCAT 完成拼接。",
+            "学习路线建议：先熟练过滤、排序与聚合，再攻克连接和子查询，然后学习窗口函数与执行计划，最后根据使用的数据库深入方言特性。多写多查，SQL 很快就会成为你的本能。"
+          ],
+          code: `SELECT UPPER(name) AS upper_name, LENGTH(name) AS len
+FROM students;
+
+SELECT SUBSTRING(name FROM 1 FOR 3) AS prefix
+FROM students;
+
+SELECT JSON_EXTRACT(profile, '$.city') AS city
+FROM students
+WHERE JSON_EXTRACT(profile, '$.city') IS NOT NULL;`,
+          codeCaption: "字符串函数与 JSON 提取",
+          keyPoints: [
+            "SQL:2016 将 JSON 数据类型与函数纳入标准。",
+            "UPPER、LOWER、LENGTH、SUBSTRING 是常用字符串函数。",
+            "JSON_EXTRACT 按路径提取字段值。",
+            "进阶路线：过滤聚合 → 连接子查询 → 窗口函数 → 执行计划。"
           ]
         }
       ]
