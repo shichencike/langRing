@@ -1,5 +1,5 @@
 /* LangRings bundle —— 由 build.js 自动生成，请勿手动编辑 */
-/* 源码见 languages/ 下各独立档案文件 */
+/* 源码见 languages/（编程语言）与 systems/（操作系统）下各独立档案文件 */
 
 /* 语言档案基础：注册表 + 谱系外部节点。各档案文件在其后加载并 push。 */
 var LANG_REGISTRY = [];
@@ -48,13 +48,77 @@ var EXTERNAL_NODES = {
   "coffee-script": {
     "name": "CoffeeScript",
     "born": 2009
+  },
+  "multics": {
+    "name": "Multics",
+    "born": 1965
+  },
+  "minix": {
+    "name": "MINIX",
+    "born": 1987
+  },
+  "freebsd": {
+    "name": "FreeBSD",
+    "born": 1993
+  },
+  "cplm": {
+    "name": "CP/M",
+    "born": 1974
+  },
+  "ios": {
+    "name": "iOS",
+    "born": 2007
+  },
+  "simula": {
+    "name": "Simula",
+    "born": 1967
+  },
+  "d": {
+    "name": "D",
+    "born": 2001
+  },
+  "modula-3": {
+    "name": "Modula-3",
+    "born": 1988
+  },
+  "ruby": {
+    "name": "Ruby",
+    "born": 1995
+  },
+  "groovy": {
+    "name": "Groovy",
+    "born": 2003
+  },
+  "dart": {
+    "name": "Dart",
+    "born": 2011
+  },
+  "newsqueak": {
+    "name": "Newsqueak",
+    "born": 1989
+  },
+  "limbo": {
+    "name": "Limbo",
+    "born": 1996
+  },
+  "ml": {
+    "name": "ML",
+    "born": 1973
+  },
+  "haskell": {
+    "name": "Haskell",
+    "born": 1990
   }
 };
 
 
-/* ===== 各语言档案 ===== */
+/* 操作系统档案基础：注册表。各 OS 档案在其后加载并 push。 */
+var SYS_REGISTRY = [];
 
-/* --- assembly.js --- */
+
+/* ===== 编程语言档案 ===== */
+
+/* --- languages/assembly.js --- */
 /* Assembly · 语言档案 */
 LANG_REGISTRY.push({
   "id": "assembly",
@@ -88,7 +152,7 @@ LANG_REGISTRY.push({
   "tutorials": []
 });
 
-/* --- basic.js --- */
+/* --- languages/basic.js --- */
 /* BASIC · 语言档案 */
 LANG_REGISTRY.push({
   "id": "basic",
@@ -125,7 +189,7 @@ LANG_REGISTRY.push({
   "tutorials": []
 });
 
-/* --- c.js --- */
+/* --- languages/c.js --- */
 /* ============================================================
    C · 语言档案（完整样板）
    三块内容：成长历史 rings / 影响谱系 lineage / 教程 tutorials
@@ -492,7 +556,7 @@ LANG_REGISTRY.push({
   ]
 });
 
-/* --- cobol.js --- */
+/* --- languages/cobol.js --- */
 /* COBOL · 语言档案 */
 LANG_REGISTRY.push({
   "id": "cobol",
@@ -527,7 +591,7 @@ LANG_REGISTRY.push({
   "tutorials": []
 });
 
-/* --- cpp.js --- */
+/* --- languages/cpp.js --- */
 /* C++ · 语言档案（已校准）
    依据：ISO/IEC 14882 各版本、cppreference C++ 历史
    注意：C++23 正式编号为 ISO/IEC 14882:2024（2023 年定稿） */
@@ -640,7 +704,7 @@ LANG_REGISTRY.push({
   ]
 });
 
-/* --- csharp.js --- */
+/* --- languages/csharp.js --- */
 /* C# · 语言档案 */
 LANG_REGISTRY.push({
   "id": "csharp",
@@ -687,7 +751,7 @@ LANG_REGISTRY.push({
   "tutorials": []
 });
 
-/* --- fortran.js --- */
+/* --- languages/fortran.js --- */
 /* Fortran · 语言档案 */
 LANG_REGISTRY.push({
   "id": "fortran",
@@ -730,7 +794,7 @@ LANG_REGISTRY.push({
   "tutorials": []
 });
 
-/* --- go.js --- */
+/* --- languages/go.js --- */
 /* Go · 语言档案（已校准）
    依据：go.dev 官方 Release History、Go 语言发展史资料 */
 LANG_REGISTRY.push({
@@ -824,7 +888,7 @@ LANG_REGISTRY.push({
   ]
 });
 
-/* --- java.js --- */
+/* --- languages/java.js --- */
 /* Java · 语言档案（已校准）
    依据：Oracle JDK Release Support Roadmap、Wikipedia Java version history
    注意：Java 1.0 于 1995 年发布，GA 日期 1996-01-23 */
@@ -943,7 +1007,7 @@ LANG_REGISTRY.push({
   ]
 });
 
-/* --- javascript.js --- */
+/* --- languages/javascript.js --- */
 /* JavaScript · 语言档案（已校准）
    依据：ECMA-262 各版本、MDN、ECMAScript 历史资料 */
 LANG_REGISTRY.push({
@@ -1043,7 +1107,7 @@ LANG_REGISTRY.push({
   ]
 });
 
-/* --- lisp.js --- */
+/* --- languages/lisp.js --- */
 /* Lisp · 语言档案 */
 LANG_REGISTRY.push({
   "id": "lisp",
@@ -1085,7 +1149,7 @@ LANG_REGISTRY.push({
   "tutorials": []
 });
 
-/* --- php.js --- */
+/* --- languages/php.js --- */
 /* PHP · 语言档案 */
 LANG_REGISTRY.push({
   "id": "php",
@@ -1131,7 +1195,7 @@ LANG_REGISTRY.push({
   "tutorials": []
 });
 
-/* --- python.js --- */
+/* --- languages/python.js --- */
 /* Python · 语言档案（已校准）
    依据：Python 官方发布史、PEP 文档、Wikiwand Python 词条 */
 LANG_REGISTRY.push({
@@ -1262,7 +1326,7 @@ LANG_REGISTRY.push({
   ]
 });
 
-/* --- rust.js --- */
+/* --- languages/rust.js --- */
 /* Rust · 语言档案（已校准）
    依据：Rust 官方发布史、Wikipedia、社区资料
    注意：Rust 1.0 于 2015-05-15 发布；Edition 2018 对应 1.31，Edition 2021 对应 1.56 */
@@ -1357,7 +1421,7 @@ LANG_REGISTRY.push({
   ]
 });
 
-/* --- swift.js --- */
+/* --- languages/swift.js --- */
 /* Swift · 语言档案 */
 LANG_REGISTRY.push({
   "id": "swift",
@@ -1399,7 +1463,7 @@ LANG_REGISTRY.push({
   "tutorials": []
 });
 
-/* --- typescript.js --- */
+/* --- languages/typescript.js --- */
 /* TypeScript · 语言档案 */
 LANG_REGISTRY.push({
   "id": "typescript",
@@ -1439,10 +1503,440 @@ LANG_REGISTRY.push({
 });
 
 
-/* ===== 按诞生年份排序 ===== */
-LANG_REGISTRY.sort((a, b) => {
-  const ya = parseInt(a.born, 10), yb = parseInt(b.born, 10);
-  return ya - yb;
+/* ===== 操作系统档案 ===== */
+
+/* --- systems/android.js --- */
+/* ============================================================
+   Android · 操作系统档案（统称）
+   事实依据：Google Android 历史、2008 年 Android 1.0 发布
+   ============================================================ */
+
+SYS_REGISTRY.push({
+  id: 'android',
+  name: 'Android',
+  zhName: '安卓操作系统',
+  born: 2008,
+  creator: 'Google / Open Handset Alliance',
+  color: '#8fbf5a',
+  paradigm: '移动 / 开源',
+  tagline: '架在 Linux 内核上的移动巨兽，全球装机量最大的操作系统。',
+  type: 'os',
+
+  rings: [
+    {
+      year: 2003,
+      version: '起源',
+      title: '从相机系统转向手机',
+      desc: 'Android 最初由 Andy Rubin 等人创立，本意是为数码相机做操作系统，后转向手机。2005 年被 Google 收购。'
+    },
+    {
+      year: 2007,
+      version: '发布',
+      title: '开放手机联盟',
+      desc: 'Google 联合多家厂商成立开放手机联盟（OHA），发布 Android。它以开源（AOSP）与免费策略，对抗当时封闭的手机系统。'
+    },
+    {
+      year: 2008,
+      version: '1.0',
+      title: '第一部安卓手机',
+      desc: 'HTC Dream（T-Mobile G1）发布，搭载 Android 1.0。系统基于 Linux 内核，上层应用最初用 Java 编写、运行在 Dalvik 虚拟机上。'
+    },
+    {
+      year: "2010s",
+      version: '爆发',
+      title: '成为全球第一',
+      desc: '凭借开源、免费与厂商自由定制，Android 迅速占领全球智能手机市场，成为装机量最大的操作系统，并扩展到平板、电视、汽车等领域。'
+    },
+    {
+      year: 2014,
+      version: 'ART / Kotlin',
+      title: '运行时与语言演进',
+      desc: 'Android 用 ART 取代 Dalvik 提升性能；2017 年宣布 Kotlin 为一等开发语言。Java/Kotlin 与 Linux 内核的组合，体现了语言与操作系统的深度绑定。'
+    },
+    {
+      year: "2020s",
+      version: '现代',
+      title: '统一与隐私',
+      desc: 'Android 在跨设备（手机、平板、腕表、车机）统一体验、强化隐私保护的同时，也面临开源与商业化平衡的挑战。'
+    }
+  ],
+
+  influencedBy: ['linux', 'java', 'unix'],
+  influences: ['kotlin', 'java', 'rust']
 });
 
-var LANGUAGES = LANG_REGISTRY;
+/* --- systems/dos.js --- */
+/* ============================================================
+   DOS · 操作系统档案（统称，涵盖 CP/M、86-DOS、MS-DOS、PC-DOS）
+   事实依据：IBM PC 1981 发布、MS-DOS 历史
+   ============================================================ */
+
+SYS_REGISTRY.push({
+  id: 'dos',
+  name: 'DOS',
+  zhName: '磁盘操作系统',
+  born: 1981,
+  creator: 'Microsoft / IBM（源于 86-DOS / CP/M）',
+  color: '#9aa4b2',
+  paradigm: '单用户 / 命令行',
+  tagline: '命令行时代的个人电脑霸主，Windows 得以起飞的底座。',
+  type: 'os',
+
+  rings: [
+    {
+      year: 1981,
+      version: 'PC-DOS 1.0',
+      title: '搭上 IBM PC 的快车',
+      desc: 'IBM PC 上市，IBM 原本想用 CP/M，谈判未果后选择微软购买的 86-DOS（QDOS），改名为 PC-DOS / MS-DOS。凭借 IBM PC 的销量，DOS 迅速占领个人电脑市场。'
+    },
+    {
+      year: "1980s",
+      version: '2.x–3.x',
+      title: '事实标准',
+      desc: 'DOS 成为 8/16 位个人电脑的事实标准，确立了命令行交互、文件分配表（FAT）与批处理脚本。大量 PC 软件围绕它构建。'
+    },
+    {
+      year: "1990s",
+      version: '5.x–6.x',
+      title: '图形界面的底座',
+      desc: 'Windows 早期版本运行在 DOS 之上，DOS 提供底层服务。此时的个人电脑同时运行两者——用户开机进 DOS，再启动 Windows。'
+    },
+    {
+      year: 1995,
+      version: '退场',
+      title: '被 Windows 95 取代',
+      desc: 'Windows 95 成为独立操作系统后，DOS 逐渐退出历史舞台。但它留下的命令行传统、FAT 文件系统与系统调用，至今仍以各种形式存在。'
+    }
+  ],
+
+  influencedBy: ['cplm', 'assembly'],
+  influences: ['windows', 'linux']
+});
+
+/* --- systems/freertos.js --- */
+/* ============================================================
+   FreeRTOS · 操作系统档案（裸机 / 嵌入式 RTOS 代表）
+   事实依据：FreeRTOS 官网历史、Richard Barry 开发记录、MIT 许可
+   ============================================================ */
+
+SYS_REGISTRY.push({
+  id: 'freertos',
+  name: 'FreeRTOS',
+  zhName: '实时操作系统（裸机/嵌入式）',
+  born: 2003,
+  creator: 'Richard Barry（后由 AWS 维护）',
+  color: '#e0b45e',
+  paradigm: '实时 / 微内核 / 裸机',
+  tagline: '几百行 C 代码写就，跑在裸机 MCU 上，进驻数以亿计的设备。',
+  type: 'os',
+  bare: true,
+
+  rings: [
+    {
+      year: 2003,
+      version: '1.0',
+      title: '一个人、三个 C 文件',
+      desc: '英国工程师 Richard Barry 用几百行 C 代码写出 FreeRTOS 内核 1.0，只有 tasks.c、list.c、queue.c 三个文件。他为它定下几条原则：内核极小、移植成本极低、4KB RAM 也能跑、代码遵循 MISRA-C、MIT 许可完全自由。'
+    },
+    {
+      year: 2004,
+      version: '移植 ARM',
+      title: '踩中 32 位 MCU 浪潮',
+      desc: 'FreeRTOS 被移植到 ARM7 与 Cortex-M3（2004 年发布）。32 位微控制器大规模出货与物联网萌芽，让这种"通用、轻量"的 RTOS 变得极其稀缺而抢手。'
+    },
+    {
+      year: 2008,
+      version: '20+ 架构',
+      title: '广泛的硬件覆盖',
+      desc: '到 2008 年，FreeRTOS 已移植覆盖 20 多种处理器架构。它本质上是"线程库 + 调度器"——没有 Linux、Windows 那样复杂的设备驱动、虚拟内存与用户账户，专注小巧与实时性。'
+    },
+    {
+      year: 2017,
+      version: 'AWS 接管',
+      title: '归入亚马逊',
+      desc: 'Richard Barry 的公司 Real Time Engineers 把 FreeRTOS 的 stewardship 交给 Amazon Web Services，许可证从 GPL 转为 MIT。AWS 在内核之上加入连接云端的库，形成 Amazon FreeRTOS。'
+    },
+    {
+      year: "2020s",
+      version: '万物互联',
+      title: '嵌入式事实标准',
+      desc: 'FreeRTOS 支持 40+ 架构，运行在数以亿计的微控制器与联网设备上——从家电、传感器到工业控制。它是"裸机之上、完整操作系统之下"那一层的典型代表。'
+    }
+  ],
+
+  influencedBy: ['c', 'assembly'],
+  influences: ['rust', 'c']
+});
+
+/* --- systems/linux.js --- */
+/* ============================================================
+   Linux · 操作系统档案（内核统称）
+   事实依据：Linus Torvalds 1991 年 Usenet 发布记录、Linux 内核档案、
+             GNU 项目历史
+   ============================================================ */
+
+SYS_REGISTRY.push({
+  id: 'linux',
+  name: 'Linux',
+  zhName: 'Linux 操作系统',
+  born: 1991,
+  creator: 'Linus Torvalds（内核）、Richard Stallman（GNU 工具链）',
+  color: '#f0a35e',
+  paradigm: '类 UNIX / 开源',
+  tagline: '由一个人写的 hobby 项目，长成驱动全球服务器与安卓的基石。',
+  type: 'os',
+
+  rings: [
+    {
+      year: 1991,
+      version: '0.01',
+      title: '一个大学生的兴趣项目',
+      desc: '芬兰赫尔辛基大学学生 Linus Torvalds 参照 UNIX 与 Minix，在 386 PC 上写出了一个内核，于 10 月 5 日在 Usenet 发布 0.01 版。他最初只是想要一个"类 UNIX"的免费系统。'
+    },
+    {
+      year: 1992,
+      version: 'GPL + GNU',
+      title: '与 GNU 工具链合流',
+      desc: 'Linux 内核采用 GPL 许可证，并与 Richard Stallman 的 GNU 项目（GCC 编译器、bash、coreutils 等）结合，形成一个完整的自由操作系统。严格说，GNU 提供了"系统"，Linux 提供了"内核"——这也是"GNU/Linux"称谓的由来。'
+    },
+    {
+      year: 1994,
+      version: '1.0',
+      title: '正式版发布',
+      desc: 'Linux 内核 1.0 发布，已具备相当完整的 UNIX 兼容能力。全球协作的开发模式逐渐成型——通过互联网，来自世界各地的程序员共同参与内核开发。'
+    },
+    {
+      year: 1999,
+      version: '2.2 / 2.4',
+      title: '进入企业市场',
+      desc: '内核 2.2 与 2.4 系列大幅提升了网络、存储与多处理器能力，Linux 开始进入服务器市场。它运行在廉价 x86 硬件上，性价比极高，逐渐侵蚀商业 UNIX 的地盘。'
+    },
+    {
+      year: 2003,
+      version: '2.6',
+      title: '可扩展性的飞跃',
+      desc: 'Linux 内核 2.6 发布，引入更先进的调度器、内存管理与设备模型，显著提升了可扩展性与性能。这一版本成为企业级与嵌入式应用的稳固基础。'
+    },
+    {
+      year: 2008,
+      version: '安卓基石',
+      title: '成为移动端底座',
+      desc: 'Google 基于 Linux 内核打造 Android 系统。Linux 由此进入数十亿台手机。同年，Linux 也在超级计算机领域占据绝对主导——全球 500 强超算几乎全部运行 Linux。'
+    },
+    {
+      year: "2010s",
+      version: '云与容器',
+      title: '云时代的基础设施',
+      desc: '随着云计算与容器技术（Docker、Kubernetes）兴起，Linux 成为云数据中心与 DevOps 的基石。cgroups、namespace 等内核特性直接支撑了容器革命。'
+    }
+  ],
+
+  influencedBy: ['unix', 'minix', 'c'],
+  influences: ['android', 'go', 'rust', 'javascript', 'freebsd']
+});
+
+/* --- systems/macos.js --- */
+/* ============================================================
+   macOS / Apple · 操作系统档案（统称，涵盖 Mac OS → OS X → macOS → iOS）
+   事实依据：苹果公司历史、Mac OS X 2001 发布、Darwin/XNU 内核
+   ============================================================ */
+
+SYS_REGISTRY.push({
+  id: 'macos',
+  name: 'macOS / iOS',
+  zhName: '苹果操作系统',
+  born: 1984,
+  creator: 'Apple Inc.',
+  color: '#c9a6f0',
+  paradigm: '图形界面 / Unix 底座',
+  tagline: '从 GUI 大众化的先驱，到 Unix 内核上的现代移动与桌面体验。',
+  type: 'os',
+
+  rings: [
+    {
+      year: 1984,
+      version: 'System 1',
+      title: '图形界面走向大众',
+      desc: '苹果发布 Macintosh 与 Mac OS System 1.0，带来窗口、图标、鼠标、下拉菜单的图形界面。其灵感源自施乐 PARC 的 Alto，但苹果首次把它做成大众化消费品。'
+    },
+    {
+      year: "1990s",
+      version: '经典 Mac OS',
+      title: '探索与困境',
+      desc: '经典 Mac OS 迭代多年，但在多任务、内存管理与现代架构上逐渐力不从心。苹果尝试 Copland 等下一代系统未果，最终转向 NeXT。'
+    },
+    {
+      year: 1997,
+      version: 'NeXT 回归',
+      title: '乔布斯归来，收购 NeXT',
+      desc: '苹果收购乔布斯创立的 NeXT，其 NeXTSTEP 系统（基于 BSD Unix 与面向对象）成为 Mac OS X 的技术底座。这次收购也把 Objective-C 带入苹果生态。'
+    },
+    {
+      year: 2001,
+      version: 'Mac OS X',
+      title: '转向 Unix 架构',
+      desc: '苹果发布 Mac OS X 10.0，采用 Darwin/XNU 内核（源自 BSD、Mach 微内核）。Mac 系统从此获得 Unix 的稳定性和现代架构，同时保留精美的图形界面。'
+    },
+    {
+      year: 2007,
+      version: 'iPhone OS / iOS',
+      title: '移动革命',
+      desc: '苹果发布 iPhone，其操作系统 iOS 基于 macOS 的 Darwin/XNU 内核，开创了触控优先的交互范式，重塑了整个移动计算产业。'
+    },
+    {
+      year: "2010s",
+      version: '统一与开放',
+      title: '桌面与移动融合',
+      desc: 'macOS 与 iOS 逐步融合（通用应用、Apple Silicon 芯片统一架构）。2020 年 Mac 转向自研 ARM 芯片，苹果完成从硬件到操作系统的全栈掌控。'
+    }
+  ],
+
+  influencedBy: ['unix', 'smalltalk', 'objective-c'],
+  influences: ['swift', 'objective-c', 'ios', 'android']
+});
+
+/* --- systems/unix.js --- */
+/* ============================================================
+   UNIX · 操作系统档案
+   事实依据：贝尔实验室历史、ACM《The UNIX Time-Sharing System》(1974)、
+            丹尼斯·里奇《C 语言程序设计》、计算机历史博物馆口述史
+   ============================================================ */
+
+SYS_REGISTRY.push({
+  id: 'unix',
+  name: 'UNIX',
+  zhName: 'UNIX 操作系统',
+  born: 1969,
+  creator: 'Ken Thompson、Dennis Ritchie（贝尔实验室）',
+  color: '#63c7c2',
+  paradigm: '分时 / 多用户',
+  tagline: '一切皆是文件——现代操作系统的活化石，与 C 语言共生演化。',
+  type: 'os',
+  flagship: true,
+
+  /* ---------- 成长年轮 ---------- */
+  rings: [
+    {
+      year: 1969,
+      version: '诞生',
+      title: '从一台闲置 PDP-7 开始',
+      desc: 'Ken Thompson 在贝尔实验室用闲置的 PDP-7 写了一款"太空旅行"游戏，为了让游戏跑起来，他顺手做了一个操作系统雏形。它脱胎于失败的 Multics 项目，被 Brian Kernighan 戏称为 UNICS（单工版 Multics），后演变为 UNIX。第一版完全用汇编写成。'
+    },
+    {
+      year: 1971,
+      version: 'B 语言',
+      title: '引入 B 语言重写部分内核',
+      desc: 'Thompson 以 BCPL 为基础简化出 B 语言，并用它重写了 UNIX 的部分代码。B 语言没有类型系统，这为后来 C 语言的诞生埋下伏笔。'
+    },
+    {
+      year: 1973,
+      version: 'C 重写',
+      title: '与 C 语言共生——最关键的一年',
+      desc: 'Dennis Ritchie 在 B 语言基础上加入类型系统，创造出 C 语言；随后他与 Thompson 用 C 重写了 UNIX 内核。这在"系统程序必须用汇编写"的年代是革命性的——UNIX 从此获得了前所未有的可移植性。C 与 UNIX 成为一体，彼此成就。'
+    },
+    {
+      year: 1974,
+      version: '公开',
+      title: '论文发表，走向世界',
+      desc: 'Thompson 与 Ritchie 在 ACM 通讯发表《The UNIX Time-Sharing System》，首次向外界介绍 UNIX。因其简洁优雅的设计，各大学纷纷索取源码用于教学，UNIX 迅速在学术界流行。'
+    },
+    {
+      year: 1978,
+      version: 'V7',
+      title: '第七版——传播最广的版本',
+      desc: 'UNIX 第七版（Version 7）发布，成为后续众多分支的共同祖先。它确立了 UNIX 的核心哲学与编程环境，深刻影响了后来的 BSD、System V 以及无数类 UNIX 系统。'
+    },
+    {
+      year: "1980s",
+      version: '分裂与标准化',
+      title: 'BSD 与 System V 之争',
+      desc: '伯克利大学的 BSD 与 AT&T 的商业版 System V 形成两大流派，引发了"UNIX 战争"。这场分裂也催生了 POSIX 标准——它统一了 UNIX 的接口规范，让不同实现保持兼容。今天 macOS、Linux 都遵循 POSIX。'
+    },
+    {
+      year: "1990s",
+      version: '后继',
+      title: '开源后继与商业化',
+      desc: 'BSD 血统衍生出 FreeBSD、NetBSD、OpenBSD；AT&T 的商业版几经转手。而 Linux 作为"类 UNIX"的独立实现异军突起，GNU 工具链 + Linux 内核构成了今天广泛使用的自由操作系统。'
+    }
+  ],
+
+  /* ---------- 影响谱系：与语言双向影响是重点 ---------- */
+  influencedBy: ['assembly', 'b', 'multics'],
+  influences: ['c', 'linux', 'macos', 'cpp', 'go', 'javascript', 'android', 'freebsd']
+});
+
+/* --- systems/windows.js --- */
+/* ============================================================
+   Windows · 操作系统档案（统称，不列具体分支版本）
+   事实依据：微软 Windows 历史、Windows NT 发布记录（1993）
+   ============================================================ */
+
+SYS_REGISTRY.push({
+  id: 'windows',
+  name: 'Windows',
+  zhName: '微软视窗',
+  born: 1985,
+  creator: 'Microsoft',
+  color: '#5aa9f5',
+  paradigm: '图形界面 / 多任务',
+  tagline: '把图形界面带进千家万户，统治桌面四十年的操作系统。',
+  type: 'os',
+
+  rings: [
+    {
+      year: 1985,
+      version: '1.0',
+      title: 'DOS 上的图形外壳',
+      desc: '微软发布 Windows 1.0。它最初只是 MS-DOS 之上的一个图形化程序，提供窗口、鼠标与菜单。其灵感来自施乐 PARC 与苹果 Macintosh 的图形界面探索。'
+    },
+    {
+      year: 1990,
+      version: '3.x',
+      title: '真正普及的图形界面',
+      desc: 'Windows 3.0/3.1 改进了界面与内存管理，成为 DOS 时代普及度最高的 Windows 版本，让个人电脑用户大规模接触图形界面。'
+    },
+    {
+      year: 1993,
+      version: 'NT 内核',
+      title: '全新 32 位内核奠基',
+      desc: '微软发布 Windows NT 3.1，由前 VMS 架构师 Dave Cutler 主导。NT 是全新的 32 位抢占式多任务内核，支持多处理器、硬件抽象层（HAL）与 NTFS，奠定了现代 Windows 的根基。'
+    },
+    {
+      year: 1995,
+      version: '95',
+      title: '消费级里程碑',
+      desc: 'Windows 95 带来开始菜单、任务栏与即插即用，成为个人电脑发展史上的里程碑。32 位、图形化、多任务——它让 PC 真正走入家庭。'
+    },
+    {
+      year: 2001,
+      version: 'XP',
+      title: '消费级与商业级合流',
+      desc: 'Windows XP 首次将面向家庭的 9x 系列与面向企业的 NT 系列统一到 NT 内核之上。此后所有现代 Windows 都是 NT 血统。'
+    },
+    {
+      year: "2000s",
+      version: '企业与服务',
+      title: '服务器与域生态',
+      desc: 'Windows Server 系列与 Active Directory 让微软在企业与数据中心市场站稳脚跟，形成完整的商业生态。'
+    },
+    {
+      year: "2010s",
+      version: '云与现代',
+      title: '跨设备与云服务',
+      desc: '从 Windows 8/10 到云端的 Azure，微软把操作系统与云服务、触控设备、开发者工具（Visual Studio、.NET、WSL）整合。WSL 更是把 Linux 子系统带进 Windows，体现两大生态的融合。'
+    }
+  ],
+
+  influencedBy: ['dos', 'macos', 'unix'],
+  influences: ['csharp', 'typescript', 'visual-basic', 'linux']
+});
+
+
+/* ===== 装配 ===== */
+LANG_REGISTRY.sort((a, b) => parseInt(a.born, 10) - parseInt(b.born, 10));
+SYS_REGISTRY.sort((a, b) => parseInt(a.born, 10) - parseInt(b.born, 10));
+LANG_REGISTRY.forEach(l => { if (!l.type) l.type = "language"; });
+SYS_REGISTRY.forEach(s => { s.type = "os"; s.tutorials = []; });
+var ENTITIES = LANG_REGISTRY.concat(SYS_REGISTRY);
+var LANGUAGES = ENTITIES;
+function findEntity(id) { return ENTITIES.find(e => e.id === id); }

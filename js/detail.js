@@ -159,17 +159,20 @@ function renderDetail() {
     </div>
   `).join('');
 
-  // ---- 教程（支持新课程格式 chapters 与旧片段格式） ----
-  const tutorials = lang.tutorials || [];
-  const tutorialsHtml = renderTutorials(tutorials, lang);
+  // ---- 教程（支持新课程格式 chapters 与旧片段格式）----
+  // 操作系统无教程：网上资料充足，档案只保留成长历史 + 影响谱系
+  const isOS = lang.type === 'os';
+  const tutorials = isOS ? [] : (lang.tutorials || []);
+  const tutorialsHtml = isOS ? '' : renderTutorials(tutorials, lang);
 
   root.innerHTML = `
     <section class="detail-hero">
       <div class="container">
-        <a class="back-link" href="index.html">← 返回语言图鉴</a>
+        <a class="back-link" href="index.html">← 返回年轮图鉴</a>
         <div class="detail-head">
           <div class="detail-ring-big">${lang.name.charAt(0)}</div>
           <div class="detail-title">
+            <div class="detail-kicker"><span class="type-badge ${isOS ? 'os' : 'lang'}">${isOS ? '操作系统' : '编程语言'}</span>${isOS && lang.bare ? '<span class="type-badge bare">裸机 / 嵌入式</span>' : ''}</div>
             <h1>${lang.name}</h1>
             <div class="zh">${lang.zhName}</div>
             <p class="tagline">${lang.tagline}</p>
@@ -178,7 +181,7 @@ function renderDetail() {
         <div class="fact-row">
           <div class="fact"><div class="label">诞生年份</div><div class="value">${born}</div></div>
           <div class="fact"><div class="label">创造者</div><div class="value">${lang.creator}</div></div>
-          <div class="fact"><div class="label">编程范式</div><div class="value">${lang.paradigm}</div></div>
+          <div class="fact"><div class="label">${isOS ? '系统类型' : '编程范式'}</div><div class="value">${lang.paradigm}</div></div>
           <div class="fact"><div class="label">年轮节点</div><div class="value">${lang.rings.length} 个</div></div>
         </div>
       </div>
@@ -188,7 +191,7 @@ function renderDetail() {
       <div class="tabs">
         <button class="tab active" data-panel="panel-rings"><span class="dot"></span>成长历史</button>
         <button class="tab" data-panel="panel-lineage"><span class="dot"></span>影响谱系</button>
-        <button class="tab" data-panel="panel-tutorials"><span class="dot"></span>教程 ${courseChapterCount(tutorials) ? `(${courseChapterCount(tutorials)} 章)` : ''}</button>
+        ${isOS ? '' : `<button class="tab" data-panel="panel-tutorials"><span class="dot"></span>教程 ${courseChapterCount(tutorials) ? `(${courseChapterCount(tutorials)} 章)` : ''}</button>`}
       </div>
 
       <div class="tab-panel active" id="panel-rings">
@@ -204,7 +207,7 @@ function renderDetail() {
       <div class="tab-panel" id="panel-lineage">
         <div class="viz-intro">
           <div class="viz-title">${lang.name} 的影响谱系</div>
-          <div class="viz-hint">中心是 ${lang.name}，左侧为受其影响的语言，右侧为它影响的语言。点击节点可跳转。</div>
+          <div class="viz-hint">中心是 ${lang.name}，左侧为受其影响的实体，右侧为它影响的实体（语言与操作系统会互相塑造）。点击节点可跳转。</div>
         </div>
         <div class="viz-frame viz-frame-wide" id="lineage-viz"></div>
         <div class="section-divider"><span>关系列表</span></div>
@@ -220,9 +223,9 @@ function renderDetail() {
         </div>
       </div>
 
-      <div class="tab-panel" id="panel-tutorials">
+      ${isOS ? '' : `<div class="tab-panel" id="panel-tutorials">
         <div class="tutorials">${tutorialsHtml}</div>
-      </div>
+      </div>`}
     </section>
   `;
 
@@ -278,11 +281,12 @@ function bindChapters() {
 
 function activateTab(panelId) {
   const tab = document.querySelector(`.tab[data-panel="${panelId}"]`);
-  if (!tab) return;
+  const panel = document.getElementById(panelId);
+  if (!tab || !panel) return;
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   tab.classList.add('active');
-  document.getElementById(panelId).classList.add('active');
+  panel.classList.add('active');
 }
 
 function bindTabs() {

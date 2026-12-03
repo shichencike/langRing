@@ -120,13 +120,13 @@ function renderLineageViz(lang) {
 
   // 上游（受谁影响）放左侧，下游（影响了谁）放右侧
   const upstream = (lang.influencedBy || []).map(id => {
-    const n = LANGUAGES.find(l => l.id === id) || EXTERNAL_NODES[id];
-    return n ? { id, name: n.name, color: n.color || 'var(--text-faint)', born: n.born, side: 'left' } : null;
+    const n = ENTITIES.find(l => l.id === id) || EXTERNAL_NODES[id];
+    return n ? { id, name: n.name, color: n.color || 'var(--text-faint)', born: n.born, type: n.type || 'external', side: 'left' } : null;
   }).filter(Boolean);
 
   const downstream = (lang.influences || []).map(id => {
-    const n = LANGUAGES.find(l => l.id === id) || EXTERNAL_NODES[id];
-    return n ? { id, name: n.name, color: n.color || 'var(--text-faint)', born: n.born, side: 'right' } : null;
+    const n = ENTITIES.find(l => l.id === id) || EXTERNAL_NODES[id];
+    return n ? { id, name: n.name, color: n.color || 'var(--text-faint)', born: n.born, type: n.type || 'external', side: 'right' } : null;
   }).filter(Boolean);
 
   const width = 900, height = Math.max(420, Math.max(upstream.length, downstream.length) * 90 + 80);
@@ -183,16 +183,23 @@ function renderLineageViz(lang) {
       class: 'lin-node' + (linked ? ' linked' : ''),
       transform: `translate(${node.x}, ${node.y})`
     });
+    const isOS = node.type === 'os';
     if (node.center) {
       g.appendChild(el('circle', { r: 34, fill: 'var(--bg)', stroke: node.color, 'stroke-width': 2.5 }));
       g.appendChild(el('circle', { r: 42, fill: 'none', stroke: node.color, 'stroke-width': 1, opacity: 0.3 }));
+    } else if (isOS) {
+      // 操作系统用圆角矩形，和编程语言的圆形区分
+      g.appendChild(el('rect', {
+        x: -30, y: -20, width: 60, height: 40, rx: 10,
+        fill: 'var(--surface)', stroke: node.color, 'stroke-width': 1.8
+      }));
     } else {
       g.appendChild(el('circle', { r: 22, fill: 'var(--surface)', stroke: node.color, 'stroke-width': 1.5 }));
     }
     const label = el('text', {
       x: 0, y: node.center ? 5 : 4,
       'text-anchor': 'middle',
-      'font-size': node.center ? 14 : 12,
+      'font-size': node.center ? 14 : (isOS ? 11 : 12),
       'font-weight': 700,
       fill: node.center ? node.color : 'var(--text)'
     });
@@ -200,7 +207,7 @@ function renderLineageViz(lang) {
     g.appendChild(label);
     if (!node.center) {
       const born = el('text', {
-        x: 0, y: 38, 'text-anchor': 'middle',
+        x: 0, y: isOS ? 33 : 38, 'text-anchor': 'middle',
         'font-size': 10, fill: 'var(--text-faint)', 'font-family': 'var(--mono)'
       });
       born.textContent = node.born;
@@ -215,14 +222,18 @@ function renderLineageViz(lang) {
     return g;
   }
 
-  svg.appendChild(drawNode({ ...nodes[0], x: cx, y: cy }, false));
-  upstream.forEach(n => svg.appendChild(drawNode(n, !!LANGUAGES.find(l => l.id === n.id))));
-  downstream.forEach(n => svg.appendChild(drawNode(n, !!LANGUAGES.find(l => l.id === n.id))));
+  // 中心节点带类型信息
+  const centerNode = { ...nodes[0], x: cx, y: cy, type: lang.type || 'language' };
+  svg.appendChild(drawNode(centerNode, false));
+  upstream.forEach(n => svg.appendChild(drawNode(n, !!ENTITIES.find(l => l.id === n.id))));
+  downstream.forEach(n => svg.appendChild(drawNode(n, !!ENTITIES.find(l => l.id === n.id))));
 
   // 图例
   const legend = el('g', { transform: `translate(20, 26)` });
   legend.appendChild(el('text', { x: 0, y: 0, 'font-size': 11, fill: 'var(--text-faint)' },
     '虚线 ← 受其影响    实线 → 影响于它'));
+  legend.appendChild(el('text', { x: 0, y: 17, 'font-size': 10, fill: 'var(--text-faint)' },
+    '圆形＝编程语言    圆角方形＝操作系统'));
   svg.appendChild(legend);
 
   wrap.innerHTML = '';

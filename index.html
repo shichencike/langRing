@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>语言年轮 · LangRings</title>
-  <meta name="description" content="主流编程语言从诞生到此刻的完整生命周期图鉴。" />
+  <meta name="description" content="主流编程语言与操作系统从诞生到此刻的完整生命周期图鉴。" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -28,16 +28,22 @@
         <div class="en">LangRings</div>
         <p class="lead">
           从第一行代码写下至今，主流编程语言如何诞生、成长、分化，
-          又如何一步步长成今天的模样。一圈年轮，就是一段完整的历史。
+          又如何一步步长成今天的模样。操作系统亦是如此——它们由语言写成，又反过来塑造语言。
+          一圈年轮，就是一段完整的历史。
         </p>
-        <p class="quote">「 一圈年轮，是一门语言从出生走到今天的全部痕迹。 」</p>
+        <p class="quote">「 一圈年轮，是一门语言（或系统）从出生走到今天的全部痕迹。 」</p>
       </div>
     </section>
 
     <section class="container">
       <div class="section-head">
-        <h2>语言图鉴</h2>
+        <h2>年轮图鉴</h2>
         <span class="count" id="lang-count"></span>
+      </div>
+      <div class="filter-bar" id="filter-bar">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="language">编程语言</button>
+        <button class="filter-btn" data-filter="os">操作系统</button>
       </div>
       <div class="lang-grid" id="lang-grid"></div>
     </section>
