@@ -955,11 +955,15 @@ body::before {
   line-height: 1.7;
   max-width: 720px;
 }
+.course {
+  min-width: 0; /* grid item 默认 min-width:auto 会被长代码撑破 */
+}
 .course-layout {
   display: grid;
   grid-template-columns: 250px 1fr;
   gap: 24px;
   align-items: start;
+  min-width: 0;
 }
 .course-toc {
   position: sticky;
@@ -972,6 +976,10 @@ body::before {
   overflow-y: auto;
 }
 .toc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   font-size: 12px;
   font-weight: 700;
   color: var(--text-faint);
@@ -979,6 +987,23 @@ body::before {
   padding: 4px 12px 12px;
   text-transform: uppercase;
 }
+.toc-toggle {
+  background: none;
+  border: none;
+  color: var(--text-faint);
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 5px;
+  transition: color 0.15s, background 0.15s;
+  text-transform: none;
+}
+.toc-toggle:hover { color: var(--accent); background: var(--surface-hover); }
+.course-toc.collapsed .toc-list { display: none; }
+.course-toc.collapsed .toc-head { padding-bottom: 4px; }
 .toc-list {
   list-style: none;
 }
@@ -1359,40 +1384,203 @@ body::before {
 .dc-meta { font-size: 11.5px; color: var(--text-dim); margin-top: 9px; }
 .dc-cont { font-size: 12px; color: var(--lang-color); margin-top: 6px; }
 
-/* 响应式 */
-@media (max-width: 640px) {
-  .tutorials { grid-template-columns: 1fr; }
-  .toolbar { flex-direction: column; align-items: stretch; }
-  .search-box { flex: 1 1 auto; min-width: 0; width: 100%; }
-  .course-layout { grid-template-columns: 1fr; }
+/* ============================================================
+   响应式适配：平板横屏(1024) / 平板竖屏(900) / 手机(640) / 小屏(380)
+   ============================================================ */
+
+/* ---------- 平板横屏 ≤1024px ---------- */
+@media (max-width: 1024px) {
+  .container { padding: 0 28px; }
+  .hero { padding: 72px 0 54px; }
+  .hero .lead { font-size: 16px; }
+  .detail-hero { padding: 48px 0 36px; }
+
+  /* 课程两栏在窄屏挤压：目录缩窄 */
+  .course-layout { grid-template-columns: 210px 1fr; gap: 18px; }
+  .course-toc { padding: 12px 8px; }
+  .toc-item { padding: 8px 9px; gap: 7px; font-size: 12.5px; }
+
+  /* 年轮图/谱系图在平板上给足宽度 */
+  .viz-frame-ring { max-width: 100%; }
+  .viz-frame-wide { max-width: 100%; }
+}
+
+/* ---------- 平板竖屏 ≤900px：课程目录改为顶部横向条 ---------- */
+@media (max-width: 900px) {
+  .course-layout { display: block; min-width: 0; }
   .course-toc {
     position: static;
     max-height: none;
-    padding: 10px;
+    margin-bottom: 18px;
+    padding: 10px 12px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
   }
+  .toc-head { padding: 2px 2px 8px; }
   .toc-list {
     display: flex;
+    width: 100%;
+    max-width: 100%;
     overflow-x: auto;
-    gap: 4px;
-    padding-bottom: 4px;
+    gap: 6px;
+    padding: 2px 2px 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    box-sizing: border-box;
   }
   .toc-item {
     flex-shrink: 0;
-    padding: 8px 12px;
+    white-space: nowrap;
+    padding: 9px 13px;
+    min-height: 40px;
+    align-items: center;
   }
-  .course-content { padding: 6px 18px; }
-  .course-head h2 { font-size: 21px; }
 
-  .hero { padding: 56px 0 40px; }
-  .detail-head { gap: 18px; }
-  .detail-ring-big { width: 72px; height: 72px; font-size: 22px; }
-  .tl-item { padding-left: 52px; }
-  .timeline::before { left: 19px; }
-  .tl-node { width: 30px; height: 30px; left: 4px; }
-  .tl-node::after { width: 9px; height: 9px; }
-  .tab { padding: 12px 14px; font-size: 14px; }
-  .section-head { flex-wrap: wrap; }
-  .head-right { margin-left: 0; width: 100%; justify-content: space-between; }
-  .view-btn { padding: 6px 10px; }
-  .timeline-canvas { padding: 12px 8px 6px; }
+  /* 详情数据卡片：平板 2×2 */
+  .fact { flex: 1 1 calc(50% - 12px); }
+
+  /* 时间轴首屏提示横向滚动 */
+  .timeline-canvas { -webkit-overflow-scrolling: touch; }
+}
+
+/* ---------- 手机 ≤640px ---------- */
+@media (max-width: 640px) {
+  .container { padding: 0 18px; }
+
+  /* 顶部：窄屏精简年份 */
+  .site-header .container { height: 58px; }
+  .logo { font-size: 15px; gap: 8px; }
+  .logo-ring { width: 22px; height: 22px; }
+  .header-meta { font-size: 10px; letter-spacing: -0.3px; }
+
+  /* Hero */
+  .hero { padding: 48px 0 36px; }
+  .hero-rings { width: 112px; height: 112px; margin-bottom: 24px; }
+  .hero-rings span:nth-child(1) { width: 112px; height: 112px; }
+  .hero-rings span:nth-child(2) { width: 88px; height: 88px; }
+  .hero-rings span:nth-child(3) { width: 64px; height: 64px; }
+  .hero-rings span:nth-child(4) { width: 40px; height: 40px; }
+  .hero h1 { font-size: clamp(30px, 8.5vw, 38px); letter-spacing: -0.5px; }
+  .hero .en { font-size: 12px; letter-spacing: 3px; margin-bottom: 18px; }
+  .hero .lead { font-size: 14px; line-height: 1.75; padding: 0 2px; }
+  .hero .quote { font-size: 12.5px; margin-top: 20px; padding: 0 4px; }
+
+  /* 区块标题 / 视图切换 */
+  .section-head { flex-wrap: wrap; gap: 10px; margin: 30px 0 18px; padding-bottom: 12px; }
+  .section-head h2 { font-size: 19px; }
+  .head-right { margin-left: 0; width: 100%; justify-content: flex-start; gap: 10px; }
+  .view-btn { padding: 7px 13px; min-height: 38px; }
+
+  /* 工具栏：筛选横向滚动 + 搜索独占一行 */
+  .toolbar { flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 20px; }
+  .filter-bar { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .filter-btn { flex-shrink: 0; padding: 9px 16px; min-height: 40px; }
+  .search-box { flex: 1 1 auto; min-width: 0; width: 100%; }
+  .search-box input { min-height: 44px; font-size: 14px; }
+
+  /* 语言卡片：单列 */
+  .lang-grid { grid-template-columns: 1fr; gap: 12px; }
+  .lang-card { padding: 18px; }
+
+  /* 学习仪表盘 */
+  .dash-stats { gap: 18px; padding: 14px 16px; }
+  .ds-num { font-size: 22px; }
+  .ds-actions { width: 100%; margin-left: 0; }
+  .ds-btn { flex: 1; min-height: 42px; }
+  .dash-cards { grid-template-columns: 1fr; margin-bottom: 56px; }
+
+  /* 时间轴总览 */
+  .timeline-intro .ti-title { font-size: 15px; }
+  .ti-desc { font-size: 12px; }
+  .decade-bar { gap: 6px; }
+  .decade-btn { padding: 7px 12px; min-height: 40px; }
+  .timeline-canvas { padding: 10px 6px 4px; margin-bottom: 56px; }
+  .timeline-svg { min-width: 760px; }
+
+  /* 详情页 */
+  .detail-hero { padding: 36px 0 28px; }
+  .back-link { margin-bottom: 22px; min-height: 40px; }
+  .detail-head { gap: 16px; }
+  .detail-ring-big { width: 68px; height: 68px; font-size: 22px; }
+  .detail-title h1 { font-size: clamp(28px, 8vw, 36px); }
+  .detail-title .zh, .detail-title .tagline { font-size: 14px; }
+  .detail-title .tagline { margin-top: 10px; }
+  .fact-row { gap: 10px; }
+  .fact { flex: 1 1 calc(50% - 10px); min-width: 0; padding: 9px 12px; }
+  .fact .value { font-size: 14px; }
+
+  /* Tab：横向滚动，触摸友好 */
+  .tabs { overflow-x: auto; gap: 2px; margin: 26px -18px 20px; padding: 0 18px; -webkit-overflow-scrolling: touch; }
+  .tab { flex-shrink: 0; padding: 13px 14px; font-size: 14px; min-height: 46px; }
+
+  /* 年轮详情页纵向时间轴 */
+  .tl-item { padding-left: 48px; }
+  .timeline::before { left: 16px; }
+  .tl-node { width: 30px; height: 30px; left: 2px; }
+  .tl-node::after { width: 10px; height: 10px; }
+  .tl-year { font-size: 13px; }
+
+  /* 谱系关系节点 */
+  .lineage-nodes { gap: 8px; }
+  .node-chip { padding: 9px 12px; min-height: 42px; font-size: 13px; }
+
+  /* 可视化：允许横向滚动，SVG 保持可读尺寸 */
+  .viz-frame { padding: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .ring-svg { min-width: 460px; }
+  .lineage-svg { min-width: 620px; }
+  .viz-intro .viz-title { font-size: 15px; }
+  .viz-hint { font-size: 11.5px; line-height: 1.6; }
+
+  /* 课程阅读器 */
+  .course-head { padding: 18px; }
+  .course-head h2 { font-size: 20px; }
+  .course-desc { font-size: 13px; }
+  .course-content { padding: 4px 16px; }
+  .chapter-title { font-size: 18px; padding-right: 40px; }
+  .chapter-body p { font-size: 14px; line-height: 1.85; }
+  .ch-done { width: 40px; height: 40px; }
+  .code-block { font-size: 12px; padding: 13px; }
+  .quiz-tools button { min-height: 38px; padding: 6px 12px; }
+  .notes-input { min-height: 84px; font-size: 14px; }
+  .chapter-nav { gap: 8px; }
+  .ch-nav-btn { padding: 10px 14px; min-height: 44px; }
+
+  /* 旧教程卡片 */
+  .tutorials { grid-template-columns: 1fr; }
+
+  /* 页脚 */
+  .site-footer { padding: 24px 0; font-size: 12px; text-align: center; }
+}
+
+/* ---------- 小屏 ≤380px ---------- */
+@media (max-width: 380px) {
+  .container { padding: 0 14px; }
+  .header-meta { display: none; }
+  .hero h1 { font-size: 28px; }
+  .hero .lead { font-size: 13px; }
+  .hero-rings { width: 96px; height: 96px; }
+  .hero-rings span:nth-child(1) { width: 96px; height: 96px; }
+  .hero-rings span:nth-child(2) { width: 74px; height: 74px; }
+  .hero-rings span:nth-child(3) { width: 52px; height: 52px; }
+  .hero-rings span:nth-child(4) { width: 30px; height: 30px; }
+  .detail-title h1 { font-size: 26px; }
+  .fact { flex: 1 1 100%; }
+  .tabs { margin-left: -14px; margin-right: -14px; padding: 0 14px; }
+  .course-content { padding: 4px 12px; }
+}
+
+/* 触摸设备：增大点击反馈 */
+@media (hover: none) and (pointer: coarse) {
+  .lang-card:active, .dash-card:active { transform: scale(0.98); }
+  button:active { opacity: 0.75; }
+}
+
+/* 横屏矮屏：压缩 Hero 与年轮 */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { padding: 24px 0; }
+  .hero-rings { display: none; }
+  .detail-hero { padding: 20px 0; }
 }

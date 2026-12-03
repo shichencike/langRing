@@ -82,7 +82,10 @@ function renderTutorials(tutorials, lang) {
       </div>
       <div class="course-layout">
         <aside class="course-toc">
-          <div class="toc-head">课程目录</div>
+          <div class="toc-head">
+            <span>课程目录</span>
+            <button class="toc-toggle" type="button" aria-label="展开或收起目录" aria-expanded="true">收起 ▴</button>
+          </div>
           <ol class="toc-list">${toc}</ol>
         </aside>
         <div class="course-content">${panels}</div>
@@ -242,7 +245,7 @@ function renderDetail() {
   if (typeof renderLineageViz === 'function') renderLineageViz(lang);
 }
 
-/** 章节切换：目录项 + 上一章/下一章按钮 */
+/** 章节切换：目录项 + 上一章/下一章按钮 + 目录折叠 */
 function bindChapters() {
   const course = document.querySelector('.course');
   if (!course) return;
@@ -250,13 +253,26 @@ function bindChapters() {
   const chapters = course.querySelectorAll('.chapter');
   if (!items.length) return;
 
+  // 目录折叠开关（手机端尤其有用）
+  const toc = course.querySelector('.course-toc');
+  const toggle = course.querySelector('.toc-toggle');
+  if (toc && toggle) {
+    toggle.addEventListener('click', () => {
+      const collapsed = toc.classList.toggle('collapsed');
+      toggle.textContent = collapsed ? '展开 ▾' : '收起 ▴';
+      toggle.setAttribute('aria-expanded', String(!collapsed));
+    });
+  }
+
   function show(index, scroll) {
     const i = Math.max(0, Math.min(index, chapters.length - 1));
     items.forEach((el, k) => el.classList.toggle('active', k === i));
     chapters.forEach((el, k) => el.classList.toggle('active', k === i));
-    // 让目录当前项滚动进入可视区
+    // 让目录当前项滚动进入可视区（兼容手机端横向滚动条）
     const activeToc = items[i];
-    if (activeToc) activeToc.scrollIntoView({ block: 'nearest' });
+    if (activeToc) {
+      activeToc.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
     if (scroll) {
       const content = course.querySelector('.course-content');
       if (content) content.scrollIntoView({ behavior: 'smooth', block: 'start' });
