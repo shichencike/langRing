@@ -105,5 +105,9 @@ var EXTERNAL_NODES = {
   "haskell": {
     "name": "Haskell",
     "born": 1990
+  },
+  "delphi": {
+    "name": "Delphi",
+    "born": 1995
   }
 };

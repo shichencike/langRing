@@ -108,6 +108,10 @@ var EXTERNAL_NODES = {
   "haskell": {
     "name": "Haskell",
     "born": 1990
+  },
+  "delphi": {
+    "name": "Delphi",
+    "born": 1995
   }
 };
 
@@ -938,50 +942,326 @@ LANG_REGISTRY.push({
 });
 
 /* --- languages/csharp.js --- */
-/* C# · 语言档案 */
+/* C# · 语言档案（已校准）
+   依据：Microsoft Learn C# 版本历史、ECMA-334 标准、C# 官方文档
+   注意：C# 1.0 于 2002 年 1 月随 Visual Studio .NET 2002 发布，设计始于 1999 年 */
 LANG_REGISTRY.push({
-  "id": "csharp",
-  "name": "C#",
-  "zhName": "C Sharp",
-  "born": 2000,
-  "creator": "Microsoft",
-  "color": "#9b4f96",
-  "paradigm": "面向对象 / 多范式",
-  "tagline": "微软 .NET 生态的核心语言。",
-  "flagship": false,
-  "rings": [
+  id: 'csharp',
+  name: 'C#',
+  zhName: 'C Sharp',
+  born: 2000,
+  creator: 'Anders Hejlsberg / Microsoft',
+  color: '#9b4f96',
+  paradigm: '面向对象 / 多范式',
+  tagline: '微软 .NET 生态的核心语言。',
+  flagship: false,
+
+  rings: [
     {
-      "year": 2000,
-      "version": "C# 1.0",
-      "title": "诞生",
-      "desc": "微软为 .NET 平台设计，融合 C++ 的强大与 Visual Basic 的易用。"
+      year: 1999,
+      version: '设计立项',
+      title: 'Anders Hejlsberg 主导',
+      desc: 'C# 之父 Anders Hejlsberg（Turbo Pascal、Delphi、C# 的设计者）在微软启动新语言项目，目标是为 .NET 平台打造一门"简单、现代、通用、面向对象"的语言。'
     },
     {
-      "year": 2005,
-      "version": "C# 2.0",
-      "title": "泛型",
-      "desc": "引入泛型、匿名方法、迭代器。"
+      year: 2002,
+      version: 'C# 1.0',
+      title: '正式发布',
+      desc: '2002 年 1 月随 Visual Studio .NET 2002 发布，语法类似 Java，具备类、委托、事件、异常处理与垃圾回收。'
     },
     {
-      "year": 2007,
-      "version": "C# 3.0",
-      "title": "LINQ",
-      "desc": "引入 LINQ、lambda、匿名类型，语言声明式能力增强。"
+      year: 2005,
+      version: 'C# 2.0',
+      title: '泛型革命',
+      desc: '11 月随 .NET 2.0 发布，引入泛型、可空值类型 int?、迭代器 yield、匿名方法、分部类型，类型安全与代码复用大幅提升。'
     },
     {
-      "year": "2010s",
-      "version": "持续演进",
-      "title": "跨平台",
-      "desc": ".NET Core 让 C# 走向跨平台与云原生。"
+      year: 2007,
+      version: 'C# 3.0',
+      title: 'LINQ 声明式革命',
+      desc: '随 .NET 3.5 发布，引入 LINQ 查询表达式、var 类型推断、Lambda、扩展方法、匿名类型——把 SQL 式查询带进语言，奠定函数式/面向对象混合风格。'
+    },
+    {
+      year: 2010,
+      version: 'C# 4.0',
+      title: '动态互操作',
+      desc: '引入 dynamic 动态类型、命名参数与可选参数、协变逆变，改善与 COM、动态语言的互操作。'
+    },
+    {
+      year: 2012,
+      version: 'C# 5.0',
+      title: 'async/await',
+      desc: '引入 async/await 异步编程模型，用同步写法表达异步流程，彻底改变 .NET 的并发编程体验。'
+    },
+    {
+      year: 2015,
+      version: 'C# 6.0',
+      title: 'Roslyn 编译器',
+      desc: '编译器用 C# 重写并开源（Roslyn），带来字符串插值、null 条件运算符 ?.、nameof、异常过滤器等大量生产力改进。'
+    },
+    {
+      year: 2016,
+      version: '.NET Core 跨平台',
+      title: '走向开放',
+      desc: '.NET Core 1.0 发布，C# 摆脱 Windows 束缚，走向 Linux/macOS 与云原生；2017 年 C# 7 引入模式匹配、元组、ref 局部。'
+    },
+    {
+      year: 2019,
+      version: 'C# 8.0',
+      title: '可空引用类型',
+      desc: '引入可空引用类型（编译期杜绝空引用）、switch 表达式、using 声明、异步流，.NET Core 3.0 支撑。'
+    },
+    {
+      year: 2020,
+      version: 'C# 9.0',
+      title: 'record 记录类型',
+      desc: '引入 record 不可变数据类、init 访问器、顶级语句、目标类型推断 new，.NET 5 统一平台。'
+    },
+    {
+      year: 2024,
+      version: 'C# 13',
+      title: '持续演进',
+      desc: 'C# 12（2023）带来主构造函数、集合表达式；C# 13（2024，.NET 9）改进 params 集合与锁对象。C# 保持每年一版的节奏。'
     }
   ],
-  "influencedBy": [
-    "c",
-    "cpp",
-    "java"
-  ],
-  "influences": [],
-  "tutorials": []
+
+  influencedBy: ['c', 'cpp', 'java', 'delphi'],
+  influences: ['kotlin', 'typescript'],
+
+  tutorials: [
+    {
+      id: 'csharp-zero',
+      title: 'C# 零基础完整教程',
+      desc: '从第一行代码到面向对象、LINQ、异步与现代特性，循序渐进掌握 C# 核心。学完可独立编写桌面、Web 与工具程序。',
+      level: '系统课程',
+      chapters: [
+        {
+          title: '第 1 章 · 认识 C#',
+          body: [
+            'C#（读作 C Sharp）由 Anders Hejlsberg 主导设计，1999 年在微软立项，2002 年 1.0 随 Visual Studio .NET 2002 正式发布。设计目标是融合 C++ 的强大与 Visual Basic 的易用，成为"简单、现代、通用、面向对象"的语言。',
+            'C# 运行在 .NET 平台上：源代码编译成中间语言 IL，由公共语言运行时（CLR）执行。CLR 提供垃圾回收、类型安全、异常处理，类似 Java 的 JVM。C# 与 Java 语法相似，但更强调属性、事件、委托、LINQ 等特性。',
+            '2016 年 .NET Core 发布后，C# 走向跨平台与云原生。如今 C# 广泛用于企业后端（ASP.NET Core）、游戏（Unity）、桌面应用与工具开发。本教程基于现代 C#（.NET 8 / C# 12 基线）。'
+          ],
+          keyPoints: [
+            'C# 由 Anders Hejlsberg 设计，2002 年发布 1.0。',
+            '运行在 .NET 平台，IL + CLR 类似 Java 的字节码 + JVM。',
+            '语法类似 Java，但有属性、事件、委托、LINQ 等特色。',
+            '.NET Core（2016）后跨平台，本教程基于 .NET 8 / C# 12。'
+          ]
+        },
+        {
+          title: '第 2 章 · 搭建环境与第一个程序',
+          body: [
+            '安装 .NET SDK（dotnet.microsoft.com），用 dotnet --version 验证。推荐 VS Code + C# 扩展，或使用 Visual Studio / Rider。.NET SDK 自带编译器与项目模板。',
+            '用 dotnet new console -n Hello 创建控制台项目，进入目录后 dotnet run 运行。Program.cs 里含顶级语句——C# 9 起可省略 class 和 Main，直接写语句。',
+            '传统写法用 class Program { static void Main() {...} }。Console.WriteLine 输出并换行。dotnet build 只编译，dotnet run 编译并运行。'
+          ],
+          code: `// Program.cs（顶级语句，C# 9+）\nstring name = "LangRings";\nConsole.WriteLine($"Hello, {name}!");\nConsole.WriteLine("你好，世界！");\n\n/* dotnet new console -n Hello\n   cd Hello && dotnet run\n\n   传统写法：\n   class Program {\n     static void Main() {\n       Console.WriteLine("Hello");\n     }\n   }\n*/`,
+          codeCaption: '第一个 C# 程序',
+          keyPoints: [
+            '安装 .NET SDK，dotnet new console 创建项目。',
+            'dotnet run 运行，dotnet build 编译。',
+            '顶级语句（C# 9+）可省略 class/Main。',
+            'Console.WriteLine 输出换行，$"..." 是字符串插值。'
+          ]
+        },
+        {
+          title: '第 3 章 · 变量与数据类型',
+          body: [
+            'C# 是强类型语言。声明：int age = 25;。var 可让编译器推断类型 var name = "小明";（推断为 string）。类型分值类型（int/double/bool/char/struct）和引用类型（string/class/array）。',
+            '常用类型：int、double、decimal（金融精确计算）、bool、char、string。值类型直接存值，引用类型存对象地址。string 是不可变的引用类型。',
+            '命名用 camelCase（局部变量）和 PascalCase（方法/类）。const 定义编译期常量。C# 8 起有可空引用类型 string?，配合编译期检查杜绝空引用。'
+          ],
+          code: `int age = 25;\nvar name = "小明";           // 推断为 string\ndouble height = 1.75;\ndecimal price = 19.99m;      // 精确小数，后缀 m\nbool isStudent = true;\nchar grade = 'A';\nstring? nickname = null;     // 可空引用类型（C# 8+）\n\nConsole.WriteLine($"{name} {age}岁 身高{height}");\nConsole.WriteLine(price + "元");\nConsole.WriteLine(age.GetType());`,
+          codeCaption: '变量与类型',
+          keyPoints: [
+            '强类型，var 让编译器推断，decimal 用于精确计算。',
+            '值类型存值，引用类型存地址，string 不可变。',
+            '命名：局部变量 camelCase，方法/类 PascalCase。',
+            'string? 可空引用类型配合编译检查防空引用。'
+          ]
+        },
+        {
+          title: '第 4 章 · 运算符与控制流',
+          body: [
+            '运算符：+ - * / %，** 没有（用 Math.Pow）。/ 用于整数是整除。比较 == != > <，逻辑 && || !。字符串用 + 拼接，配合字符串插值 $"..." 更方便。',
+            '条件 if/else if/else，循环 for/while/do-while/foreach。foreach 遍历集合：foreach (var x in list)。switch 支持模式匹配——C# 7+ 可直接匹配类型、范围，C# 8 的 switch 表达式用 => 返回值。',
+            'break 跳出、continue 继续下一轮。三元运算符 cond ? a : b。空条件运算符 ?.（C# 6）安全访问：user?.Address?.City 为 null 时返回 null 而非报错。'
+          ],
+          code: `int score = 85;\nstring grade = score switch {  // switch 表达式（C# 8+）\n    >= 90 => "优秀",\n    >= 60 => "及格",\n    _ => "不及格"\n};\nConsole.WriteLine(grade);\n\nfor (int i = 0; i < 3; i++) Console.WriteLine(i);\n\nvar nums = new[] { 1, 2, 3 };\nforeach (var n in nums) Console.WriteLine(n);\n\nstring? city = null;\nConsole.WriteLine(city?.ToUpper() ?? "未知");  // ?. 与 ??`,
+          codeCaption: 'switch 表达式、foreach 与 ?.',
+          keyPoints: [
+            '整数 / 是整除，字符串拼接用 + 或插值。',
+            'foreach 遍历集合，switch 表达式用 => 返回值。',
+            'switch 支持模式匹配（值/类型/范围）。',
+            '?. 安全访问，?? 空值合并，避免空引用。'
+          ]
+        },
+        {
+          title: '第 5 章 · 类与对象',
+          body: [
+            '类是 C# 的核心。用 class 定义，字段是数据，方法是行为。构造方法与类同名、无返回值，new 时调用。属性（property）是 C# 特色：get/set 访问器封装字段，可加验证逻辑。',
+            '访问修饰符：public（公开）、private（私有，默认）、protected（子类可见）、internal（程序集内）。用 this 指代当前对象。',
+            '对象是类的实例。C# 用 new 创建对象，由 CLR 垃圾回收自动管理内存，无需手动 delete。只读字段用 readonly，静态成员用 static 属于类型本身。'
+          ],
+          code: `class Person {\n    private string _name = "";\n    public string Name {          // 属性\n        get => _name;\n        set => _name = value ?? "匿名";\n    }\n    public int Age { get; set; }  // 自动属性\n\n    public Person(string name, int age) {\n        Name = name; Age = age;\n    }\n    public void Introduce() =>\n        Console.WriteLine($"{Name}今年{Age}岁");\n}\n\nvar p = new Person("小明", 20);\np.Introduce();`,
+          codeCaption: '类、属性与构造方法',
+          keyPoints: [
+            'class 定义类，构造方法与类同名，new 创建实例。',
+            '属性用 get/set 封装字段，自动属性 { get; set; } 简洁。',
+            '访问修饰符 public/private/protected/internal。',
+            'CLR 垃圾回收自动管理内存，无需手动释放。'
+          ]
+        },
+        {
+          title: '第 6 章 · 继承、接口与多态',
+          body: [
+            '继承用冒号：class Dog : Animal。子类继承父类 public/protected 成员，可重写虚方法（父类 virtual，子类 override）。base 调用父类构造或方法。C# 只支持单继承。',
+            '接口定义行为规范：interface IFlyable { void Fly(); }，类用 : IFlyable 实现，可实现多个接口。接口可含默认实现（C# 8+）。抽象类和接口的选择：强调"是什么"用抽象类，强调"能做什么"用接口。',
+            '多态指同一调用根据实际对象执行不同实现。虚方法重写实现运行时多态。new 关键字可隐藏成员（不推荐滥用）。object 是所有类型的基类，ToString() 可重写。'
+          ],
+          code: `interface IFlyable { void Fly(); }\n\nabstract class Animal {\n    public string Name;\n    protected Animal(string name) { Name = name; }\n    public abstract void Speak();\n}\n\nclass Bird : Animal, IFlyable {\n    public Bird(string name) : base(name) { }\n    public override void Speak() => Console.WriteLine($"{Name}：啾啾");\n    public void Fly() => Console.WriteLine($"{Name}在飞");\n}\n\nIFlyable b = new Bird("小鸟");\nb.Fly();`,
+          codeCaption: '继承、接口与重写',
+          keyPoints: [
+            'class D : B 继承，virtual/override 重写虚方法，base 调父类。',
+            'interface 定义行为，可实现多个接口。',
+            '单继承，但接口可多实现。',
+            '多态：同一调用按对象实际类型执行不同实现。'
+          ]
+        },
+        {
+          title: '第 7 章 · 数组、集合与泛型',
+          body: [
+            '数组定长：int[] nums = {1,2,3}; 或 new int[5]。长度 Length，索引从 0 开始。多维数组 int[,] 和锯齿数组 int[][] 都支持。',
+            '泛型集合更常用：List<T>（动态数组）、Dictionary<TKey,TValue>（键值对）、HashSet<T>（去重）、Queue<T>、Stack<T>。用 System.Collections.Generic 命名空间。',
+            '泛型让代码类型安全且免装箱：List<int> 只能存 int。var 常与集合配合。LINQ 为集合提供丰富的查询方法（下一章）。初始化器 new List<int>{1,2,3} 简洁直观。'
+          ],
+          code: `using System.Collections.Generic;\n\nint[] arr = { 3, 1, 2 };\nConsole.WriteLine(arr.Length);\n\nvar list = new List<int> { 1, 2, 3 };\nlist.Add(4);\nConsole.WriteLine(string.Join(", ", list));\n\nvar scores = new Dictionary<string, int> {\n    ["小明"] = 90, ["小红"] = 95\n};\nConsole.WriteLine(scores["小明"]);\n\nvar unique = new HashSet<int> { 1, 2, 2, 3 };\nConsole.WriteLine(unique.Count);  // 3`,
+          codeCaption: '数组与泛型集合',
+          keyPoints: [
+            '数组定长，Length 取长度，支持多维与锯齿数组。',
+            'List<T>/Dictionary<K,V>/HashSet<T> 是常用泛型集合。',
+            '泛型类型安全、免装箱，用初始化器简洁创建。',
+            'string.Join 拼接序列，命名空间 System.Collections.Generic。'
+          ]
+        },
+        {
+          title: '第 8 章 · 委托、事件与 Lambda',
+          body: [
+            '委托（delegate）是类型安全的函数指针，可把方法当值传递：delegate int Calc(int a, int b)。C# 用委托实现回调，是事件与 LINQ 的基础。',
+            '事件（event）基于委托，是发布/订阅模式：发布者定义 event，订阅者用 += 注册处理函数，用 -= 取消。GUI 按钮点击等场景大量使用事件。',
+            'Lambda 表达式 (x) => x * x 是匿名函数的简洁写法，可赋值给委托或表达式树。内置委托 Func<T,R>（有返回）、Action<T>（无返回）、Predicate<T>（返回 bool）。Lambda 是 LINQ 的核心。'
+          ],
+          code: `// 内置委托\nFunc<int, int> square = x => x * x;\nAction<string> print = msg => Console.WriteLine(msg);\nPredicate<int> isEven = n => n % 2 == 0;\nConsole.WriteLine(square(5));\nprint("Lambda 你好");\n\n// 事件\nclass Button {\n    public event EventHandler? Clicked;\n    public void Press() => Clicked?.Invoke(this, EventArgs.Empty);\n}\nvar btn = new Button();\nbtn.Clicked += (s, e) => Console.WriteLine("按钮被点击");\nbtn.Press();`,
+          codeCaption: '委托、Lambda 与事件',
+          keyPoints: [
+            '委托是类型安全的函数引用，可传递方法。',
+            '事件基于委托，+= 订阅、-= 取消，用于发布订阅。',
+            'Lambda (x) => 表达式 是匿名函数简洁写法。',
+            '内置委托 Func/Action/Predicate，Lambda 是 LINQ 基础。'
+          ]
+        },
+        {
+          title: '第 9 章 · LINQ',
+          body: [
+            'LINQ（Language Integrated Query，语言集成查询）是 C# 3.0 的杀手级特性，把查询能力直接嵌入语言。可用类似 SQL 的查询语法，也可用链式方法语法。',
+            '查询语法：from x in list where ... orderby ... select ...。方法语法：list.Where(...).OrderBy(...).Select(...)。两者等价，编译后都是扩展方法调用。',
+            '常用操作符：Where（过滤）、Select（投影）、OrderBy（排序）、GroupBy（分组）、Join（连接）、Aggregate（聚合）、First/Single、Any/All、Sum/Count。LINQ 是惰性求值的——查询在枚举时才执行。'
+          ],
+          code: `using System.Linq;\n\nvar nums = new[] { 5, 2, 9, 1, 6, 3 };\n\n// 方法语法\nvar evens = nums.Where(n => n % 2 == 0)\n                .OrderBy(n => n)\n                .Select(n => n * n);\nConsole.WriteLine(string.Join(", ", evens));  // 4, 16, 36\n\n// 查询语法\nvar result = from n in nums\n             where n > 2\n             orderby n descending\n             select n;\nConsole.WriteLine(result.Count());\nConsole.WriteLine(nums.Sum());`,
+          codeCaption: 'LINQ 方法语法与查询语法',
+          keyPoints: [
+            'LINQ 把查询嵌入语言，方法语法与查询语法等价。',
+            '常用：Where/Select/OrderBy/GroupBy/Join/Aggregate。',
+            '基于扩展方法与 Lambda，配合 IEnumerable<T>。',
+            '惰性求值：枚举时才真正执行查询。'
+          ],
+          note: 'LINQ 自 C# 3.0（2007）引入，是 C# 最具辨识度的特性。'
+        },
+        {
+          title: '第 10 章 · 异常处理',
+          body: [
+            'C# 用 try/catch/finally 处理异常。可能出错的代码放 try，catch 捕获特定异常（可多个，从具体到一般），finally 无论是否出错都执行，用于释放资源。',
+            '所有异常继承自 System.Exception。常见：NullReferenceException、ArgumentException、InvalidOperationException、DivideByZeroException。用 throw 主动抛出异常。',
+            'using 语句（using var）能自动释放实现了 IDisposable 的资源，比 try/finally 简洁。自定义异常继承 Exception。不要吞掉异常——至少记录日志或包装后重新抛出。'
+          ],
+          code: `try {\n    int result = 10 / int.Parse("0");\n} catch (DivideByZeroException ex) {\n    Console.WriteLine("除数不能为0：" + ex.Message);\n} catch (Exception ex) {\n    Console.WriteLine("其他错误：" + ex.Message);\n} finally {\n    Console.WriteLine("清理完毕");\n}\n\n// throw 抛出异常\nif (age < 0) throw new ArgumentException("年龄不能为负");\n\n// using 自动释放资源\nusing var reader = new StreamReader("data.txt");\nConsole.WriteLine(reader.ReadToEnd());`,
+          codeCaption: 'try/catch/finally 与 using',
+          keyPoints: [
+            'try/catch 捕获，finally 必定执行。',
+            'catch 从具体到一般，所有异常继承 Exception。',
+            'throw 主动抛出，自定义异常继承 Exception。',
+            'using var 自动释放 IDisposable 资源。'
+          ]
+        },
+        {
+          title: '第 11 章 · 异步编程 async/await',
+          body: [
+            'C# 5.0 引入 async/await，用同步写法表达异步流程。async 方法返回 Task（无返回值）或 Task<T>（有返回值），await 异步等待不阻塞线程。',
+            'await 挂起当前方法，把控制权交还调用方，任务完成后从挂起点继续。相比传统回调，代码逻辑线性清晰。Task.WhenAll 并发等待多个任务。',
+            '异步适合 I/O 密集场景（网络请求、文件读写）——等待期间线程可被复用。CPU 密集场景用 Task.Run 放到线程池。注意：异步方法命名以 Async 结尾是约定；避免 async void（除事件处理）。'
+          ],
+          code: `async Task<string> FetchAsync(int id) {\n    await Task.Delay(500);          // 模拟异步 I/O\n    return $"数据 {id}";\n}\n\nasync Task RunAsync() {\n    Console.WriteLine("开始");\n    string data = await FetchAsync(1);\n    Console.WriteLine(data);\n\n    // 并发执行多个任务\n    var tasks = new[] { FetchAsync(2), FetchAsync(3) };\n    var results = await Task.WhenAll(tasks);\n    Console.WriteLine(string.Join(", ", results));\n}\n\nawait RunAsync();  // 顶级语句中可 await`,
+          codeCaption: 'async/await 与 Task.WhenAll',
+          keyPoints: [
+            'async 方法返回 Task/Task<T>，await 非阻塞等待。',
+            'Task.WhenAll 并发等待多个任务。',
+            '适合 I/O 密集，CPU 密集用 Task.Run。',
+            '方法名以 Async 结尾，避免 async void。'
+          ],
+          note: 'async/await 自 C# 5.0（2012）引入。'
+        },
+        {
+          title: '第 12 章 · 现代 C# 特性',
+          body: [
+            'C# 6 的null条件运算符 ?.、字符串插值 $""、nameof、表达式主体成员让代码简洁。C# 7 的模式匹配、元组 (int, string)、out var 增强表达力。',
+            'C# 8 的可空引用类型（启用后编译期检查 null）、switch 表达式、using 声明、范围与索引 ^1/.. 提升安全性。C# 9 的 record 记录类一行定义不可变数据，init 访问器只允许初始化时赋值。',
+            'C# 10 的全局 using、文件作用域命名空间；C# 11 的原始字符串字面量 """、required 成员；C# 12 的主构造函数、集合表达式 []。C# 保持每年一版的快速演进。'
+          ],
+          code: `// record 记录类（C# 9+）\nrecord Point(int X, int Y);\nvar p = new Point(3, 4);\nConsole.WriteLine(p);            // Point { X = 3, Y = 4 }\nvar p2 = p with { X = 10 };      // with 表达式创建副本\n\n// 模式匹配 + 元组\nobject obj = 42;\nstring desc = obj switch {\n    int n when n > 0 => $"正整数 {n}",\n    string s => $"字符串 {s}",\n    _ => "其他"\n};\nConsole.WriteLine(desc);\n\n// 原始字符串字面量（C# 11+）\nvar json = """{"name": "test"}""";`,
+          codeCaption: 'record、模式匹配与原始字符串',
+          keyPoints: [
+            'record 定义不可变数据类，with 表达式创建副本。',
+            '模式匹配 switch + when 条件，元组简化多值返回。',
+            '可空引用类型编译期检查 null，范围索引 ^/..。',
+            'C# 每年一版：6→14 持续增加生产力特性。'
+          ]
+        },
+        {
+          title: '第 13 章 · 文件 IO 与序列化',
+          body: [
+            'System.IO 命名空间提供文件操作：File.ReadAllText/WriteAllText 一次读写，File.ReadAllLines 读所有行。Path.Combine 拼接路径，Directory 操作目录。',
+            'StreamReader/StreamWriter 逐行处理大文件，配合 using 自动关闭。FileStream 处理二进制。编码建议 UTF-8。',
+            'JSON 序列化用 System.Text.Json（.NET Core 3+ 内置，高性能）：JsonSerializer.Serialize 对象转 JSON，Deserialize<T> JSON 转对象。旧项目可能用 Newtonsoft.Json。'
+          ],
+          code: `using System.IO;\nusing System.Text.Json;\n\n// 文件读写\nFile.WriteAllText("demo.txt", "你好，C#！", System.Text.Encoding.UTF8);\nstring text = File.ReadAllText("demo.txt");\nConsole.WriteLine(text);\n\n// 逐行读取\nforeach (var line in File.ReadLines("demo.txt"))\n    Console.WriteLine(line);\n\n// JSON 序列化\nrecord User(string Name, int Age);\nvar json = JsonSerializer.Serialize(new User("小明", 25));\nConsole.WriteLine(json);\nvar user = JsonSerializer.Deserialize<User>(json);\nConsole.WriteLine(user?.Name);`,
+          codeCaption: '文件读写与 JSON 序列化',
+          keyPoints: [
+            'File.ReadAllText/WriteAllText 一次读写，ReadLines 逐行。',
+            'Path.Combine 拼路径，Directory 操作目录。',
+            'StreamReader/Writer 处理大文件，配合 using。',
+            'System.Text.Json 高性能序列化，Serialize/Deserialize。'
+          ]
+        },
+        {
+          title: '第 14 章 · 综合实践与下一步',
+          body: [
+            '至此你已掌握 C# 核心知识体系：基础语法 → 面向对象 → 集合泛型 → 委托事件 → LINQ → 异常 → 异步 → 现代特性 → IO。这是 .NET 开发的坚实基础。',
+            '接下来按方向深入：Web 后端用 ASP.NET Core（Minimal API / MVC）、桌面用 WPF/WinForms/MAUI、游戏用 Unity、数据用 EF Core（ORM）。做一个真实项目巩固——比如一个待办 API、一个记账本或一个小游戏。',
+            'C# 生态成熟、工具链优秀（Visual Studio / Rider）。想深入可研究：依赖注入、表达式树、反射、性能调优、.NET 运行时原理。也可看看本站影响 C# 的 C、C++、Java，以及 C# 影响的 TypeScript。编程能力终究靠不断写代码与解决问题。'
+          ],
+          code: `// ASP.NET Core Minimal API 示例\nvar builder = WebApplication.CreateBuilder(args);\nvar app = builder.Build();\n\napp.MapGet("/hello", (string name = "World") =>\n    Results.Ok(new { message = $"Hello, {name}!" }));\n\napp.MapPost("/echo", (Todo item) => Results.Ok(item));\n\napp.Run();\n\nrecord Todo(int Id, string Title, bool Done);\n\n/* dotnet new web -n MyApi\n   项目模板自动生成 Program.cs */`,
+          codeCaption: 'ASP.NET Core 小示例',
+          keyPoints: [
+            '核心：语法 → OOP → 集合泛型 → 委托 → LINQ → 异步 → 现代特性。',
+            '方向：ASP.NET Core（Web）、WPF/MAUI（桌面）、Unity（游戏）。',
+            'EF Core 做 ORM，依赖注入是 .NET 核心模式。',
+            '通过真实项目巩固，善用 Visual Studio/Rider。'
+          ]
+        }
+      ]
+    }
+  ]
 });
 
 /* --- languages/fortran.js --- */
@@ -2089,49 +2369,300 @@ LANG_REGISTRY.push({
 });
 
 /* --- languages/php.js --- */
-/* PHP · 语言档案 */
+/* PHP · 语言档案（已校准）
+   依据：php.net官方历史、Wikipedia
+   注意：1995 PHP/FI 首发；PHP 3(1998) 才成为独立语言；PHP 6 被放弃，直接跳到 7(2015) */
 LANG_REGISTRY.push({
-  "id": "php",
-  "name": "PHP",
-  "zhName": "PHP",
-  "born": 1995,
-  "creator": "Rasmus Lerdorf",
-  "color": "#777bb4",
-  "paradigm": "脚本 / Web",
-  "tagline": "为 Web 而生的服务器端脚本语言。",
-  "flagship": false,
-  "rings": [
+  id: 'php',
+  name: 'PHP',
+  zhName: 'PHP',
+  born: 1995,
+  creator: 'Rasmus Lerdorf',
+  color: '#777bb4',
+  paradigm: '脚本 / Web',
+  tagline: '为 Web 而生的服务器端脚本语言。',
+  flagship: false,
+
+  rings: [
     {
-      "year": 1995,
-      "version": "Personal Home Page",
-      "title": "诞生",
-      "desc": "Rasmus Lerdorf 为管理个人主页编写的工具集。"
+      year: 1995,
+      version: 'PHP/FI',
+      title: '个人主页工具',
+      desc: 'Rasmus Lerdorf 为管理个人主页编写的工具集（Personal Home Page / Forms Interpreter），1995 年 6 月公开，可嵌入 HTML 执行、连接数据库。'
     },
     {
-      "year": 2000,
-      "version": "PHP 4",
-      "title": "Zend 引擎",
-      "desc": "引入 Zend 引擎，性能和架构大幅提升。"
+      year: 1998,
+      version: 'PHP 3',
+      title: '成为独立语言',
+      desc: 'Zeev Suraski 与 Andi Gutmans 重写解析器，PHP 3 于 1998 年 6 月正式发布，改名递归缩写"PHP: Hypertext Preprocessor"，加入面向对象与强扩展性。'
     },
     {
-      "year": 2004,
-      "version": "PHP 5",
-      "title": "面向对象强化",
-      "desc": "完善面向对象模型、PDO 数据库抽象层。"
+      year: 2000,
+      version: 'PHP 4',
+      title: 'Zend Engine',
+      desc: '5 月发布，基于 Zend Engine 1.0（以 Zeev 与 Andi 命名），性能大幅提升，加入 HTTP Session、输出缓冲与更多 Web 服务器支持。'
     },
     {
-      "year": 2015,
-      "version": "PHP 7",
-      "title": "性能飞跃",
-      "desc": "全面重写 Zend 引擎，性能提升一倍以上。"
+      year: 2004,
+      version: 'PHP 5',
+      title: '面向对象强化',
+      desc: '7 月发布，采用 Zend Engine 2.0，引入完整对象模型、异常处理、PDO 数据库抽象层，奠定了现代 PHP 的基础。'
+    },
+    {
+      year: 2015,
+      version: 'PHP 7',
+      title: '性能飞跃',
+      desc: 'PHP 6 的 Unicode 计划被放弃，直接跳到 7.0。Zend Engine 3.0 让性能比 5.6 快一倍、内存减半，引入标量类型声明、返回类型、?? 运算符、太空船运算符。'
+    },
+    {
+      year: 2020,
+      version: 'PHP 8',
+      title: '现代化',
+      desc: '11 月发布，引入 JIT 编译器、命名参数、联合类型、Attributes 注解、构造器属性提升、match 表达式、nullsafe 运算符 ?->，类型系统大幅强化。'
+    },
+    {
+      year: 2024,
+      version: 'PHP 8.4',
+      title: '持续演进',
+      desc: 'PHP 8.x 系列持续改进：属性钩子、`#[\Override]` 属性、不对称可见性、类型化常量等。PHP 保持每年一个大版本的节奏，仍是 Web 服务器端的主力语言。'
     }
   ],
-  "influencedBy": [
-    "c",
-    "perl"
-  ],
-  "influences": [],
-  "tutorials": []
+
+  influencedBy: ['c', 'perl'],
+  influences: [],
+
+  tutorials: [
+    {
+      id: 'php-zero',
+      title: 'PHP 零基础完整教程',
+      desc: '从语法基础到数组、函数、面向对象、数据库与现代特性，循序渐进掌握 PHP。学完可独立开发动态网站与 Web API。',
+      level: '系统课程',
+      chapters: [
+        {
+          title: '第 1 章 · 认识 PHP',
+          body: [
+            'PHP 由 Rasmus Lerdorf 于 1995 年创建，最初是管理个人主页的工具集（PHP/FI）。1998 年 Zeev Suraski 与 Andi Gutmans 重写解析器，PHP 3 成为独立语言，改名"PHP: Hypertext Preprocessor"（递归缩写）。',
+            'PHP 是服务器端脚本语言，专为 Web 设计：代码嵌入 HTML 执行，由服务器解释后把结果发给浏览器。它支撑了 WordPress、Drupal、Laravel 等大量网站与框架，至今仍是 Web 后端主力。',
+            'PHP 语法借鉴 C 与 Perl，易学易用，部署简单。PHP 7（2015）性能翻倍，PHP 8（2020）引入 JIT 与强类型特性。本教程基于现代 PHP 8.x。'
+          ],
+          keyPoints: [
+            'PHP 1995 年由 Rasmus Lerdorf 创建，1998 年 PHP 3 成为独立语言。',
+            '服务器端脚本语言，嵌入 HTML，专为 Web 设计。',
+            '语法借鉴 C/Perl，易学易用，WordPress/Laravel 生态庞大。',
+            'PHP 7 性能翻倍，PHP 8 引入 JIT，本教程基于 8.x。'
+          ]
+        },
+        {
+          title: '第 2 章 · 搭建环境与第一个程序',
+          body: [
+            'PHP 需要 Web 服务器 + PHP 解释器。初学者用 XAMPP/WAMP（集成 Apache+PHP+MySQL）最省事，或 PHP 内置服务器：php -S localhost:8000。推荐 VS Code + PHP 扩展。',
+            'PHP 文件以 .php 结尾，用 <?php ... ?> 标签包裹代码。放在服务器文档根目录，浏览器访问对应 URL 即可看到执行结果——PHP 在服务端运行，浏览器只收到 HTML。',
+            '命令行用 php 文件名.php 直接执行。echo 输出文本，PHP 文件可在 HTML 中混排：<?php echo "Hi"; ?>。注释支持 //、# 与 /* */。'
+          ],
+          code: `<?php\n// hello.php\n$name = "LangRings";\necho "Hello, $name!\\n";\necho "你好，世界！\\n";\n?>\n\n<!-- 混排 HTML -->\n<p>当前时间：<?php echo date("Y-m-d"); ?></p>\n\n/* 命令行：php hello.php\n   内置服务器：php -S localhost:8000\n   浏览器访问：http://localhost:8000/hello.php */`,
+          codeCaption: '第一个 PHP 程序',
+          keyPoints: [
+            '用 XAMPP 或 php -S localhost:8000 搭建环境。',
+            'PHP 代码写在 <?php ... ?> 标签内，文件以 .php 结尾。',
+            '服务端执行，浏览器只收到 HTML；echo 输出。',
+            '可混排 HTML 与 PHP，命令行用 php 文件.php。'
+          ]
+        },
+        {
+          title: '第 3 章 · 变量与数据类型',
+          body: [
+            'PHP 变量以 $ 开头：$name = "小明";。弱类型、动态类型——变量类型由赋值决定，可随时改变。类型有 string、int、float、bool、array、object、null、resource。',
+            '字符串可用单引号或双引号：双引号会解析变量与转义，单引号原样输出。 Heredoc/Nowdoc 写多行字符串。字符串拼接用点号 .（不是 +）。',
+            '用 var_dump() 查看值与类型，gettype() 获取类型。常量用 define("PI", 3.14) 或 const PI = 3.14。PHP 8 有联合类型，但变量本身仍动态。'
+          ],
+          code: `<?php\n$name = "小明";\n$age = 25;\n$height = 1.75;\n$isStudent = true;\n$nothing = null;\n\n// 双引号解析变量，单引号不解析\necho "你好，$name\\n";\necho '你好，$name\\n';\n\nvar_dump($age);\n\n// 拼接用点号\necho $name . "今年" . $age . "岁\\n";\n\ndefine("PI", 3.14159);\necho PI * 4;`,
+          codeCaption: '变量、字符串与类型',
+          keyPoints: [
+            '变量以 $ 开头，弱类型动态类型，类型由赋值决定。',
+            '双引号解析变量转义，单引号原样，多行用 Heredoc。',
+            '字符串拼接用点号 .，var_dump 查看类型值。',
+            '常量 define() 或 const，PHP 8 支持联合类型。'
+          ]
+        },
+        {
+          title: '第 4 章 · 数组',
+          body: [
+            'PHP 数组是强大有序映射，可当列表、字典、集合用。索引数组 $nums = [1, 2, 3]，关联数组 $user = ["name" => "小明", "age" => 25]。短数组语法 [] 自 PHP 5.4 起推荐。',
+            '常用操作：$arr[] = 值 追加，count($arr) 长度，isset($arr["k"]) 判断键存在，unset($arr["k"]) 删除。遍历用 foreach ($arr as $k => $v)。',
+            '数组函数丰富：array_map、array_filter、array_reduce、sort/rsort、ksort、array_merge、array_slice、implode/explode。多维数组就是数组的数组。掌握数组是 PHP 的基本功。'
+          ],
+          code: `<?php\n$nums = [1, 2, 3];\n$nums[] = 4;\necho count($nums);  // 4\n\n$user = ["name" => "小明", "age" => 25];\necho $user["name"];\n\nforeach ($user as $key => $value) {\n    echo "$key: $value\\n";\n}\n\n$evens = array_filter([1,2,3,4], fn($n) => $n % 2 == 0);\n$doubled = array_map(fn($n) => $n * 2, [1,2,3]);\necho implode(", ", $doubled);  // 2, 4, 6`,
+          codeCaption: '索引/关联数组与数组函数',
+          keyPoints: [
+            '数组是强大有序映射，索引数组与关联数组。',
+            '[] 追加，count 长度，isset/unset 判断删除。',
+            'foreach 遍历，键 => 值。',
+            'array_map/filter/reduce 函数式处理，implode/explode 转换。'
+          ]
+        },
+        {
+          title: '第 5 章 · 运算符与控制流',
+          body: [
+            '算术 + - * / % **，字符串拼接 .，比较 ==（值相等）/ ===（严格相等，类型也要同）。逻辑 && || ! 或 and or xor。太空船运算符 <=> 返回 -1/0/1（PHP 7）。',
+            '空合并 ??（PHP 7）：$x = $_GET["a"] ?? "default"; 简洁安全。nullsafe 运算符 ?->（PHP 8）：$user?->getAddress()?->city 链式安全访问。',
+            'if/elseif/else、switch、while/do-while、for、foreach。break/continue。match 表达式（PHP 8）比 switch 更严格（严格比较、直接返回值、无需 break）。'
+          ],
+          code: `<?php\n$a = 10; $b = 3;\necho $a / $b, " ", $a % $b, " ", $a ** 2, "\\n";\n\nvar_dump(5 == "5");   // true\nvar_dump(5 === "5");  // false\n\n$name = $_GET["name"] ?? "匿名";\necho $name;\n\n$score = 85;\necho match(true) {\n    $score >= 90 => "优秀",\n    $score >= 60 => "及格",\n    default => "不及格"\n}, "\\n";\n\nfor ($i = 0; $i < 3; $i++) echo $i;`,
+          codeCaption: '运算符、??、match 与循环',
+          keyPoints: [
+            '=== 严格相等更推荐，<=> 太空船运算符。',
+            '?? 空合并安全取默认值，?-> nullsafe 链式访问。',
+            'match 表达式严格比较、返回值、无需 break（PHP 8）。',
+            'if/switch/for/foreach 控制流，与 C 类似。'
+          ]
+        },
+        {
+          title: '第 6 章 · 函数',
+          body: [
+            '函数用 function 定义：function add($a, $b) { return $a + $b; }。PHP 函数名大小写不敏感。参数可有默认值、类型声明（PHP 7+）：function add(int $a, int $b): int。',
+            '可变参数用 ...$args，严格类型用 declare(strict_types=1)。返回值类型写在参数后 : int。匿名函数（闭包）function($x) {...}，可用 use 捕获外部变量。',
+            '箭头函数 fn($x) => $x * 2（PHP 7.4）更简洁，自动按值捕获变量。函数可作为参数传递（回调），array_map 等常用。'
+          ],
+          code: `<?php\ndeclare(strict_types=1);\n\nfunction add(int $a, int $b): int {\n    return $a + $b;\n}\necho add(2, 3);\n\nfunction sum(...$nums): int {\n    return array_sum($nums);\n}\necho sum(1, 2, 3, 4);\n\n$factor = 10;\n$multiply = fn($x) => $x * $factor;  // 箭头函数自动捕获\necho $multiply(5);\n\n$double = function($x) { return $x * 2; };\necho array_map($double, [1,2,3])[2];`,
+          codeCaption: '函数、类型声明与箭头函数',
+          keyPoints: [
+            'function 定义，参数/返回值可声明类型（PHP 7+）。',
+            'strict_types=1 开启严格类型检查。',
+            '...$args 可变参数，闭包用 use 捕获变量。',
+            '箭头函数 fn($x) => 表达式 自动按值捕获（7.4+）。'
+          ]
+        },
+        {
+          title: '第 7 章 · 面向对象基础',
+          body: [
+            '类用 class 定义，属性用可见性修饰：public/protected/private。构造方法 __construct，析构 __destruct。$this 指代当前对象，new 创建对象，-> 访问成员。',
+            '常量用 const 定义，静态成员用 static（self:: 访问）。属性类型声明（PHP 7.4+）：private string $name。构造方法属性提升（PHP 8）：constructor(private string $name) 一行完成声明与赋值。',
+            '类可自动加载（spl_autoload_register / Composer），无需手动 require 每个文件。可见性控制封装，是 OOP 的基础。'
+          ],
+          code: `<?php\nclass User {\n    public function __construct(\n        private string $name,     // 构造器属性提升（PHP 8）\n        private int $age\n    ) {}\n\n    public function introduce(): string {\n        return $this->name . "今年" . $this->age . "岁";\n    }\n}\n\n$u = new User("小明", 25);\necho $u->introduce();\n\nclass Config {\n    public const VERSION = "8.4";\n    private static int $count = 0;\n    public static function inc(): int { return ++self::$count; }\n}\necho Config::VERSION;`,
+          codeCaption: '类、属性与构造器属性提升',
+          keyPoints: [
+            'class 定义，public/protected/private 控制可见性。',
+            '__construct 构造，$this 访问，new + -> 创建对象。',
+            '属性类型声明（7.4+），构造器属性提升（PHP 8）。',
+            'const 常量，static 静态成员用 self:: 访问。'
+          ]
+        },
+        {
+          title: '第 8 章 · 继承、接口与 Trait',
+          body: [
+            '继承用 extends：class Dog extends Animal。子类可重写父类方法，parent:: 调用父类。final 阻止继承或重写。抽象类 abstract class 可含抽象方法，不能直接实例化。',
+            '接口 interface 定义方法契约，类用 implements 实现（可多个）。接口方法必须由实现者提供（或用 trait）。interface 与 abstract 的选择：多实现用接口。',
+            'Trait 是 PHP 特色的代码复用机制：trait Loggable { function log() {...} }，类用 use Loggable 引入。它弥补 PHP 单继承的不足，比复制粘贴更安全。'
+          ],
+          code: `<?php\ninterface Flyable { public function fly(): string; }\n\nabstract class Animal {\n    public function __construct(protected string $name) {}\n    abstract public function speak(): string;\n}\n\ntrait Loggable {\n    public function log(string $msg): void {\n        echo "[LOG] $msg\\n";\n    }\n}\n\nclass Bird extends Animal implements Flyable {\n    use Loggable;\n    public function speak(): string { return $this->name . "：啾啾"; }\n    public function fly(): string { return $this->name . "在飞"; }\n}\n\n$b = new Bird("小鸟");\necho $b->speak();\n$b->log("开始飞");`,
+          codeCaption: '继承、接口与 Trait',
+          keyPoints: [
+            'extends 继承，parent:: 调父类，final 阻止重写。',
+            'abstract 抽象类，interface 接口可多实现。',
+            'Trait 是 PHP 特色的水平代码复用，用 use 引入。',
+            '三者配合构建灵活的类体系。'
+          ]
+        },
+        {
+          title: '第 9 章 · 命名空间与 Composer',
+          body: [
+            '命名空间 namespace 解决类名冲突：namespace App\\Models;。用 use 导入：use App\\Models\\User;。命名空间类似目录，PSR-4 自动加载规范把命名空间映射到文件路径。',
+            'Composer 是 PHP 的依赖管理器：composer.json 声明依赖，composer install 安装到 vendor/，vendor/autoload.php 提供自动加载。require/require_once/include 手动引入已较少用。',
+            'Packagist 是包仓库。Laravel、Symfony 等框架通过 Composer 安装。现代 PHP 开发离不开 Composer，它是生态的基石。'
+          ],
+          code: `<?php\nnamespace App\\Models;\n\nclass User {\n    public function __construct(public string $name) {}\n}\n\n// 另一个文件\nnamespace App\\Controllers;\nuse App\\Models\\User;\n\n$u = new User("小明");\necho $u->name;\n\n/* composer.json:\n{\n  "autoload": { "psr-4": { "App\\\\": "src/" } },\n  "require": { "monolog/monolog": "^3.0" }\n}\n\n   composer install → vendor/autoload.php\n*/`,
+          codeCaption: '命名空间与 Composer 自动加载',
+          keyPoints: [
+            'namespace 避免类名冲突，use 导入，PSR-4 映射路径。',
+            'Composer 管理依赖，composer.json + vendor/。',
+            'require vendor/autoload.php 启用自动加载。',
+            'Packagist 包仓库，Laravel/Symfony 都靠 Composer。'
+          ]
+        },
+        {
+          title: '第 10 章 · 超全局变量与表单',
+          body: [
+            'PHP 提供超全局变量（自动全局可用）：$_GET（URL 查询参数）、$_POST（POST 表单）、$_SERVER（服务器信息）、$_SESSION（会话）、$_COOKIE、$_FILES（上传文件）、$_REQUEST。',
+            '处理表单：HTML 表单 method=post 提交到 PHP，用 $_POST["字段"] 读取。GET 参数用 $_GET。必须用 htmlspecialchars 转义输出防 XSS，用 filter_input 或验证函数校验输入。',
+            'Session 用 session_start() 开启，$_SESSION 存用户状态。Cookie 用 setcookie 设置。文件上传用 $_FILES + move_uploaded_file。安全是 Web 开发第一要务：永远不信任用户输入。'
+          ],
+          code: `<?php\n// 表单处理示例\nsession_start();\n\n$name = trim($_POST["name"] ?? "");\nif ($_SERVER["REQUEST_METHOD"] === "POST") {\n    if ($name === "") {\n        echo "请输入名字";\n    } else {\n        $_SESSION["user"] = $name;   // 存会话\n        echo "你好，" . htmlspecialchars($name);  // 转义防 XSS\n    }\n}\n\n// GET 参数\n$page = filter_input(INPUT_GET, "page", FILTER_VALIDATE_INT) ?? 1;\necho "第 $page 页";`,
+          codeCaption: '$_POST、$_SESSION 与输入安全',
+          keyPoints: [
+            '超全局：$_GET/$_POST/$_SERVER/$_SESSION/$_FILES。',
+            '表单用 $_POST 读取，GET 参数用 $_GET。',
+            'htmlspecialchars 转义输出防 XSS，filter_input 校验输入。',
+            'session_start + $_SESSION 存用户状态。'
+          ]
+        },
+        {
+          title: '第 11 章 · 数据库 PDO',
+          body: [
+            'PDO（PHP Data Objects）是数据库抽象层，统一接口操作 MySQL、PostgreSQL、SQLite 等。用 DSN 连接：$pdo = new PDO("mysql:host=localhost;dbname=test", $user, $pass);。',
+            '预处理语句防 SQL 注入：$stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?"); $stmt->execute([$id]); $row = $stmt->fetch()。命名占位符 :id 也可。',
+            'fetch/fetchAll 获取结果，fetchMode 设置模式。事务用 beginTransaction/commit/rollBack。PDO 的错误模式设 ERRMODE_EXCEPTION 便于排查。永远用预处理，绝不拼接 SQL。'
+          ],
+          code: `<?php\n$pdo = new PDO(\n    "mysql:host=localhost;dbname=test;charset=utf8mb4",\n    "root", "password",\n    [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]\n);\n\n// 预处理防注入\n$stmt = $pdo->prepare("SELECT * FROM users WHERE age > :age");\n$stmt->execute(["age" => 18]);\nforeach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {\n    echo $row["name"] . "\\n";\n}\n\n// 插入\n$stmt = $pdo->prepare("INSERT INTO users(name) VALUES(?)");\n$stmt->execute(["小明"]);\necho $pdo->lastInsertId();`,
+          codeCaption: 'PDO 连接、预处理与查询',
+          keyPoints: [
+            'PDO 统一接口操作多种数据库，DSN 连接。',
+            '预处理语句 + 占位符防 SQL 注入，绝不拼接 SQL。',
+            'fetch/fetchAll 取结果，ATTR_ERRMODE 异常模式。',
+            '事务 beginTransaction/commit/rollBack。'
+          ]
+        },
+        {
+          title: '第 12 章 · 异常处理',
+          body: [
+            '异常用 try/catch/finally：try { throw new Exception("错误"); } catch (Exception $e) { echo $e->getMessage(); } finally { 清理； }。异常类继承 Exception，可自定义。',
+            'PHP 7+ 中大多数错误抛 Error（继承 Throwable），Exception 与 Error 都实现 Throwable 接口，可用 catch (Throwable $e) 统一捕获。Set_error_handler 可转换旧错误。',
+            'finally 无论是否异常都执行。多个 catch 从具体到一般。不要空吞异常。生产环境用 set_exception_handler 统一处理并记录日志。'
+          ],
+          code: `<?php\nfunction divide(int $a, int $b): int {\n    if ($b === 0) throw new InvalidArgumentException("除数不能为0");\n    return intdiv($a, $b);\n}\n\ntry {\n    echo divide(10, 2);\n    echo divide(10, 0);\n} catch (InvalidArgumentException $e) {\n    echo "参数错误：" . $e->getMessage();\n} catch (Throwable $e) {\n    echo "未知错误：" . $e->getMessage();\n} finally {\n    echo "\\n清理完毕";\n}`,
+          codeCaption: 'try/catch/finally 与 Throwable',
+          keyPoints: [
+            'try/catch 捕获，finally 必定执行。',
+            '异常继承 Exception，Error 继承 Throwable，可统一捕获。',
+            'throw 主动抛出，自定义异常继承 Exception。',
+            '多 catch 从具体到一般，生产环境记录日志。'
+          ]
+        },
+        {
+          title: '第 13 章 · 现代 PHP 特性（7/8）',
+          body: [
+            'PHP 7 带来：标量类型声明、返回类型、?? 空合并、<=> 太空船、匿名类、错误异常化、性能翻倍。PHP 7.4 加入类型化属性、箭头函数 fn、预加载。',
+            'PHP 8 带来：JIT 编译器、命名参数 f(x: 1)、联合类型 string|int、Attributes 注解 #[Attr]、构造器属性提升、match 表达式、nullsafe ?->、str_contains 等新函数。',
+            'PHP 8.1/8.2/8.3/8.4 持续演进：枚举 enum（8.1）、只读类（8.2）、类型化常量、属性钩子（8.4）。PHP 从"脚本语言"成长为类型严谨的现代语言。'
+          ],
+          code: `<?php\n// 联合类型 + 命名参数（PHP 8）\nfunction greet(string|int $name, bool $loud = false): string {\n    $msg = "你好，$name";\n    return $loud ? strtoupper($msg) : $msg;\n}\necho greet(name: "小明", loud: true);\n\n// match 表达式\necho match(2) { 1 => "一", 2 => "二", default => "其他" };\n\n// 枚举（PHP 8.1）\nenum Status: string {\n    case Active = "active";\n    case Inactive = "inactive";\n}\necho Status::Active->value;\n\n//  nullsafe（PHP 8）\necho $user?->getAddress()?->city ?? "未知";`,
+          codeCaption: '联合类型、命名参数、match 与枚举',
+          keyPoints: [
+            'PHP 7：类型声明、??、<=>、性能翻倍。',
+            'PHP 8：JIT、命名参数、联合类型、Attributes、match、?->。',
+            'PHP 8.1+ 枚举 enum、只读类、属性钩子。',
+            'PHP 已成为类型严谨的现代语言。'
+          ]
+        },
+        {
+          title: '第 14 章 · 综合实践与下一步',
+          body: [
+            '至此你已掌握 PHP 核心知识体系：语法 → 数组 → 函数 → OOP → 命名空间 → 表单 → 数据库 → 异常 → 现代特性。这足以开发中小型 Web 应用。',
+            '接下来学框架：Laravel（全栈、优雅、生态最丰富）、Symfony（组件化、企业级）、ThinkPHP（国内流行）。用 Composer 管理依赖，用 PSR 规范写代码。做一个真实项目——博客、待办应用或 REST API。',
+            'PHP 仍是 Web 主力（WordPress 支撑大量网站）。想深入可研究：Laravel 源码、性能优化与 OPcache、高并发（Swoole）、单元测试（PHPUnit）。编程能力终究靠不断写代码与解决问题。'
+          ],
+          code: `<?php\n// 简单的 REST 路由示例\n$method = $_SERVER["REQUEST_METHOD"];\n$path = parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH);\n\nheader("Content-Type: application/json; charset=utf-8");\n\n$response = match("$method $path") {\n    "GET /api/users" => ["users" => ["小明", "小红"]],\n    "POST /api/users" => ["created" => true],\n    default => ["error" => "Not Found"],\n};\n\nhttp_response_code(isset($response["error"]) ? 404 : 200);\necho json_encode($response, JSON_UNESCAPED_UNICODE);\n\n/* 生产环境用 Laravel/Symfony 路由，\n   这里仅演示 PHP 处理 HTTP 的基本原理 */`,
+          codeCaption: 'PHP 处理 REST 请求示例',
+          keyPoints: [
+            '核心：语法 → 数组 → 函数 → OOP → 表单 → PDO → 异常 → 现代特性。',
+            '框架：Laravel/Symfony/ThinkPHP，Composer + PSR 规范。',
+            '通过真实项目（博客、API）巩固。',
+            '深入方向：框架源码、OPcache、Swoole、PHPUnit。'
+          ]
+        }
+      ]
+    }
+  ]
 });
 
 /* --- languages/python.js --- */
@@ -2778,84 +3309,616 @@ LANG_REGISTRY.push({
 });
 
 /* --- languages/swift.js --- */
-/* Swift · 语言档案 */
+/* Swift · 语言档案（已校准）
+   依据：Swift.org 发布史、Wikipedia、Apple Swift Evolution 提案
+   注意：2014-06 WWDC 发布，1.0 于 2014-09 随 Xcode 6 正式发布；2015-12 开源 */
 LANG_REGISTRY.push({
-  "id": "swift",
-  "name": "Swift",
-  "zhName": "Swift",
-  "born": 2014,
-  "creator": "Apple",
-  "color": "#f05138",
-  "paradigm": "多范式 / 移动",
-  "tagline": "苹果生态的现代语言，替代 Objective-C。",
-  "flagship": false,
-  "rings": [
+  id: 'swift',
+  name: 'Swift',
+  zhName: 'Swift',
+  born: 2014,
+  creator: 'Chris Lattner / Apple',
+  color: '#f05138',
+  paradigm: '多范式 / 编译型',
+  tagline: '苹果生态的现代语言，替代 Objective-C。',
+  flagship: false,
+
+  rings: [
     {
-      "year": 2014,
-      "version": "诞生",
-      "title": "替代 Objective-C",
-      "desc": "苹果发布 Swift，兼具编译型语言的性能与脚本语言的灵活。"
+      year: 2010,
+      version: '内部立项',
+      title: 'Chris Lattner 的探索',
+      desc: 'Chris Lattner 在苹果启动 Swift 设计，目标是替代已有三十多年历史、缺乏现代特性的 Objective-C，借鉴 Objective-C、Rust、Haskell、Python、C# 等语言。'
     },
     {
-      "year": 2015,
-      "version": "Swift 2",
-      "title": "开源",
-      "desc": "苹果将 Swift 开源，走向跨平台。"
+      year: 2014,
+      version: 'Swift 1.0',
+      title: 'WWDC 发布',
+      desc: '2014 年 6 月 WWDC 首次公开，9 月随 Xcode 6 发布 1.0。兼具编译语言性能与脚本语言灵活，与 Objective-C 共存于苹果平台。'
     },
     {
-      "year": 2019,
-      "version": "Swift 5",
-      "title": "ABI 稳定",
-      "desc": "实现 ABI 稳定，语言趋于成熟。"
+      year: 2015,
+      version: 'Swift 2.0',
+      title: '开源与错误处理',
+      desc: '引入 try/catch 错误处理、guard、协议扩展；2015 年 12 月苹果将 Swift 开源（Apache 2.0），走向 Linux 与跨平台。'
+    },
+    {
+      year: 2016,
+      version: 'Swift 3.0',
+      title: 'API 大改',
+      desc: '遵循 API 设计指南进行"大重命名"，统一参数标签规则，移除 C 风格 for 循环，语法趋于稳定。'
+    },
+    {
+      year: 2017,
+      version: 'Swift 4.0',
+      title: 'Codable',
+      desc: '引入 Codable 编解码协议、字符串 API 改进、内存独占访问检查；Swift 在 2018 年流行度超过 Objective-C。'
+    },
+    {
+      year: 2019,
+      version: 'Swift 5.0',
+      title: 'ABI 稳定',
+      desc: '实现 ABI 稳定，Swift 运行时纳入苹果系统，二进制框架可跨版本复用、App 体积更小；5.1 带来模块稳定与 SwiftUI 基础。'
+    },
+    {
+      year: 2021,
+      version: 'Swift 5.5',
+      title: '结构化并发',
+      desc: '引入 async/await、actor 模型与结构化并发（Task、task group），把并发安全提升为语言特性。'
+    },
+    {
+      year: 2023,
+      version: 'Swift 5.9',
+      title: '宏',
+      desc: '引入宏（Macros）、if/switch 表达式、参数包（parameter packs）、C++ 互操作，表达能力大幅提升。'
+    },
+    {
+      year: 2024,
+      version: 'Swift 6.0',
+      title: '严格并发',
+      desc: 'Swift 6 语言模式引入编译期数据竞争安全，把并发错误从"运行时崩溃"提前到"编译期报错"，并支持类型化 throw。'
     }
   ],
-  "influencedBy": [
-    "c",
-    "objective-c",
-    "python",
-    "rust"
-  ],
-  "influences": [],
-  "tutorials": []
+
+  influencedBy: ['objective-c', 'c', 'python', 'rust', 'haskell'],
+  influences: [],
+
+  tutorials: [
+    {
+      id: 'swift-zero',
+      title: 'Swift 零基础完整教程',
+      desc: '从语法基础到可选类型、结构体、协议、并发与 SwiftUI，循序渐进掌握 Swift。学完可独立开发苹果平台应用。',
+      level: '系统课程',
+      chapters: [
+        {
+          title: '第 1 章 · 认识 Swift',
+          body: [
+            'Swift 由 Chris Lattner 于 2010 年在苹果发起，2014 年 6 月 WWDC 首次公开，同年 9 月随 Xcode 6 发布 1.0。设计目标是替代 Objective-C，同时保留与现有 Cocoa 框架的互操作。',
+            'Swift 是静态类型、强类型、编译型、多范式语言，借鉴了 Objective-C、Rust、Haskell、Python、C# 等。它以 LLVM 为后端，性能接近 C，通过 ARC（自动引用计数）管理内存。',
+            'Swift 强调安全：可选类型强制处理空值、类型安全禁止隐式转换、整数溢出默认终止程序。2015 年开源后走向 Linux 等平台。本教程基于现代 Swift（Swift 5.9+ / 6 并发模型）。'
+          ],
+          keyPoints: [
+            'Swift 由 Chris Lattner 设计，2014 年 WWDC 发布、1.0 随 Xcode 6。',
+            '静态强类型、编译型、多范式，LLVM 后端，ARC 管理内存。',
+            '强调安全：可选类型、类型安全、溢出检查。',
+            '2015 年开源走向跨平台，本教程基于 Swift 5.9+/6。'
+          ]
+        },
+        {
+          title: '第 2 章 · 搭建环境与第一个程序',
+          body: [
+            '苹果平台安装 Xcode（含 Swift 编译器），命令行可用 swift --version 验证。Linux/Windows 可从 swift.org 下载工具链。Playgrounds 适合交互式学习，Xcode 项目适合完整应用。',
+            '用 swiftc 编译单文件：swiftc hello.swift -o hello。用 swift hello.swift 直接解释运行，或 swift -e "..." 执行单行代码。Xcode 创建 iOS App 项目会自动生成模板。',
+            '入口点：顶层代码（main.swift）或 @main 标注的类型。print 输出并换行。Swift 语句不需要分号（同一行多语句才需要）。字符串插值用 \\(变量)。'
+          ],
+          code: `// hello.swift\nlet name = "LangRings"\nprint("Hello, \\(name)!")\nprint("你好，世界！")\n\n/* swift hello.swift          # 直接运行\n   swiftc hello.swift -o hello && ./hello  # 编译\n   swift -e "print(1+2)"      # 单行执行\n\n   @main\n   struct App { static func main() { ... } } */`,
+          codeCaption: '第一个 Swift 程序',
+          keyPoints: [
+            'iOS 开发用 Xcode，跨平台可从 swift.org 装工具链。',
+            'swift 文件.swift 运行，swiftc 编译，swift -e 单行。',
+            'print 输出，字符串插值用 \\(变量)。',
+            '无需分号，顶层代码或 @main 作为入口。'
+          ]
+        },
+        {
+          title: '第 3 章 · 变量、常量与基础类型',
+          body: [
+            '用 let 声明常量（不可变，优先使用），var 声明变量（可变）。声明时可标注类型：var age: Int = 25，也可让编译器推断：var age = 25。',
+            '基础类型：Int、Double、Float、Bool、Character、String。Swift 是强类型，不同类型不自动转换——Int 与 Double 运算必须显式转换 Double(age)。',
+            '元组 (Int, String) 可组合多个值并解构：let (x, y) = tuple，也可命名 let point = (x: 1, y: 2)。类型名用 PascalCase，变量用 camelCase。数值可加下划线分隔：1_000_000。'
+          ],
+          code: `let name = "小明"           // 常量，优先用 let\nvar age = 25                // 变量\nlet height: Double = 1.75\nlet isStudent: Bool = true\nlet initial: Character = "A"\n\n// 强类型：必须显式转换\nlet total = Double(age) + height\n\nlet tuple = (x: 3, y: 4)\nprint(tuple.x, tuple.y)\nlet (a, b) = tuple\n\nlet big = 1_000_000\nprint(name, age, total)`,
+          codeCaption: 'let/var、类型与元组',
+          keyPoints: [
+            'let 常量优先，var 变量，类型可推断或标注。',
+            '强类型，Int/Double 运算需显式转换。',
+            '元组组合多值，可解构与命名。',
+            '数值用下划线分隔，命名用 camelCase/PascalCase。'
+          ]
+        },
+        {
+          title: '第 4 章 · 控制流',
+          body: [
+            'if 条件必须是 Bool（非零不为真）。if let 可安全解包可选值。guard 语句提前退出——条件不满足时执行 else 里的 return/break/throw，让主流程保持扁平。',
+            '循环：for x in 集合、for i in 0..<5（不含 5）、0...5（含 5）、while、repeat-while。Swift 3 移除了 C 风格 for。',
+            'switch 必须穷尽所有情况（否则加 default），默认不穿透。可匹配范围、元组、值绑定与 where 条件。switch 表达式（5.9+）可直接返回值。三元运算符 cond ? a : b。'
+          ],
+          code: `let score = 85\nif score >= 60 {\n    print("及格")\n} else {\n    print("不及格")\n}\n\nfor i in 0..<3 { print(i) }      // 0 1 2\n\nlet level = switch score {       // switch 表达式（5.9+）\n    case 90...100: "优秀"\n    case 60..<90: "及格"\n    default: "不及格"\n}\n\nvar n = 3\nwhile n > 0 { n -= 1 }\n\nlet point = (x: 0, y: 5)\nswitch point {\ncase let (x, y) where x == 0: print("y轴上 \\(y)")\ndefault: print("其他")\n}`,
+          codeCaption: 'if、guard、循环与 switch',
+          keyPoints: [
+            '条件必须是 Bool，if let 解包，guard 提前退出。',
+            'for in 遍历，0..<5 不含 5，0...5 含 5。',
+            'switch 必须穷尽、不穿透，支持范围/元组/where。',
+            'switch 表达式（5.9+）可返回值。'
+          ]
+        },
+        {
+          title: '第 5 章 · 可选类型（Optional）',
+          body: [
+            '可选类型是 Swift 安全性的核心：Optional<T> 表示"有值或没有"。声明用类型后加 ?：var name: String?。nil 表示没有值——只有可选类型才能是 nil。',
+            '解包方式：if let 安全解包（有值时才执行），guard let 提前退出，可选链 ?. 安全访问属性/方法，?? 提供默认值，强制解包 !（确定有值时才用，否则崩溃）。',
+            '隐式解包可选 IUO（类型后加 !）用于初始化后才确定的值，访问时自动解包。可选绑定可串联多个：if let a = ..., let b = ...。理解可选类型是掌握 Swift 的第一道关口。'
+          ],
+          code: `var name: String? = "小明"\nvar age: Int? = nil\n\n// if let 安全解包\nif let n = name {\n    print("名字：\\(n)")\n}\n\n// guard let 提前退出\nfunc greet(_ who: String?) {\n    guard let who = who else { return }\n    print("你好，\\(who)")\n}\n\n// 可选链 + 默认值\nlet count = name?.count ?? 0\nprint(count)\n\n// 强制解包（确定有值时）\nprint(name!)`,
+          codeCaption: '可选类型与解包',
+          keyPoints: [
+            'Optional<T> 表示有值或 nil，只有可选类型能为 nil。',
+            'if let / guard let 安全解包，?? 提供默认值。',
+            '可选链 ?. 安全访问，强制解包 ! 慎用。',
+            '可选类型是 Swift 安全设计的基石。'
+          ]
+        },
+        {
+          title: '第 6 章 · 函数与闭包',
+          body: [
+            '函数用 func 定义：func greet(name: String) -> String。参数有外部标签与内部名，默认第一个参数省略外部标签（用 _ 显式省略）。返回单个值可省略 return（单表达式函数）。',
+            '函数可嵌套、返回函数（高阶函数）。参数可默认值、可变参数 ...Int、inout 修改外部值。函数是一等公民，可赋值给变量、作参数与返回值。',
+            '闭包是自包含的代码块：{ (参数) -> 返回类型 in 语句 }。可捕获上下文变量。尾随闭包可写在括号后，单行闭包可省略 in 与类型。map/filter/reduce/sorted 大量使用闭包。'
+          ],
+          code: `func greet(_ name: String, prefix: String = "你好") -> String {\n    "\\(prefix)，\\(name)"    // 单表达式可省略 return\n}\nprint(greet("小明"))\n\nfunc apply(_ f: (Int) -> Int, to x: Int) -> Int { f(x) }\nprint(apply({ $0 * $0 }, to: 5))   // 闭包\n\nlet nums = [1, 2, 3, 4]\nlet evens = nums.filter { $0 % 2 == 0 }\nlet doubled = evens.map { $0 * 2 }\nlet sum = nums.reduce(0, +)\nprint(evens, doubled, sum)`,
+          codeCaption: '函数、闭包与高阶函数',
+          keyPoints: [
+            'func 定义，参数有内外名，单表达式函数省略 return。',
+            '函数是一等公民，可高阶、嵌套、默认参数、inout。',
+            '闭包 { 参数 in 语句 }，$0 简写参数，尾随闭包。',
+            'map/filter/reduce/sorted 配合闭包处理集合。'
+          ]
+        },
+        {
+          title: '第 7 章 · 结构体与类',
+          body: [
+            '结构体 struct 和类 class 都能定义属性和方法。结构体是值类型（赋值时拷贝），类是引用类型（赋值共享同一实例）。Swift 基础类型（Int/String/Array/Dictionary）都是结构体，配合写时复制（COW）高效。',
+            '结构体成员省略 public init（自动生成），类的初始化更严格：所有存储属性必须有初值或在 init 中赋值。类有继承，结构体没有。',
+            '属性：存储属性、计算属性（get/set）、属性观察器（willSet/didSet）、lazy 懒加载。方法默认不可修改结构体属性，需 mutating 标记。值类型 vs 引用类型是 Swift 的核心设计选择——优先用 struct。'
+          ],
+          code: `struct Point {          // 值类型\n    var x: Double\n    var y: Double\n    func distance() -> Double { (x*x + y*y).squareRoot() }\n    mutating func move(dx: Double) { x += dx }\n}\n\nvar p1 = Point(x: 3, y: 4)\nvar p2 = p1            // 拷贝\nprint(p1.distance(), p2.distance())\n\nclass Person {          // 引用类型\n    var name: String\n    init(name: String) { self.name = name }\n}\nlet a = Person(name: "小明")\nlet b = a              // 共享同一对象\nb.name = "小红"\nprint(a.name)          // 小红`,
+          codeCaption: '结构体（值类型）与类（引用类型）',
+          keyPoints: [
+            'struct 值类型拷贝，class 引用类型共享。',
+            '基础类型都是结构体，COW 保证效率。',
+            '结构体自动成员 init，类初始化更严格。',
+            '优先用 struct，需继承/共享状态才用 class。'
+          ]
+        },
+        {
+          title: '第 8 章 · 枚举与模式匹配',
+          body: [
+            'Swift 枚举功能强大：可有关联值（每个 case 携带不同类型数据）、原始值（rawValue）、递归枚举。enum Direction { case north, south }。',
+            '关联值如 enum Result { case success(String); case failure(Error) }，可提取匹配到的数据。原始值枚举 case A = 1 需声明类型。',
+            'switch 对枚举匹配极其强大：可匹配 case、提取关联值、where 条件。可选类型本质也是枚举（some/None）。枚举是 Swift 建模的核心工具。'
+          ],
+          code: `enum Direction {\n    case north, south, east, west\n}\n\nenum NetworkResult {\n    case success(data: String)\n    case failure(code: Int, message: String)\n}\n\nlet result = NetworkResult.success(data: "hello")\nswitch result {\ncase .success(let data):\n    print("成功：\\(data)")\ncase .failure(let code, let message):\n    print("失败 \\(code): \\(message)")\n}\n\nenum Status: String {\n    case active = "active"\n    case inactive = "inactive"\n}\nprint(Status.active.rawValue)`,
+          codeCaption: '枚举关联值与 switch 匹配',
+          keyPoints: [
+            '枚举可有关联值与原始值，比 C 枚举强大。',
+            '关联值携带数据，switch 可提取匹配。',
+            '可选类型本质是 some/none 枚举。',
+            '枚举是 Swift 建模的核心工具。'
+          ]
+        },
+        {
+          title: '第 9 章 · 协议与扩展',
+          body: [
+            '协议 protocol 定义方法、属性、初始化器的契约：protocol Drawable { func draw() }。类型遵守协议用 : Drawable（写在类名后，逗号分隔多个）。',
+            '扩展 extension 给已有类型添加方法、计算属性、协议遵循，不能添加新的存储属性。可扩展系统类型如 Int、String。',
+            '协议扩展（5.0 起的面向协议编程核心）可给协议提供默认实现，遵守者自动获得。关联类型 associatedtype 让协议泛型化。Combine/委托模式大量使用协议。'
+          ],
+          code: `protocol Drawable {\n    var description: String { get }\n    func draw()\n}\n\nstruct Circle: Drawable {\n    var radius: Double\n    var description: String { "圆 r=\\(radius)" }\n    func draw() { print(description) }\n}\n\n// 协议扩展提供默认实现\nextension Drawable {\n    func drawTwice() { draw(); draw() }\n}\n\nlet c = Circle(radius: 2)\nc.drawTwice()\n\n// 扩展系统类型\nextension Int {\n    var doubled: Int { self * 2 }\n}\nprint(3.doubled)`,
+          codeCaption: '协议、遵循与扩展',
+          keyPoints: [
+            'protocol 定义契约，类型用 : Protocol 遵守。',
+            'extension 添加方法/属性/协议遵循，不加存储属性。',
+            '协议扩展提供默认实现，是面向协议编程核心。',
+            'associatedtype 让协议泛型化。'
+          ]
+        },
+        {
+          title: '第 10 章 · 错误处理与泛型',
+          body: [
+            'Swift 错误处理：函数抛错用 throws，抛出用 throw SomeError.xxx，调用用 try / try? （返回可选）/ try! （确定不抛）。错误类型遵守 Error 协议，枚举最常用。',
+            'do-catch 捕获错误：do { try f() } catch { ... }。可用 catch 匹配特定错误。defer 在作用域退出时执行清理。rethrows 表示仅在闭包抛错时才抛。',
+            '泛型让代码与类型解耦：func swap<T>(_ a: inout T, _ b: inout T)。泛型约束 <T: Equatable>、where 子句。关联类型与泛型协议是标准库（Array/Dictionary）的基础。'
+          ],
+          code: `enum ParseError: Error {\n    case invalidInput\n    case outOfRange(Int)\n}\n\nfunc parse(_ s: String) throws -> Int {\n    guard let value = Int(s) else { throw ParseError.invalidInput }\n    guard value >= 0 else { throw ParseError.outOfRange(value) }\n    return value\n}\n\ndo {\n    let n = try parse("-5")\n    print(n)\n} catch ParseError.outOfRange(let v) {\n    print("超出范围：\\(v)")\n} catch {\n    print("其他错误：\\(error)")\n}\n\nlet maybe = try? parse("abc")   // nil\n\n// 泛型函数\nfunc pair<T>(_ a: T, _ b: T) -> [T] { [a, b] }\nprint(pair(1, 2))`,
+          codeCaption: 'throws/do-catch 与泛型',
+          keyPoints: [
+            'throws 抛错，try/try?/try! 三种调用方式。',
+            '错误遵守 Error 协议，枚举最常用，do-catch 捕获。',
+            'defer 退出作用域时清理，rethrows 条件抛错。',
+            '泛型 <T> 解耦类型，约束用 : Protocol 与 where。'
+          ]
+        },
+        {
+          title: '第 11 章 · 内存管理 ARC',
+          body: [
+            'Swift 用 ARC（自动引用计数）管理引用类型的内存：每个类实例有引用计数，归零时自动释放。值类型不需要 ARC——它们按值传递、生命周期确定。',
+            '三个关系：强引用（默认，增加计数）、弱引用 weak（不增加计数，对象释放后自动为 nil，必须是可选）、无主引用 unowned（不增加计数，假设对象永不为 nil，否则崩溃）。',
+            '强引用循环是常见问题：两个类互相强引用导致都释放不了。用 weak 或 unowned 打破循环。闭包捕获 self 也会形成循环，用捕获列表 [weak self] 解决。'
+          ],
+          code: `class Person {\n    let name: String\n    var apartment: Apartment?\n    init(name: String) { self.name = name }\n    deinit { print("\\(name) 释放") }\n}\n\nclass Apartment {\n    let unit: String\n    weak var tenant: Person?   // weak 打破循环\n    init(unit: String) { self.unit = unit }\n}\n\nvar person: Person? = Person(name: "小明")\nvar apt: Apartment? = Apartment(unit: "5A")\nperson?.apartment = apt\napt?.tenant = person            // weak 引用\nperson = nil                    // 正常释放\n\n// 闭包捕获列表\nlet closure = { [weak self] in self?.doSomething() }`,
+          codeCaption: 'ARC、weak 与引用循环',
+          keyPoints: [
+            'ARC 管理引用类型内存，计数归零自动释放。',
+            'weak 不增计数且自动置 nil（须可选），unowned 假设非 nil。',
+            '强引用循环用 weak/unowned 打破。',
+            '闭包捕获 self 用 [weak self] 避免循环。'
+          ]
+        },
+        {
+          title: '第 12 章 · 并发 async/await 与 actor',
+          body: [
+            'Swift 5.5 引入结构化并发：async 函数可 await 挂起，Task 启动异步任务，TaskGroup 并发执行一组任务。async let 可并行启动多个子任务。',
+            'actor 是引用类型，保证其内部状态同一时刻只有一个任务访问——通过 await 隔离访问，从语言层面防止数据竞争。MainActor 标注主线程隔离，UI 更新必须在主线程。',
+            'Swift 6 语言模式引入编译期数据竞争安全：Sendable 协议标记可跨任务传递的类型，@Sendable 闭包。严格并发检查把并发错误提前到编译期。这是 Swift 并发的重大演进。'
+          ],
+          code: `func fetch(_ id: Int) async -> String {\n    await Task.sleep(1_000_000_000)   // 1 秒\n    return "数据 \\(id)"\n}\n\n// async let 并行\nasync let a = fetch(1)\nasync let b = fetch(2)\nlet results = await [a, b]\nprint(results)\n\n// actor 隔离状态\nactor Counter {\n    private var value = 0\n    func increment() { value += 1 }\n    func get() -> Int { value }\n}\n\nlet counter = Counter()\nawait counter.increment()\nprint(await counter.get())\n\n// Task 启动异步任务\nTask { let data = await fetch(3); print(data) }`,
+          codeCaption: 'async/await、async let 与 actor',
+          keyPoints: [
+            'async/await 挂起不阻塞，Task/TaskGroup 结构化并发。',
+            'async let 并行启动子任务，await 等待结果。',
+            'actor 隔离状态防数据竞争，@MainActor 主线程。',
+            'Swift 6 编译期数据竞争安全，Sendable 标记可传递类型。'
+          ],
+          note: 'async/await 自 Swift 5.5（2021）引入；严格并发是 Swift 6（2024）语言模式。'
+        },
+        {
+          title: '第 13 章 · SwiftUI 与 Swift 生态',
+          body: [
+            'SwiftUI（2019）是苹果的声明式 UI 框架：用 Swift 代码描述界面，View 协议 + body 属性构建视图树，@State/@Binding/@ObservedObject 管理状态，数据变化自动刷新 UI。',
+            'Swift 生态：SwiftPM（包管理器，Package.swift）、CocoaPods/SPM 依赖管理、Vapor（服务端框架）、Combine（响应式，逐渐被 Observation 取代）、Swift Testing（新测试框架）。',
+            'Swift 也用于命令行工具、服务端、嵌入式与 WebAssembly。掌握 SwiftUI 需要理解 Swift 的协议、泛型、属性包装器、结果构建器等特性——语言与框架相辅相成。'
+          ],
+          code: `import SwiftUI\n\nstruct ContentView: View {\n    @State private var count = 0      // 状态驱动 UI\n\n    var body: some View {\n        VStack(spacing: 20) {\n            Text("点击 \\(count) 次")\n                .font(.title)\n            Button("点我") { count += 1 }\n                .buttonStyle(.borderedProminent)\n        }\n        .padding()\n    }\n}\n\n/* Package.swift（SwiftPM）示例：\n   // swift-tools-version: 5.9\n   import PackageDescription\n   let package = Package(\n     name: "MyApp",\n     dependencies: [.package(url: "...", from: "1.0.0")]\n   )\n*/`,
+          codeCaption: 'SwiftUI 视图与状态管理',
+          keyPoints: [
+            'SwiftUI 声明式 UI，View 协议 + body 构建界面。',
+            '@State/@Binding/@ObservedObject 状态驱动刷新。',
+            'SwiftPM 包管理，Vapor 服务端，Swift Testing 测试。',
+            'SwiftUI 依赖协议、泛型、属性包装器等语言特性。'
+          ]
+        },
+        {
+          title: '第 14 章 · 综合实践与下一步',
+          body: [
+            '至此你已掌握 Swift 核心知识体系：语法 → 可选类型 → 函数闭包 → 结构体类 → 枚举 → 协议扩展 → 错误泛型 → ARC → 并发 → SwiftUI。这条路径兼顾安全性与表达力。',
+            '接下来做真实项目巩固：写一个命令行待办工具（练结构体、文件、错误）、一个 SwiftUI 小应用（练视图与状态）、一个并发数据处理器（练 async/actor）。写的过程中用 Xcode 预览与调试器。',
+            'Swift 在苹果生态是首选，服务端与嵌入式也在成长。想深入可研究：属性包装器、结果构建器、泛型系统、Swift 6 并发迁移、与 C/Objective-C 互操作。也可看看本站影响 Swift 的 Rust、Objective-C 等语言。编程能力终究靠不断写代码与解决问题。'
+          ],
+          code: `// 综合：并发抓取并统计\nfunc summarize(ids: [Int]) async -> String {\n    var results: [String] = []\n    await withTaskGroup(of: String.self) { group in\n        for id in ids {\n            group.addTask {\n                await fetch(id)\n            }\n        }\n        for await r in group { results.append(r) }\n    }\n    return "共 \\(results.count) 项：\\(results.joined(separator: ", "))"\n}\n\nfunc fetch(_ id: Int) async -> String {\n    await Task.sleep(100_000_000)\n    return "项\\(id)"\n}\n\nTask { print(await summarize(ids: [1, 2, 3])) }`,
+          codeCaption: 'TaskGroup 并发综合示例',
+          keyPoints: [
+            '核心：语法 → 可选 → 闭包 → 值/引用类型 → 协议 → 泛型 → ARC → 并发。',
+            '通过真实项目（CLI、SwiftUI App、并发处理）巩固。',
+            '善用 Xcode 预览与调试器。',
+            '深入方向：属性包装器、结果构建器、Swift 6 并发迁移。'
+          ]
+        }
+      ]
+    }
+  ]
 });
 
 /* --- languages/typescript.js --- */
-/* TypeScript · 语言档案 */
+/* TypeScript · 语言档案（已校准）
+   依据：TypeScript 官方发布史、tsconfig 文档、TypeScript Design Goals
+   注意：2012-10 首发 0.8，1.0 于 2014-04 发布 */
 LANG_REGISTRY.push({
-  "id": "typescript",
-  "name": "TypeScript",
-  "zhName": "TypeScript",
-  "born": 2012,
-  "creator": "Microsoft",
-  "color": "#3178c6",
-  "paradigm": "脚本 / 静态类型",
-  "tagline": "给 JavaScript 加上类型系统。",
-  "flagship": false,
-  "rings": [
+  id: 'typescript',
+  name: 'TypeScript',
+  zhName: 'TypeScript',
+  born: 2012,
+  creator: 'Anders Hejlsberg / Microsoft',
+  color: '#3178c6',
+  paradigm: '静态类型 / JS 超集',
+  tagline: '给 JavaScript 加上类型系统。',
+  flagship: false,
+
+  rings: [
     {
-      "year": 2012,
-      "version": "诞生",
-      "title": "JS 的超集",
-      "desc": "微软发布 TypeScript，作为 JavaScript 的超集，提供可选的静态类型。"
+      year: 2010,
+      version: '内部立项',
+      title: 'C# 之父的探索',
+      desc: 'Anders Hejlsberg（Turbo Pascal、Delphi、C# 的设计者）在微软内部启动项目，目标是给 JavaScript 加静态类型，服务大型前端工程。'
     },
     {
-      "year": "2010s",
-      "version": "生态扩张",
-      "title": "前端工程化标配",
-      "desc": "被 Angular、Vue 3 等框架广泛采用，成为大型前端项目的首选。"
+      year: 2012,
+      version: '0.8',
+      title: '首次公开',
+      desc: '2012 年 10 月发布 0.8，作为 JavaScript 的超集：任何合法 JS 都是合法 TS，类型在编译后完全擦除，不产生运行时开销。'
     },
     {
-      "year": "2020s",
-      "version": "主流化",
-      "title": "事实标准",
-      "desc": "大量新项目默认使用 TypeScript。"
+      year: 2014,
+      version: 'TypeScript 1.0',
+      title: '正式版',
+      desc: '2014 年 4 月发布 1.0，编译器 tsc 稳定、编辑器支持成形，代码仓库迁至 GitHub 并采用 Apache 2.0 开源。'
+    },
+    {
+      year: 2016,
+      version: 'TypeScript 2.0',
+      title: '严格类型',
+      desc: '引入 strictNullChecks（可开启的空值检查）、never 类型、判别联合与类型守卫，--strict 开关让类型检查更严谨。'
+    },
+    {
+      year: 2018,
+      version: 'TypeScript 3.0',
+      title: '工程化',
+      desc: '引入 Project References（项目引用）、unknown 顶层类型、元组展开与剩余参数，大型项目构建能力增强。'
+    },
+    {
+      year: 2020,
+      version: 'TypeScript 4.0',
+      title: '类型表达力',
+      desc: '引入可变元组类型与标签元组元素、模板字面量类型（4.1）、satisfies 运算符（4.9），类型层能力大幅扩张。'
+    },
+    {
+      year: 2023,
+      version: 'TypeScript 5.0',
+      title: '标准装饰器与性能',
+      desc: '引入 Stage 3 标准装饰器、const 类型参数、enum 改进，编译器性能显著提升。Angular、Vue 3、Next.js、Deno 广泛采用。'
+    },
+    {
+      year: 2025,
+      version: 'TypeScript 5.x',
+      title: '事实标准',
+      desc: 'TypeScript 成为大型前端与 Node.js 项目的事实标准，持续改进类型推断与构建性能，绝大多数专业 JS 开发者使用。'
     }
   ],
-  "influencedBy": [
-    "javascript"
-  ],
-  "influences": [],
-  "tutorials": []
+
+  influencedBy: ['javascript', 'csharp'],
+  influences: [],
+
+  tutorials: [
+    {
+      id: 'typescript-zero',
+      title: 'TypeScript 零基础完整教程',
+      desc: '从类型基础到接口、泛型、类型体操与工程配置，循序渐进掌握 TypeScript。学完可安全地为大型 JS 项目添加类型。',
+      level: '系统课程',
+      chapters: [
+        {
+          title: '第 1 章 · 认识 TypeScript',
+          body: [
+            'TypeScript（TS）是 JavaScript 的静态类型超集，由 Anders Hejlsberg（C# 之父）于 2010 年在微软发起，2012 年 10 月首发 0.8，2014 年 4 月发布 1.0。',
+            '核心理念一句话：TypeScript = JavaScript + 静态类型。任何合法的 JS 代码都是合法的 TS；类型注解在编译后被完全擦除，不产生任何运行时开销。tsc 把 .ts 编译成 .js。',
+            'TS 的价值在于编译期捕获错误、提供智能提示与重构能力，让大型项目可维护。Angular、Vue 3、Next.js、Deno 都深度支持。本教程假设你有 JavaScript 基础，从零系统学习类型系统。'
+          ],
+          keyPoints: [
+            'TS 是 JS 的静态类型超集，Anders Hejlsberg 设计，2014 发布 1.0。',
+            '任何合法 JS 都是合法 TS，类型编译后擦除、零运行时开销。',
+            'tsc 编译 .ts → .js，编译期捕获错误、提供智能提示。',
+            '大型前端/Node 项目的事实标准，主流框架深度支持。'
+          ]
+        },
+        {
+          title: '第 2 章 · 搭建环境与第一个程序',
+          body: [
+            '安装 Node.js 后用 npm install -g typescript 全局安装 tsc，或用 npx tsc。用 tsc --version 验证。推荐 VS Code——它内置 TS 支持，类型提示体验最佳。',
+            '新建 hello.ts，写带类型注解的代码，用 tsc hello.ts 编译生成 hello.js，再 node hello.js 运行。或直接装 ts-node 一步运行。',
+            '用 tsc --init 生成 tsconfig.json 配置项目。outDir 指定输出目录、target 指定目标 JS 版本、strict 开启严格检查。类型错误不会阻止默认编译（可用 noEmitOnError 改变）。'
+          ],
+          code: `// hello.ts\nlet name: string = "LangRings";\nlet version: number = 5;\n\nfunction greet(who: string): string {\n  return \`Hello, \${who}!\`;\n}\nconsole.log(greet(name));\n\n/* tsc hello.ts        # 生成 hello.js\n   node hello.js\n   tsc --init           # 生成 tsconfig.json\n   tsc --noEmitOnError  # 有错则不输出 */`,
+          codeCaption: '第一个 TypeScript 程序',
+          keyPoints: [
+            'npm install -g typescript 安装 tsc，VS Code 体验最佳。',
+            'tsc 文件.ts 编译成 .js，tsconfig.json 配置项目。',
+            '类型注解 : string / : number，函数参数与返回值都可标注。',
+            'strict 开启严格检查，noEmitOnError 有错不输出。'
+          ]
+        },
+        {
+          title: '第 3 章 · 基础类型',
+          body: [
+            'TS 的基本类型：string、number、boolean、undefined、null、symbol、bigint。数组两种写法：number[] 或 Array<number>。any 表示任意类型（尽量少用），unknown 是更安全的顶层类型。',
+            'tuple 元组表示固定长度与类型的数组：[string, number]。enum 枚举定义命名常量。void 表示无返回值，never 表示永不返回（如抛异常的函数）。',
+            '类型注解写在变量名后：let age: number = 25。TS 能自动推断类型，很多场景可省略注解。noImplicitAny 开启后，隐式 any 会报错——这是写出安全代码的关键。'
+          ],
+          code: `let name: string = "小明";\nlet age: number = 25;\nlet active: boolean = true;\nlet nums: number[] = [1, 2, 3];\nlet tuple: [string, number] = ["Tom", 20];\n\n// 自动推断：不必写 let x: number\nlet inferred = 42;\n\nlet anything: any = "随便";\nlet unknownVal: unknown = 123;\n\nfunction fail(): never {\n  throw new Error("出错");\n}\n\nenum Color { Red, Green, Blue }\nlet c: Color = Color.Green;`,
+          codeCaption: '基本类型、元组与枚举',
+          keyPoints: [
+            'string/number/boolean/数组/元组/枚举是常用类型。',
+            'any 任意类型（少用），unknown 更安全，never 永不返回。',
+            'TS 自动推断类型，多数场景可省略注解。',
+            'noImplicitAny 禁止隐式 any，提升安全性。'
+          ]
+        },
+        {
+          title: '第 4 章 · 接口与对象类型',
+          body: [
+            '接口 interface 描述对象的结构：interface User { name: string; age: number }。它只存在于编译期，运行时被擦除。用 ? 标记可选属性，readonly 标记只读属性。',
+            '函数类型可写为 (x: number) => string。索引签名 [key: string]: number 描述字典。接口可以扩展 extends 另一个接口，组合出更复杂类型。',
+            'type 别名也能描述对象：type Point = { x: number; y: number }。interface 与 type 多数场景可互换：interface 适合描述对象与继承，type 适合联合、交叉、映射等复杂类型。'
+          ],
+          code: `interface User {\n  readonly id: number;\n  name: string;\n  age?: number;           // 可选\n  greet?: (msg: string) => string;\n}\n\nconst u: User = { id: 1, name: "小明" };\n\ninterface Employee extends User {\n  department: string;\n}\n\ntype Dictionary<T> = { [key: string]: T };\nconst scores: Dictionary<number> = { math: 90 };\n\ntype Point = { x: number; y: number };\nconst p: Point = { x: 3, y: 4 };`,
+          codeCaption: '接口、可选属性与类型别名',
+          keyPoints: [
+            'interface 描述对象结构，编译期擦除，? 可选、readonly 只读。',
+            '接口可 extends 扩展，索引签名描述字典。',
+            'type 别名描述类型，联合/交叉/映射更灵活。',
+            'interface 适合对象与继承，type 适合复杂类型运算。'
+          ]
+        },
+        {
+          title: '第 5 章 · 联合类型与类型守卫',
+          body: [
+            '联合类型 | 表示一个值可以是多种类型之一：let x: string | number。交叉类型 & 把多个类型合并。字面量类型限制取值：type Direction = "up" | "down"。',
+            '使用联合类型时要收窄类型才能访问特有成员。typeof 守卫判断原始类型，"key" in obj 判断属性，instanceof 判断类实例，Array.isArray 判断数组。',
+            '判别联合（discriminated union）是强大模式：多个类型有共同的判别字段（如 kind），switch 该字段可自动收窄类型。这是 TS 建模领域模型的核心技巧。'
+          ],
+          code: `let value: string | number = "hello";\n\nfunction double(x: string | number): string | number {\n  if (typeof x === "number") return x * 2;  // 收窄为 number\n  return x + x;                              // 收窄为 string\n}\n\ntype Shape =\n  | { kind: "circle"; radius: number }\n  | { kind: "rect"; width: number; height: number };\n\nfunction area(s: Shape): number {\n  switch (s.kind) {\n    case "circle": return Math.PI * s.radius ** 2;\n    case "rect": return s.width * s.height;\n  }\n}\nconsole.log(area({ kind: "circle", radius: 2 }));`,
+          codeCaption: '联合类型、typeof 与判别联合',
+          keyPoints: [
+            '联合 | 多种类型之一，交叉 & 合并类型，字面量类型限制取值。',
+            '类型守卫：typeof / in / instanceof / Array.isArray 收窄类型。',
+            '判别联合用共同字段（kind）+ switch 自动收窄。',
+            '判别联合是建模领域模型的核心技巧。'
+          ]
+        },
+        {
+          title: '第 6 章 · 函数类型',
+          body: [
+            '函数可标注参数与返回类型：function add(a: number, b: number): number。可选参数用 ?，默认参数直接赋值，剩余参数用 ...args: number[]。',
+            '箭头函数同样可标注：(x: number): string => String(x)。this 参数可显式声明：function f(this: Type, ...)。函数重载用多个签名声明 + 一个实现。',
+            'callable 签名可描述可调用对象。参数类型用函数类型 (x: number) => void 声明回调。void 返回表示不关心返回值，undefined 才是真的返回 undefined。'
+          ],
+          code: `function add(a: number, b: number): number { return a + b; }\n\nfunction greet(name: string, prefix: string = "Hello"): string {\n  return \`\${prefix}, \${name}\`;\n}\n\nconst square = (x: number): number => x * x;\n\n// 函数类型作为回调\nfunction map<T, R>(arr: T[], fn: (item: T) => R): R[] {\n  return arr.map(fn);\n}\nconsole.log(map([1, 2, 3], n => n * 2));\n\n// 重载\nfunction format(x: number): string;\nfunction format(x: string): string;\nfunction format(x: number | string): string { return String(x); }`,
+          codeCaption: '函数类型、回调与重载',
+          keyPoints: [
+            '参数与返回值可标注，可选参数 ?、默认参数、剩余参数 ...。',
+            '箭头函数也可标注类型，回调用 (x: T) => R 声明。',
+            '函数重载：多个签名 + 一个实现。',
+            'void 表示不关心返回值，不等于 undefined。'
+          ]
+        },
+        {
+          title: '第 7 章 · 泛型',
+          body: [
+            '泛型让代码与具体类型解耦，保留类型信息。泛型函数 function identity<T>(x: T): T 对任意类型工作，调用时自动推断 T。用 <T extends SomeType> 加约束。',
+            '泛型接口 GenericBox<T>、泛型类都支持。多个类型参数 <T, U> 常见。泛型是 TS 类型系统的核心，内置工具类型大量使用。',
+            'keyof 获取类型的键联合，typeof 获取值的类型，索引访问 T[K] 取属性类型。这些是类型体操的基础。泛型的目标是用类型描述"结构关系"而非写死具体类型。'
+          ],
+          code: `function identity<T>(value: T): T { return value; }\nconsole.log(identity("hi"));    // T 推断为 string\nconsole.log(identity(42));      // T 推断为 number\n\ninterface Box<T> { value: T; }\nconst box: Box<number> = { value: 1 };\n\nfunction get<T, K extends keyof T>(obj: T, key: K): T[K] {\n  return obj[key];\n}\nconst user = { name: "小明", age: 25 };\nconsole.log(get(user, "name"));  // string\n\nfunction longest<T extends { length: number }>(a: T, b: T): T {\n  return a.length >= b.length ? a : b;\n}`,
+          codeCaption: '泛型函数、约束与 keyof',
+          keyPoints: [
+            '泛型 <T> 保留类型信息，调用时自动推断。',
+            '约束 T extends Type 限制类型能力。',
+            '泛型接口/类支持多个类型参数。',
+            'keyof、typeof、索引访问 T[K] 是类型体操基础。'
+          ]
+        },
+        {
+          title: '第 8 章 · 类型断言与类型守卫',
+          body: [
+            '类型断言告诉编译器"我确定这个值的类型"：value as string 或 <string>value。断言不转换运行时值，只是编译期的类型声明，滥用会掩盖真实错误。',
+            '非空断言 value! 告诉编译器值不为 null/undefined（确定时用）。satisfies 运算符（4.9）检查类型同时保留精确推断，比断言更安全。',
+            '自定义类型守卫用返回 value is Type 的函数：function isString(x: unknown): x is string。断言函数用 asserts 前缀。优先用类型守卫而非断言，让类型收窄有据可依。'
+          ],
+          code: `let unknownVal: unknown = "hello";\nconst str = unknownVal as string;   // 类型断言\n\nconst el = document.querySelector("#app")!;  // 非空断言\n\n// satisfies：检查类型且保留精确推断（4.9+）\nconst config = {\n  host: "localhost",\n  port: 8080\n} satisfies Record<string, string | number>;\n\n// 自定义类型守卫\nfunction isString(x: unknown): x is string {\n  return typeof x === "string";\n}\nfunction process(x: unknown) {\n  if (isString(x)) console.log(x.toUpperCase());\n}`,
+          codeCaption: 'as 断言、satisfies 与自定义守卫',
+          keyPoints: [
+            'as 断言仅编译期声明，不转换运行时值，谨慎使用。',
+            '! 非空断言确定值非 null，satisfies 检查且保留推断。',
+            '自定义守卫 value is Type 让类型收窄有依据。',
+            '优先类型守卫，少用断言。'
+          ]
+        },
+        {
+          title: '第 9 章 · 工具类类型',
+          body: [
+            'TS 内置强大的工具类型：Partial<T>（全部可选）、Required<T>（全部必填）、Readonly<T>（全部只读）、Pick<T,K>（挑选键）、Omit<T,K>（排除键）、Record<K,T>（字典）。',
+            '还有 Exclude/Extract（联合类型排除/提取）、NonNullable（去 null/undefined）、ReturnType<T>（函数返回类型）、Parameters<T>（函数参数元组）、Awaited<T>（Promise 解包）。',
+            '条件类型 T extends U ? X : Y 与 infer 推断能构建复杂类型。映射类型 { [K in keyof T]: ... } 批量变换属性。这些工具类型是日常编码的高频利器，值得熟练掌握。'
+          ],
+          code: `interface User {\n  id: number;\n  name: string;\n  email: string;\n}\n\ntype PartialUser = Partial<User>;        // 全部可选\ntype UserPreview = Pick<User, "id" | "name">;  // 只选两字段\ntype NoEmail = Omit<User, "email">;      // 排除 email\ntype ReadonlyUser = Readonly<User>;      // 全部只读\n\ntype Dict = Record<string, number>;      // 字符串键字典\n\nfunction fetch(): Promise<User> { return Promise.resolve({} as User); }\ntype Fetched = Awaited<ReturnType<typeof fetch>>;  // User\n\nconst preview: UserPreview = { id: 1, name: "小明" };`,
+          codeCaption: 'Partial/Pick/Omit/Record 等工具类型',
+          keyPoints: [
+            'Partial/Required/Readonly 改变属性可选性。',
+            'Pick/Omit 挑选或排除键，Record 构造字典。',
+            'ReturnType/Parameters/Awaited 提取函数与 Promise 类型。',
+            '条件类型 + infer + 映射类型可构建复杂类型。'
+          ]
+        },
+        {
+          title: '第 10 章 · 类与面向对象',
+          body: [
+            'TS 的类在 ES6 class 基础上加类型。字段声明类型，可设可见性：public（默认）、private（私有）、protected（子类可见）。readonly 只读字段。',
+            '构造方法参数可用参数属性简写：constructor(public name: string) 直接声明并赋值。implements 实现接口，extends 继承类。',
+            '抽象类 abstract class 可含抽象方法；abstract 不能直接实例化。getter/setter 访问器、static 静态成员、override 关键字（TS 4.3+ 显式重写）都支持。TS 的 private 是编译期检查（运行时用 # 才是真正私有）。'
+          ],
+          code: `interface Drawable { draw(): void; }\n\nabstract class Shape implements Drawable {\n  constructor(protected name: string) {}\n  abstract area(): number;\n  draw(): void { console.log(\`画 \${this.name}\`); }\n}\n\nclass Circle extends Shape {\n  constructor(public radius: number) { super("圆"); }\n  area(): number { return Math.PI * this.radius ** 2; }\n}\n\nconst c = new Circle(2);\nconsole.log(c.area());\nc.draw();`,
+          codeCaption: '类、可见性、抽象与实现接口',
+          keyPoints: [
+            '可见性 public/private/protected，readonly 只读。',
+            '参数属性 constructor(public x: T) 简写声明赋值。',
+            'implements 实现接口，extends 继承，abstract 抽象类。',
+            'override 显式标记重写，# 字段是运行时真私有。'
+          ]
+        },
+        {
+          title: '第 11 章 · 模块与命名空间',
+          body: [
+            'TS 用 ES 模块：export 导出、import 导入。export type 只导出类型（编译后消失）。import type 只导入类型，避免运行时依赖。',
+            '默认导出 export default 与命名导出并存。模块有独立作用域。tsconfig 的 module 选项指定模块格式（ESNext/CommonJS 等）。',
+            '命名空间 namespace（内部模块）用于全局脚本组织，现代项目更推荐 ES 模块。Declare 声明文件 .d.ts 描述已有 JS 库的类型——@types 包提供大量库的类型定义。'
+          ],
+          code: `// math.ts\nexport interface Point { x: number; y: number }\nexport const add = (a: number, b: number): number => a + b;\nexport default function distance(p: Point): number {\n  return Math.hypot(p.x, p.y);\n}\n\n// main.ts\nimport distance, { add } from "./math";\nimport type { Point } from "./math";\n\nconst p: Point = { x: 3, y: 4 };\nconsole.log(add(1, 2), distance(p));\n\n/* 声明文件 .d.ts 描述 JS 库类型\n   npm install -D @types/xxx */`,
+          codeCaption: 'export/import 与 import type',
+          keyPoints: [
+            'ES 模块 export/import，export type / import type 只处理类型。',
+            '默认导出与命名导出并存，module 选项指定格式。',
+            '.d.ts 声明文件描述 JS 库类型，@types 提供社区类型。',
+            '现代项目推荐 ES 模块而非 namespace。'
+          ]
+        },
+        {
+          title: '第 12 章 · tsconfig 配置',
+          body: [
+            'tsconfig.json 是 TS 项目配置核心。compilerOptions 里 target（目标 JS 版本）、module（模块格式）、lib（可用的库）、outDir（输出目录）、rootDir（源码目录）、strict（严格模式总开关）。',
+            'strict 是一组开关：noImplicitAny、strictNullChecks、strictFunctionTypes、strictPropertyInitialization 等。新建项目建议开启 strict，虽然初期报错多，但长期收益巨大。',
+            'include/exclude 指定编译文件范围。esModuleInterop 改善 CommonJS 互操作，skipLibCheck 跳过声明文件检查加速编译。moduleResolution 指定模块解析策略。理解 tsconfig 是工程化的关键。'
+          ],
+          code: `{\n  "compilerOptions": {\n    "target": "ES2022",\n    "module": "ESNext",\n    "lib": ["ES2022", "DOM"],\n    "outDir": "./dist",\n    "rootDir": "./src",\n    "strict": true,\n    "noImplicitAny": true,\n    "strictNullChecks": true,\n    "esModuleInterop": true,\n    "skipLibCheck": true,\n    "moduleResolution": "bundler"\n  },\n  "include": ["src/**/*"],\n  "exclude": ["node_modules"]\n}`,
+          codeCaption: '典型的 tsconfig.json',
+          keyPoints: [
+            'target/module/lib/outDir/rootDir 是常用编译选项。',
+            'strict 总开关含 noImplicitAny、strictNullChecks 等。',
+            'include/exclude 指定文件范围，esModuleInterop 改善互操作。',
+            'skipLibCheck 加速编译，新项目建议开启 strict。'
+          ]
+        },
+        {
+          title: '第 13 章 · 异步、DOM 与 React',
+          body: [
+            'TS 完整支持 JS 的异步：Promise<T> 标注解析值的类型，async 函数返回 Promise<T>，await 得到 T。泛型 Promise.all 能推断出结果元组类型。',
+            'DOM 操作中，document.querySelector 返回 Element | null，需要类型断言或非空检查。HTMLElement、HTMLInputElement 等具体类型提供精确提示。事件类型如 MouseEvent、KeyboardEvent。',
+            'React + TS 是主流组合：组件 props 用接口或 type 定义，useState<T> 标注状态类型，泛型组件支持类型参数。类型让组件契约清晰、重构安全。'
+          ],
+          code: `// 异步\nasync function fetchUser(id: number): Promise<{ name: string }> {\n  const res = await fetch(\`/api/users/\${id}\`);\n  return res.json();\n}\n\n// DOM（类型断言）\nconst input = document.querySelector<HTMLInputElement>("#name")!;\nconsole.log(input.value);\n\n// React 组件 props（示意）\ninterface Props { title: string; count?: number }\nfunction Card({ title, count = 0 }: Props) {\n  return <h2>{title}: {count}</h2>;  // .tsx\n}`,
+          codeCaption: 'Promise 泛型、DOM 断言与 React props',
+          keyPoints: [
+            'Promise<T> 标注解析值，async 返回 Promise，await 得到 T。',
+            'DOM 查询返回可能 null，用泛型 querySelector<T> 或断言。',
+            'React props 用接口定义，useState<T> 标注状态。',
+            '类型让组件契约清晰、重构安全。'
+          ]
+        },
+        {
+          title: '第 14 章 · 综合实践与下一步',
+          body: [
+            '至此你已掌握 TypeScript 核心知识体系：基础类型 → 接口 → 联合与守卫 → 函数 → 泛型 → 断言 → 工具类型 → 类 → 模块 → tsconfig → 异步与框架。这是安全前端开发的坚实基础。',
+            '接下来做真实项目：把一个 JS 项目逐步迁移到 TS（先 jsconfig、再 allowJs、逐个改 .ts），或新建一个带 strict 的 React/Node 项目。实践中会遇到具体类型问题，学会读编译错误、查类型定义。',
+            'TS 生态持续演进（5.0 标准装饰器、const 类型参数）。想深入可研究：条件类型与类型体操、声明文件编写、泛型组件、性能优化。也可看看本站的 JavaScript——TS 正是它的类型化超集。编程能力终究靠不断写代码与解决问题。'
+          ],
+          code: `// 综合：类型安全的数据处理\ntype Result<T, E = Error> =\n  | { ok: true; value: T }\n  | { ok: false; error: E };\n\nfunction parse<T>(json: string, validator: (x: unknown) => x is T): Result<T> {\n  try {\n    const data: unknown = JSON.parse(json);\n    return validator(data)\n      ? { ok: true, value: data }\n      : { ok: false, error: new Error("校验失败") };\n  } catch (e) {\n    return { ok: false, error: e as Error };\n  }\n}\n\nconst isUser = (x: unknown): x is { name: string } =>\n  typeof x === "object" && x !== null && "name" in x;\n\nconst r = parse('{"name":"小明"}', isUser);\nif (r.ok) console.log(r.value.name);`,
+          codeCaption: 'Result 类型与类型守卫综合示例',
+          keyPoints: [
+            '核心：类型 → 接口 → 联合守卫 → 泛型 → 工具类型 → 类 → 模块。',
+            '迁移 JS 项目：allowJs 逐步改 .ts，开启 strict。',
+            '学会读编译错误、查 .d.ts 类型定义。',
+            '深入方向：类型体操、声明文件、泛型组件。'
+          ]
+        }
+      ]
+    }
+  ]
 });
 
 
