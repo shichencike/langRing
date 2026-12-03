@@ -60,5 +60,33 @@ out += 'var ENTITIES = LANG_REGISTRY.concat(SYS_REGISTRY);\n';
 out += 'var LANGUAGES = ENTITIES;\n';
 out += 'function findEntity(id) { return ENTITIES.find(e => e.id === id); }\n';
 
+// 5) 统一色板：保留色相辨识度，但把原厂高饱和色压到柔和的低饱和区间。
+//    这样 41 个实体共处一屏时色彩和谐，不刺眼，也不落入冷蓝紫的"AI 配色"套路。
+out += '\n/* ===== 色板统一：降低饱和度、收敛明度（运行时，不改源档案） ===== */\n';
+out += `function muteColor(hex) {
+  var h = hex.replace('#', '');
+  if (h.length === 3) h = h.split('').map(function(c){return c+c;}).join('');
+  var r = parseInt(h.slice(0,2),16)/255, g = parseInt(h.slice(2,4),16)/255, b = parseInt(h.slice(4,6),16)/255;
+  var max = Math.max(r,g,b), min = Math.min(r,g,b), d = max-min, hue = 0, sat = 0, lit = (max+min)/2;
+  if (d) {
+    sat = lit > 0.5 ? d/(2-max-min) : d/(max+min);
+    if (max===r) hue = ((g-b)/d + (g<b?6:0));
+    else if (max===g) hue = (b-r)/d + 2;
+    else hue = (r-g)/d + 4;
+    hue *= 60;
+  }
+  sat = Math.min(sat, 0.38);              // 饱和度上限 38%
+  lit = Math.min(0.72, Math.max(0.52, lit)); // 明度收敛到 52%–72%
+  var c = (1-Math.abs(2*lit-1))*sat, x = c*(1-Math.abs((hue/60)%2-1)), m = lit-c/2;
+  var rr,gg,bb;
+  if (hue<60){rr=c;gg=x;bb=0;} else if(hue<120){rr=x;gg=c;bb=0;}
+  else if(hue<180){rr=0;gg=c;bb=x;} else if(hue<240){rr=0;gg=x;bb=c;}
+  else if(hue<300){rr=x;gg=0;bb=c;} else {rr=c;gg=0;bb=x;}
+  function hx(v){return Math.round((v+m)*255).toString(16).padStart(2,'0');}
+  return '#'+hx(rr)+hx(gg)+hx(bb);
+}
+`;
+out += 'ENTITIES.forEach(function(e){ if (e.color) e.color = muteColor(e.color); });\n';
+
 fs.writeFileSync(path.join(langDir, 'bundle.js'), out);
 console.log('✓ 已构建 bundle（编程语言 ' + langFiles.length + ' 份 + 操作系统 ' + sysFiles.length + ' 份）');

@@ -1,20 +1,45 @@
 /* ============================================================
    LangRings · 语言年轮
-   主题：深色 + 年轮木纹暖色，象征语言生长的完整痕迹
+   主题：暖墨底 + 低饱和自然色（琥珀 / 陶土 / 鼠尾草 / 石板 / 梅子）
+   质感：半透明毛玻璃。刻意避开冷蓝紫渐变与高饱和霓虹色。
    ============================================================ */
 
 :root {
-  --bg: #0d0f14;
-  --bg-soft: #13161d;
-  --surface: #191d26;
-  --surface-hover: #212632;
-  --border: #2a2f3a;
-  --border-soft: #22262f;
-  --text: #e8eaf0;
-  --text-dim: #9aa0ad;
-  --text-faint: #626978;
-  --accent: #d4a373;
-  --accent-glow: rgba(212, 163, 115, 0.15);
+  /* 暖墨底色（带棕调的黑，非纯冷黑） */
+  --bg: #15120f;
+  --bg-soft: #1c1814;
+  --surface: #232019;
+  --surface-hover: #2b271f;
+  --surface-glass: rgba(45, 40, 32, 0.55);
+  --surface-glass-strong: rgba(52, 46, 37, 0.72);
+  --border: #3a3328;
+  --border-soft: #2d2820;
+  --glass-border: rgba(201, 161, 112, 0.16);
+  --glass-highlight: rgba(255, 246, 230, 0.05);
+
+  /* 文字（暖白，非纯白） */
+  --text: #ede6da;
+  --text-dim: #a9a093;
+  --text-faint: #736b5f;
+
+  /* 主色：温暖琥珀（年轮木质感） */
+  --accent: #c9a170;
+  --accent-soft: #a9855a;
+  --accent-glow: rgba(201, 161, 112, 0.14);
+  --accent-on: #1a1410;
+
+  /* 低饱和自然辅助色板 */
+  --clay: #b07d62;       /* 陶土 */
+  --sage: #8a9b7a;       /* 鼠尾草 */
+  --slate: #7d8b9c;      /* 石板蓝灰 */
+  --plum: #9b7f92;       /* 梅子 */
+  --moss: #7f9474;       /* 苔绿 */
+  --ochre: #b99358;      /* 赭黄 */
+
+  /* 语义色（降级为自然色） */
+  --success: #8a9b7a;
+  --danger: #b07d62;
+
   --radius: 14px;
   --radius-sm: 9px;
   --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
@@ -41,16 +66,28 @@ body {
   min-height: 100vh;
 }
 
-/* 背景的年轮纹理 */
+/* 背景：暖色柔光斑 + 极细颗粒，营造毛玻璃后有内容的质感 */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(212, 163, 115, 0.06), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(88, 166, 255, 0.04), transparent 70%);
+    radial-gradient(ellipse 70% 55% at 18% 8%, rgba(201, 161, 112, 0.075), transparent 68%),
+    radial-gradient(ellipse 55% 45% at 88% 22%, rgba(176, 125, 98, 0.055), transparent 66%),
+    radial-gradient(ellipse 65% 50% at 78% 92%, rgba(138, 155, 122, 0.045), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 8% 80%, rgba(155, 127, 146, 0.035), transparent 70%);
   z-index: 0;
+}
+/* 细腻噪点：让毛玻璃有可柔化的底，避免纯色假玻璃感 */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
 }
 
 .container {
@@ -66,7 +103,7 @@ body::before {
   border-bottom: 1px solid var(--border-soft);
   position: sticky;
   top: 0;
-  background: rgba(13, 15, 20, 0.85);
+  background: rgba(21, 18, 15, 0.82);
   backdrop-filter: blur(12px);
   z-index: 50;
 }
@@ -661,7 +698,7 @@ body::before {
 /* ---------- 教程模块 ---------- */
 .tutorials {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  grid-template-columns: 1fr; /* 每语言仅一份课程，单列撑满（旧片段模式也受益） */
   gap: 20px;
   margin-bottom: 80px;
 }
@@ -691,11 +728,11 @@ body::before {
   border: 1px solid var(--border);
   color: var(--text-dim);
 }
-.level-入门 { color: #3fb950; border-color: rgba(63,185,80,.4); }
-.level-中级 { color: #d29922; border-color: rgba(210,153,34,.4); }
-.level-进阶 { color: #58a6ff; border-color: rgba(88,166,255,.4); }
-.level-高级 { color: #bc8cff; border-color: rgba(188,140,255,.4); }
-.level-前沿 { color: #f778ba; border-color: rgba(247,120,186,.4); }
+.level-入门 { color: var(--sage); border-color: rgba(138,155,122,.4); }
+.level-中级 { color: var(--ochre); border-color: rgba(185,147,88,.4); }
+.level-进阶 { color: var(--slate); border-color: rgba(125,139,156,.4); }
+.level-高级 { color: var(--plum); border-color: rgba(155,127,146,.4); }
+.level-前沿 { color: var(--clay); border-color: rgba(176,125,98,.4); }
 .level-课程 { color: var(--lang-color, var(--accent)); border-color: var(--lang-color, var(--accent)); }
 .tut-desc {
   font-size: 14px;
@@ -708,7 +745,7 @@ body::before {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   overflow: hidden;
-  background: #0a0c10;
+  background: rgba(18, 16, 13, 0.66);
 }
 .code-bar {
   display: flex;
@@ -743,17 +780,17 @@ body::before {
   font-family: var(--mono);
   font-size: 12.5px;
   line-height: 1.7;
-  color: #c9d1d9;
+  color: #ded6c9;
   tab-size: 4;
 }
 .code-block code { font-family: inherit; }
-/* 轻量语法高亮 token */
-.tok-comment { color: #6a737d; font-style: italic; }
-.tok-string  { color: #a5d6a7; }
-.tok-number  { color: #f0b87a; }
-.tok-keyword { color: #ff7b9c; }
-.tok-type    { color: #79c0ff; }
-.tok-func    { color: #d2a8ff; }
+/* 轻量语法高亮 token —— 低饱和自然色板 */
+.tok-comment { color: #6f6659; font-style: italic; }  /* 暖灰 */
+.tok-string  { color: #93a77f; }  /* 鼠尾草 */
+.tok-number  { color: #c2a165; }  /* 赭黄 */
+.tok-keyword { color: #c08a70; }  /* 陶土 */
+.tok-type    { color: #8495a6; }  /* 石板蓝灰 */
+.tok-func    { color: #b08fa2; }  /* 梅子 */
 .tut-note {
   margin-top: 14px;
   font-size: 12.5px;
@@ -902,9 +939,9 @@ body::before {
   letter-spacing: 0.3px;
   white-space: nowrap;
 }
-.type-badge.os { color: #e0b45e; border: 1px solid rgba(224,180,94,.45); background: rgba(224,180,94,.08); }
-.type-badge.lang { color: #58a6ff; border: 1px solid rgba(88,166,255,.45); background: rgba(88,166,255,.08); }
-.type-badge.bare { color: #8fbf5a; border: 1px solid rgba(143,191,90,.45); background: rgba(143,191,90,.08); margin-left: 6px; }
+.type-badge.os { color: var(--ochre); border: 1px solid rgba(185,147,88,.4); background: rgba(185,147,88,.09); }
+.type-badge.lang { color: var(--slate); border: 1px solid rgba(125,139,156,.4); background: rgba(125,139,156,.09); }
+.type-badge.bare { color: var(--moss); border: 1px solid rgba(127,148,116,.4); background: rgba(127,148,116,.09); margin-left: 6px; }
 .type-badge.flagship { color: var(--accent); border: 1px solid var(--accent); }
 .lang-card > .type-badge {
   position: absolute;
@@ -1230,8 +1267,8 @@ body::before {
   position: fixed;
   z-index: 200;
   pointer-events: none;
-  background: #20242e;
-  border: 1px solid var(--border);
+  background: rgba(32, 28, 22, 0.92);
+  border: 1px solid var(--glass-border);
   color: var(--text);
   font-size: 12px;
   line-height: 1.5;
@@ -1300,7 +1337,7 @@ body::before {
   background: var(--bg-soft); border: 1px solid var(--border-soft);
   border-radius: 8px; padding: 10px 12px;
 }
-.quiz-item.mastered { border-color: rgba(63,185,80,0.4); }
+.quiz-item.mastered { border-color: rgba(138,155,122,0.45); }
 .quiz-clue { font-size: 13px; color: var(--text-dim); display: block; }
 .quiz-answer {
   font-size: 13px; color: var(--accent); margin: 8px 0;
@@ -1313,14 +1350,14 @@ body::before {
   background: var(--surface); color: var(--text-dim); transition: all 0.15s;
 }
 .quiz-tools button:hover { color: var(--text); border-color: var(--accent); }
-.quiz-tools .quiz-rate.yes:hover { color: #3fb950; border-color: #3fb950; }
-.quiz-tools .quiz-rate.no:hover { color: #f85149; border-color: #f85149; }
-.quiz-item.mastered .quiz-rate.yes { color: #3fb950; border-color: #3fb950; }
+.quiz-tools .quiz-rate.yes:hover { color: var(--sage); border-color: var(--sage); }
+.quiz-tools .quiz-rate.no:hover { color: var(--clay); border-color: var(--clay); }
+.quiz-item.mastered .quiz-rate.yes { color: var(--sage); border-color: var(--sage); }
 
 /* --- 笔记区 --- */
 .ch-notes { margin: 18px 0; }
 .notes-head { font-size: 12.5px; color: var(--text-dim); margin-bottom: 7px; }
-.notes-status { color: #3fb950; font-family: var(--mono); font-size: 11px; margin-left: 6px; }
+.notes-status { color: var(--sage); font-family: var(--mono); font-size: 11px; margin-left: 6px; }
 .notes-input {
   width: 100%; min-height: 76px; resize: vertical;
   background: var(--bg-soft); color: var(--text);
@@ -1357,7 +1394,7 @@ body::before {
   transition: all 0.15s;
 }
 .ds-btn:hover { color: var(--accent); border-color: var(--accent); }
-.ds-btn.danger:hover { color: #f85149; border-color: #f85149; }
+.ds-btn.danger:hover { color: var(--danger); border-color: var(--danger); }
 .de-import {
   margin-top: 16px; font-family: var(--font); font-size: 12.5px; cursor: pointer;
   background: var(--accent); color: #1a1410; font-weight: 600;
@@ -1383,6 +1420,70 @@ body::before {
 .dc-fill { height: 100%; background: var(--lang-color); border-radius: 5px; transition: width 0.3s; }
 .dc-meta { font-size: 11.5px; color: var(--text-dim); margin-top: 9px; }
 .dc-cont { font-size: 12px; color: var(--lang-color); margin-top: 6px; }
+
+/* ============================================================
+   毛玻璃质感（统一覆盖）
+   半透明暖灰底 + 背景模糊 + 细高光边，透出底层柔光斑与颗粒
+   ============================================================ */
+.site-header {
+  background: rgba(21, 18, 15, 0.7);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+}
+.lang-card,
+.fact,
+.tut-card,
+.course-toc,
+.course-head,
+.chapter,
+.code-wrap,
+.quiz-item,
+.ch-notes,
+.dash-stats,
+.dash-card,
+.dash-empty,
+.timeline-canvas,
+.viz-frame,
+.timeline-tip {
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  border-color: var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+/* 卡片 hover 时用更实的玻璃，保证可读 */
+.lang-card:hover,
+.dash-card:hover {
+  background: var(--surface-glass-strong);
+  border-color: var(--lang-color, var(--accent));
+}
+/* 代码块内底色略深，衬托高亮文字 */
+.code-wrap { background: rgba(18, 16, 13, 0.66); }
+/* 自测区保留暖调浅底 */
+.ch-quiz {
+  background: rgba(201, 161, 112, 0.055);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+/* 输入框玻璃化 */
+.search-box input,
+.notes-input {
+  background: rgba(18, 16, 13, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+/* 按钮玻璃化 */
+.filter-btn,
+.view-btn,
+.ds-btn,
+.decade-btn {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+/* 目录项激活态用暖琥珀而非高亮色 */
+.toc-item.active {
+  background: var(--accent-glow);
+}
 
 /* ============================================================
    响应式适配：平板横屏(1024) / 平板竖屏(900) / 手机(640) / 小屏(380)
