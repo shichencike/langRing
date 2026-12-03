@@ -112,6 +112,14 @@ var EXTERNAL_NODES = {
   "delphi": {
     "name": "Delphi",
     "born": 1995
+  },
+  "flowmatic": {
+    "name": "FLOW-MATIC",
+    "born": 1956
+  },
+  "algol60": {
+    "name": "ALGOL 60",
+    "born": 1960
   }
 };
 
@@ -123,74 +131,1011 @@ var SYS_REGISTRY = [];
 /* ===== 编程语言档案 ===== */
 
 /* --- languages/assembly.js --- */
-/* Assembly · 语言档案 */
+/* Assembly · 语言档案（已校准）
+   依据：Wikipedia "Assembly language"、技术发展史料
+   关键事实：Kathleen Booth 于 1947 在伦敦 Birkbeck 学院 ARC2 上奠定汇编理论基础；
+   1948 年 EDSAC 的 "initial orders"（David Wheeler）是首个实用汇编器；
+   1955 年 Stan Poley 为 IBM 650 编写 SOAP。*/
 LANG_REGISTRY.push({
-  "id": "assembly",
-  "name": "Assembly",
-  "zhName": "汇编语言",
-  "born": 1947,
-  "creator": "—",
-  "color": "#8b949e",
-  "paradigm": "低级语言",
-  "tagline": "人类与机器之间最早的助记符桥梁。",
-  "flagship": false,
-  "rings": [
+  id: 'assembly',
+  name: 'Assembly',
+  zhName: '汇编语言',
+  born: 1947,
+  creator: 'Kathleen Booth / David Wheeler 等',
+  color: '#8b949e',
+  paradigm: '低级语言 / 面向机器',
+  tagline: '人类与机器之间最早的助记符桥梁，至今仍在底层发光。',
+  flagship: false,
+
+  rings: [
     {
-      "year": 1947,
-      "version": "早期汇编器",
-      "title": "助记符代替机器码",
-      "desc": "用简短的助记符代替二进制指令，是编程语言的起点。"
+      year: 1947,
+      version: '概念萌芽',
+      title: '助记符取代二进制',
+      desc: 'Kathleen Booth 在 Birkbeck 学院为 ARC2 计算机设计符号化记法，用简短助记符代替二进制操作码，被视为汇编语言的起源。'
     },
     {
-      "year": "1970s",
-      "version": "体系化",
-      "title": "随 CPU 架构分化",
-      "desc": "x86、ARM、MIPS 等架构各有自己的汇编方言。"
+      year: 1948,
+      version: 'initial orders',
+      title: '第一个实用汇编器',
+      desc: '剑桥 EDSAC 的引导程序内置 "initial orders"，David Wheeler 用单字母助记符编写，被 IEEE 计算机学会认定为首个汇编器。'
+    },
+    {
+      year: 1955,
+      version: 'SOAP',
+      title: '符号汇编走向实用',
+      desc: 'Stan Poley 为 IBM 650 编写 SOAP（Symbolic Optimal Assembly Program），汇编开始具备符号地址与优化能力。'
+    },
+    {
+      year: 1971,
+      version: '微处理器时代',
+      title: '进入芯片',
+      desc: 'Intel 4004 等微处理器普及，汇编成为开发固件、驱动与早期个人电脑软件的主力工具。'
+    },
+    {
+      year: 1978,
+      version: 'x86 崛起',
+      title: '架构方言分化',
+      desc: 'Intel 8086 奠定 x86 指令集，此后 x86、ARM、MIPS、RISC-V 各自形成汇编方言——汇编始终与 CPU 架构绑定。'
+    },
+    {
+      year: 2011,
+      version: 'RISC-V 开源',
+      title: '开放指令集新篇',
+      desc: 'RISC-V 等开放指令集兴起，汇编在嵌入式、内核、编译器后端与性能关键代码中继续不可替代。'
     }
   ],
-  "influencedBy": [],
-  "influences": [
-    "c",
-    "fortran"
-  ],
-  "tutorials": []
+
+  influencedBy: [],
+  influences: ['c', 'fortran'],
+
+  tutorials: [
+    {
+      id: 'assembly-zero',
+      title: '汇编语言零基础完整教程',
+      desc: '从二进制与寄存器讲起，掌握 x86-64 汇编的核心指令、寻址、栈与函数调用，并入门 ARM，学会读懂机器真正的语言。',
+      level: '系统课程',
+      chapters: [
+        {
+          title: '第 1 章 · 认识汇编语言',
+          body: [
+            '汇编语言（Assembly language）是机器指令的符号化表示。CPU 真正执行的是二进制操作码，而汇编用 MOV、ADD、JMP 这类助记符（mnemonic）代替难以记忆的 0 和 1。汇编器（assembler）负责把助记符翻译成机器码。',
+            '汇编是"低级语言"——这里的"低"指贴近硬件，而非能力弱。它几乎一对一地对应机器指令，因此能精确控制寄存器、内存和每条指令，但也意味着代码与具体 CPU 架构绑定，不可移植。',
+            '汇编诞生于 1947 年前后，是编程世界的起点。今天它主要用于操作系统内核、设备驱动、嵌入式与实时系统、编译器后端、逆向工程和性能关键代码（如加密、图像编解码）。学好汇编，能让你真正理解高级语言在机器层发生了什么。'
+          ],
+          keyPoints: [
+            '汇编用助记符表示机器指令，由汇编器翻译为二进制。',
+            '贴近硬件、可精确控制，但与 CPU 架构强绑定。',
+            '起源约 1947 年，如今用于内核、驱动、嵌入式与性能优化。'
+          ],
+          note: '不同架构的汇编语法不同。本教程以 x86-64 + NASM 语法（Linux）为主，最后介绍 ARM。'
+        },
+        {
+          title: '第 2 章 · 计算机模型：CPU、内存与寄存器',
+          body: [
+            '写汇编前要先建立机器模型。CPU 从内存取指令并执行；程序计数器（RIP/PC）指向下一条指令；寄存器是 CPU 内部的高速存储单元，访问速度远快于内存。',
+            'x86-64 有 16 个 64 位通用寄存器：RAX、RBX、RCX、RDX、RSI、RDI、RBP、RSP 以及 R8–R15。其中 RAX 常作累加器与返回值，RCX/RDI/RSI 常用于传参，RSP 指向栈顶，RIP 是程序计数器（不可直接写）。',
+            '寄存器的子集可以单独访问：RAX 的低 32 位是 EAX，低 16 位是 AX，低 8 位是 AL。理解这种分层，是读懂汇编指令的关键。内存则以字节为单位编址，每个地址对应一个字节。'
+          ],
+          keyPoints: [
+            'CPU 取指执行，RIP 指向下一条指令。',
+            'x86-64 有 16 个 64 位通用寄存器，RSP 指向栈顶。',
+            'EAX/AX/AL 是 RAX 的低 32/16/8 位；内存按字节编址。'
+          ]
+        },
+        {
+          title: '第 3 章 · 第一个汇编程序',
+          body: [
+            '一个可运行的汇编程序包含两部分：指令（生成机器码）和伪指令/汇编器指令（指导汇编过程，如 section、global、db）。我们用 NASM 汇编、用 ld 链接，在 Linux x86-64 上运行。',
+            '程序通过系统调用输出文本。把系统调用号放入 RAX（write 是 1），参数依次放入 RDI（文件描述符 1=标准输出）、RSI（缓冲区地址）、RDX（长度），然后执行 syscall。',
+            '用 `$ nasm -felf64 hello.asm -o hello.o` 汇编，再用 `$ ld hello.o -o hello` 链接，最后 `./hello` 运行。退出时把退出码放入 RDI、系统调用号 60 放入 RAX，再执行 syscall。'
+          ],
+          code: `section .data
+    msg db "Hello, LangRings!", 10   ; 10 是换行符
+    len equ $ - msg                 ; 计算字符串长度
+
+section .text
+    global _start
+
+_start:
+    ; write(1, msg, len)
+    mov rax, 1              ; 系统调用号：write
+    mov rdi, 1              ; 文件描述符：stdout
+    mov rsi, msg            ; 缓冲区地址
+    mov rdx, len            ; 字节数
+    syscall
+
+    ; exit(0)
+    mov rax, 60             ; 系统调用号：exit
+    xor rdi, rdi            ; 退出码 0
+    syscall`,
+          codeCaption: 'Linux x86-64 下的 Hello World',
+          keyPoints: [
+            'section .data 放数据，section .text 放指令，global 声明入口。',
+            '系统调用：号入 RAX，参数入 RDI/RSI/RDX，执行 syscall。',
+            'db 定义字节，equ 定义常量，$ 表示当前地址。'
+          ]
+        },
+        {
+          title: '第 4 章 · 数据表示与寄存器操作',
+          body: [
+            '计算机内部一切都是二进制。8 位为一个字节，常用十六进制（0x 前缀）书写二进制数据，因为一个十六进制位正好对应 4 个二进制位。',
+            'MOV 是最常用的数据传送指令：MOV 目标, 源。它把源操作数的值复制到目标，源可以是立即数、寄存器或内存，目标可以是寄存器或内存，但不能两个都是内存。',
+            '立即数前加 `$`？不——NASM 中立即数直接写数字或 0x 前缀。XCHG 交换两个操作数；LEA 计算地址（常用于快速算术）。标志位由算术指令自动设置，供条件跳转使用。'
+          ],
+          code: `section .text
+    global _start
+_start:
+    mov rax, 42             ; 立即数 → 寄存器
+    mov rbx, 0x2A           ; 十六进制的 42
+    mov rcx, rax            ; 寄存器 → 寄存器
+
+    mov eax, 0xFFFFFFFF     ; 只写 RAX 低 32 位，高 32 位清零
+    lea rdx, [rax + rbx*2]  ; 地址计算常用于算术：rdx = rax + 2*rbx
+
+    xchg rax, rbx           ; 交换两个寄存器的值
+
+    mov rax, 60
+    xor rdi, rdi
+    syscall`,
+          codeCaption: 'MOV / LEA / XCHG 的使用',
+          keyPoints: [
+            '十六进制 0x 前缀便于书写二进制数据。',
+            'MOV 目标, 源：源与目标不能同时为内存。',
+            '写 32 位寄存器会清零高 32 位；LEA 可做快速算术。'
+          ]
+        },
+        {
+          title: '第 5 章 · 寻址方式',
+          body: [
+            '寻址方式决定"操作数在哪里"。常见几种：立即寻址（操作数就在指令里，如 42）、寄存器寻址（在寄存器里，如 rax）、直接内存寻址（[地址]）。',
+            'x86-64 最强的是基址+变址寻址：[基址 + 变址*比例 + 位移]，例如 [rsi + rdi*4 + 8]，非常适合访问数组——基址是数组首地址，变址是下标，比例是元素大小。',
+            '方括号 [] 表示"取该地址处的内容"，类似 C 语言的 *p。理解了寻址方式，就能把高级语言里的数组、结构体、指针一一映射到汇编。'
+          ],
+          code: `section .data
+    arr dq 10, 20, 30, 40, 50     ; dq = 定义 64 位整数
+
+section .text
+    global _start
+_start:
+    mov rsi, arr            ; rsi = 数组首地址
+    mov rdi, 3              ; 下标 3
+    mov rax, [rsi + rdi*8]  ; 第 4 个元素 = 40（每个元素 8 字节）
+
+    mov rbx, [arr]          ; 直接寻址：第一个元素 = 10
+    lea rcx, [arr + 8]      ; LEA 取地址：rcx = 第二个元素的地址
+
+    mov rax, 60
+    xor rdi, rdi
+    syscall`,
+          codeCaption: '数组访问的基址+变址寻址',
+          keyPoints: [
+            '立即 / 寄存器 / 直接内存 / 基址变址是核心寻址方式。',
+            '[基址 + 变址*比例 + 位移] 适合访问定长数组元素。',
+            '[] 取内存内容，LEA 取地址本身。'
+          ]
+        },
+        {
+          title: '第 6 章 · 算术与逻辑运算',
+          body: [
+            'ADD/SUB 做加减，INC/DEC 增减 1，IMUL 做有符号乘法，IDIV 做有符号除法。MUL/DIV 是无符号版本。乘法结果可能占两个寄存器（RDX:RAX），除法要求被除数放在 RDX:RAX。',
+            '逻辑指令 AND/OR/XOR/NOT 按位运算。XOR 自身（xor rax, rax）是清零的经典技巧，比 mov rax, 0 更短更快。移位指令 SHL/SHR 左移右移，等价于乘除 2 的幂。',
+            '这些运算会更新标志寄存器：ZF（结果为零）、SF（符号）、CF（进位）、OF（溢出）。条件跳转正是根据这些标志决定走向。'
+          ],
+          code: `section .text
+    global _start
+_start:
+    mov rax, 7
+    add rax, 3              ; rax = 10
+    sub rax, 2              ; rax = 8
+    imul rax, 5             ; rax = 40
+
+    xor rbx, rbx            ; rbx = 0（高效清零）
+    or  rbx, 0b1010         ; rbx = 10（二进制立即数）
+    and rbx, 0b0110         ; rbx = 2
+
+    shl rax, 1              ; 左移一位 = 乘 2，rax = 80
+    shr rax, 2              ; 右移两位 = 除 4，rax = 20
+
+    mov rax, 60
+    xor rdi, rdi
+    syscall`,
+          codeCaption: '算术、逻辑与移位运算',
+          keyPoints: [
+            'ADD/SUB/IMUL/IDIV 完成四则运算，除法注意 RDX:RAX。',
+            'xor rax, rax 是高效清零惯用法。',
+            '运算更新 ZF/SF/CF/OF 标志，供条件跳转使用。'
+          ]
+        },
+        {
+          title: '第 7 章 · 比较与条件跳转',
+          body: [
+            'CMP 比较两个数，本质是做减法但不保存结果，只设置标志位。随后用条件跳转（Jcc）根据标志决定流程：JE/JZ（相等/为零）、JNE/JNZ（不等）、JG/JL（大于/小于，有符号）、JA/JB（高于/低于，无符号）。',
+            '无条件跳转 JMP 直接改 RIP。标签（label）是代码中的标记，形如 loop:，跳转时写 jmp loop。汇编没有高级语言的 if/else 语法，全靠 CMP + 条件跳转组合实现。',
+            '有符号与无符号比较要用不同的跳转指令：JG/JL 针对有符号数，JA/JB 针对无符号数。选错会导致难以发现的错误。'
+          ],
+          code: `section .text
+    global _start
+_start:
+    mov rax, 15
+    mov rbx, 20
+    cmp rax, rbx            ; 比较 rax 与 rbx
+    jg  greater             ; 有符号：rax > rbx 则跳转
+    ; rax <= rbx 的分支
+    jmp done
+greater:
+    ; rax > rbx 的分支
+    mov rcx, 1
+done:
+    cmp rcx, 0
+    jne nonzero
+    xor rcx, rcx
+nonzero:
+    mov rax, 60
+    xor rdi, rdi
+    syscall`,
+          codeCaption: 'CMP + Jcc 实现条件分支',
+          keyPoints: [
+            'CMP 只设标志不改操作数；Jcc 根据标志跳转。',
+            'JE/JNE 判等，JG/JL 有符号大小，JA/JB 无符号大小。',
+            '汇编用标签 + 跳转实现 if/else 逻辑。'
+          ]
+        },
+        {
+          title: '第 8 章 · 循环',
+          body: [
+            '汇编的循环由条件跳转 + 标签构成。最经典的是用 RCX 作计数器配合 LOOP 指令：LOOP label 每执行一次自动 RCX 减 1，若不为零则跳转。',
+            '不过现代代码更常用显式 CMP + JNE，因为它更灵活、可预测性更好。while 循环是"判断在前"，do-while 是"判断在后"，for 循环则初始化计数器、判断、递增三件套。',
+            '计算 1 到 N 的和是练手好例子：用 RAX 累加、RCX 计数，每次 ADD 后 DEC/LOOP，直到计数归零。'
+          ],
+          code: `section .text
+    global _start
+_start:
+    ; 计算 1+2+...+10，结果存入 rax
+    xor rax, rax            ; 累加和
+    mov rcx, 10             ; 计数器
+sum_loop:
+    add rax, rcx            ; 累加当前计数
+    loop sum_loop           ; rcx--，非零则继续
+
+    ; 此时 rax = 55
+    ; 也可用显式写法：
+    xor rbx, rbx
+    mov rcx, 10
+while_loop:
+    cmp rcx, 0
+    jle while_done          ; while (rcx > 0)
+    add rbx, rcx
+    dec rcx
+    jmp while_loop
+while_done:
+
+    mov rax, 60
+    xor rdi, rdi
+    syscall`,
+          codeCaption: 'LOOP 与显式 while 循环',
+          keyPoints: [
+            'LOOP 自动递减 RCX 并在非零时跳转。',
+            '显式 CMP + Jcc 更灵活，是现代代码常用写法。',
+            'while 先判断后执行，do-while 先执行后判断。'
+          ]
+        },
+        {
+          title: '第 9 章 · 栈与函数调用',
+          body: [
+            '栈是一块后进先出（LIFO）的内存区域，RSP 始终指向栈顶。x86-64 栈向低地址增长：PUSH 使 RSP 减 8 并写入数据，POP 读取数据并使 RSP 加 8。',
+            '调用函数用 CALL label：它把返回地址压栈并跳到函数。函数末尾 RET 弹出返回地址并跳回。这就是函数调用的底层机制。',
+            'System V AMD64 调用约定（Linux/macOS）规定：整数参数依次放 RDI、RSI、RDX、RCX、R8、R9，返回值放 RAX。调用方需保证调用前 RSP 16 字节对齐。Windows x64 约定不同（前四个参数是 RCX、RDX、R8、R9）。'
+          ],
+          code: `section .text
+    global _start
+_start:
+    mov rdi, 7              ; 第一个参数
+    mov rsi, 3              ; 第二个参数
+    call add_two            ; 调用函数，返回值在 rax
+    ; rax = 10
+
+    mov rax, 60
+    xor rdi, rdi
+    syscall
+
+; int add_two(int a, int b)
+add_two:
+    push rbp                ; 保存调用者帧指针
+    mov rbp, rsp            ; 建立栈帧
+    mov rax, rdi            ; a
+    add rax, rsi            ; a + b
+    pop rbp                 ; 恢复帧指针
+    ret                     ; 返回`,
+          codeCaption: 'CALL/RET 与 System V 调用约定',
+          keyPoints: [
+            '栈向低地址增长，RSP 指向栈顶，PUSH/POP 成对使用。',
+            'CALL 压入返回地址，RET 弹出并返回。',
+            'Linux x86-64：参数 RDI/RSI/RDX/RCX/R8/R9，返回值 RAX。'
+          ]
+        },
+        {
+          title: '第 10 章 · 数组与字符串',
+          body: [
+            '汇编没有"数组类型"，数组就是一段连续内存。用基址寄存器指向首元素，用变址寄存器作下标，比例因子对应元素大小（字节 1、字 2、双字 4、四字 8）。',
+            '字符串是以字节为单位的字符序列。C 风格字符串用 0 结尾（NUL），但汇编里也可像第 3 章那样显式记录长度。遍历字符串时逐字节读取，遇到 0 或达到长度即停止。',
+            '字符串长度统计、大小写转换、复制是经典练习。把 AL 当作当前字符，用 cmp 判断范围（如 97–122 是小写 a–z），加减 32 可实现大小写转换。'
+          ],
+          code: `section .data
+    text db "Hello, World!", 0
+
+section .text
+    global _start
+_start:
+    ; 统计以 0 结尾的字符串长度，结果存入 rax
+    mov rsi, text           ; rsi = 字符串地址
+    xor rax, rax            ; 长度计数
+strlen_loop:
+    cmp byte [rsi + rax], 0 ; 当前字节是否为 0
+    je strlen_done
+    inc rax
+    jmp strlen_loop
+strlen_done:
+    ; rax = 13
+
+    ; 把小写转大写：a..z 减 32
+    mov rsi, text
+    xor rcx, rcx
+toupper_loop:
+    mov al, [rsi + rcx]
+    cmp al, 0
+    je toupper_done
+    cmp al, 'a'
+    jb  next_char
+    cmp al, 'z'
+    ja  next_char
+    sub al, 32
+    mov [rsi + rcx], al
+next_char:
+    inc rcx
+    jmp toupper_loop
+toupper_done:
+
+    mov rax, 60
+    xor rdi, rdi
+    syscall`,
+          codeCaption: '求字符串长度与大小写转换',
+          keyPoints: [
+            '数组是连续内存，基址+变址*元素大小访问元素。',
+            'C 风格字符串以 0 结尾；也可显式存储长度。',
+            '逐字节遍历，用 cmp 判断字符范围再转换。'
+          ]
+        },
+        {
+          title: '第 11 章 · 宏与汇编器指令',
+          body: [
+            '宏（macro）是 NASM 提供的文本替换机制，用 %macro 定义、%endmacro 结束。宏能减少重复代码、提高可读性，且不产生运行时开销——汇编器在汇编阶段展开它。',
+            '条件汇编（%if、%ifdef）与 %define/%equ 常量让代码更灵活。%include 可引入其他文件。这些是汇编器指令（以 % 开头），不是 CPU 指令，不会生成机器码。',
+            '宏要谨慎命名、避免副作用（如修改隐含寄存器）。它是源码组织工具，不改变汇编"贴近机器"的本质。'
+          ],
+          code: `section .data
+    msg db "Sum = ", 0
+
+%macro  WRITE_STRING 1       ; 参数：字符串地址
+    push rsi
+    push rdx
+    push rax
+    mov rsi, %1
+    mov rdx, 0
+.len_loop:
+    cmp byte [rsi + rdx], 0
+    je  .len_done
+    inc rdx
+    jmp .len_loop
+.len_done:
+    mov rax, 1
+    mov rdi, 1
+    syscall
+    pop rax
+    pop rdx
+    pop rsi
+%endmacro
+
+section .text
+    global _start
+_start:
+    WRITE_STRING msg
+    mov rax, 60
+    xor rdi, rdi
+    syscall`,
+          codeCaption: '用 %macro 定义输出宏',
+          keyPoints: [
+            '%macro/%endmacro 定义文本替换宏，汇编期展开无运行时开销。',
+            '%define/%equ 定义常量，%if 条件汇编，%include 引入文件。',
+            '宏是源码组织工具，注意避免副作用。'
+          ]
+        },
+        {
+          title: '第 12 章 · 与 C 交互及内联汇编',
+          body: [
+            '实际工程中，汇编常与 C 混用。C 模块编译后与汇编模块链接，双方遵守同一调用约定即可互相调用。汇编函数用 global 导出，C 函数用 extern 声明。',
+            'GCC 还支持内联汇编（asm volatile），在 C 中嵌入少量汇编，用于访问特殊指令或做极致优化。但内联汇编语法复杂（AT&T 与 Intel 两种），容易出错。',
+            '现代编译器（GCC/Clang）的优化能力很强，多数情况下生成的代码不比手写汇编差。汇编的价值在于编译器碰不到的地方：特殊寄存器、特权指令、精确时序。'
+          ],
+          codeCaption: '汇编与 C 的边界',
+          keyPoints: [
+            '汇编与 C 通过统一的调用约定互相调用。',
+            'global 导出符号，extern 声明外部符号。',
+            '内联汇编用于特殊指令；编译器优化通常已足够优秀。'
+          ],
+          code: `; add_two.asm —— 供 C 调用的汇编函数
+; C 侧声明：extern long add_two(long, long);
+section .text
+    global add_two
+add_two:
+    ; System V：参数在 rdi、rsi，返回值在 rax
+    lea rax, [rdi + rsi]
+    ret
+
+; 编译链接示例：
+;   nasm -felf64 add_two.asm -o add_two.o
+;   gcc main.c add_two.o -o main`,
+        },
+        {
+          title: '第 13 章 · ARM 汇编入门',
+          body: [
+            'ARM 是精简指令集（RISC）架构，广泛用于手机、嵌入式与苹果芯片。与 x86 不同，ARM 指令更规整，多数指令只有三操作数形式：ADD R0, R1, R2 表示 R0 = R1 + R2。',
+            'ARM 有 16 个 32 位寄存器 R0–R15，其中 R13 是栈指针 SP、R14 是链接寄存器 LR（保存返回地址）、R15 是程序计数器 PC。AArch64（64 位）扩展到 X0–X30。',
+            'ARM 的特色是条件执行与加载/存储架构：数据处理只能在寄存器间进行，访问内存必须用 LDR/STR。函数调用用 BL（跳转并存返回地址到 LR），返回用 RET 或 MOV PC, LR。'
+          ],
+          code: `// ARM 64 位（AArch64）GNU 语法示例：求两数之和
+// 参数 x0、x1，返回值 x0
+    .text
+    .global add_two
+add_two:
+    add x0, x0, x1      // x0 = x0 + x1
+    ret                 // 返回，结果在 x0
+
+// 循环示例：计算 1..N 的和（N 在 x0）
+sum_n:
+    mov x2, #0          // 累加和
+loop:
+    cmp x0, #0
+    ble done
+    add x2, x2, x0
+    sub x0, x0, #1
+    b   loop
+done:
+    mov x0, x2
+    ret`,
+          codeCaption: 'AArch64 语法示例',
+          keyPoints: [
+            'ARM 是 RISC：三操作数指令，加载/存储分离（LDR/STR）。',
+            'R0–R15 中 SP=栈指针、LR=链接寄存器、PC=程序计数器。',
+            'BL 调用并存返回地址到 LR，RET 返回。'
+          ]
+        },
+        {
+          title: '第 14 章 · 调试与反汇编',
+          body: [
+            '写汇编离不开调试。GDB 是命令行调试器：break 设断点、run 运行、info registers 查看寄存器、x 检查内存、stepi 单步执行一条指令、continue 继续。',
+            '反汇编是把机器码还原成汇编，用于分析程序或逆向工程。objdump -d 可反汇编可执行文件，gdb 的 disassemble 命令也能查看当前函数的汇编。',
+            '读懂编译器生成的汇编是重要技能：写一个简单 C 函数，用 gcc -O2 -S 生成汇编，观察编译器如何优化。这是理解高级语言底层与性能的最佳途径。'
+          ],
+          codeCaption: '常用调试与反汇编命令',
+          code: `# 汇编与链接
+nasm -felf64 hello.asm -o hello.o
+ld hello.o -o hello
+
+# GDB 调试
+gdb ./hello
+(gdb) break _start        # 设断点
+(gdb) run                 # 运行
+(gdb) info registers      # 查看寄存器
+(gdb) x/8gx \\$rsp         # 查看栈顶 8 个四字
+(gdb) stepi               # 单步执行一条指令
+(gdb) continue            # 继续运行
+
+# 反汇编
+objdump -d hello | less
+# 查看 C 编译出的汇编
+gcc -O2 -S demo.c -o demo.s`,
+          keyPoints: [
+            'GDB：break/run/info registers/stepi/x 是核心调试命令。',
+            'objdump -d 与 gdb disassemble 用于反汇编。',
+            'gcc -O2 -S 观察编译器输出，是学习底层的好方法。'
+          ]
+        },
+        {
+          title: '第 15 章 · 综合实践与学习路线',
+          body: [
+            '至此你已掌握汇编的核心：数据表示、寄存器、寻址、算术逻辑、分支循环、栈与调用约定，并入门 ARM。建议通过小项目巩固：写一个打印 Fibonacci 数列的程序、实现 strlen/strcmp、用递归求阶乘。',
+            '进阶方向包括：SIMD 向量指令（SSE/AVX/NEON）做并行计算、系统调用与内核编程、ABI 与链接细节、编译器后端与代码生成、逆向工程与二进制安全。',
+            '记住：汇编是理解计算机的钥匙，而不是日常首选工具。把汇编与高级语言结合、在需要精确控制的场景使用它，才是正确的姿势。保持好奇，多读多写多调试，你就能真正看懂机器语言。'
+          ],
+          code: `; 综合练习：打印 Fibonacci 前 10 项（简化示意）
+section .data
+    buf times 32 db 0       ; 输出缓冲区
+
+section .text
+    global _start
+_start:
+    xor rax, rax            ; a = 0
+    mov rbx, 1              ; b = 1
+    mov rcx, 10             ; 循环 10 次
+fib_loop:
+    ; 这里可调用 print_number 输出 rax
+    ; 然后计算下一项
+    mov rdx, rax
+    add rdx, rbx            ; next = a + b
+    mov rax, rbx            ; a = b
+    mov rbx, rdx            ; b = next
+    dec rcx
+    jnz fib_loop
+
+    mov rax, 60
+    xor rdi, rdi
+    syscall`,
+          codeCaption: 'Fibonacci 数列的汇编框架',
+          keyPoints: [
+            '通过小项目巩固：Fibonacci、strlen、递归阶乘。',
+            '进阶：SIMD、内核、ABI、编译器后端、二进制安全。',
+            '汇编是理解计算机的钥匙，与高级语言结合使用。'
+          ]
+        }
+      ]
+    }
+  ]
 });
 
 /* --- languages/basic.js --- */
-/* BASIC · 语言档案 */
+/* BASIC · 语言档案（已校准）
+   依据：Wikipedia BASIC、百度百科
+   关键事实：John Kemeny 与 Thomas Kurtz 1964 年 5 月 1 日在 Dartmouth 学院推出，
+   基于 FORTRAN II 并受 ALGOL 60/JOSS 影响，配合分时系统 DTSS；
+   1975 年 Microsoft BASIC 随微机普及；1991 年 4 月 Visual Basic 1.0 发布。*/
 LANG_REGISTRY.push({
-  "id": "basic",
-  "name": "BASIC",
-  "zhName": "初学者通用符号指令码",
-  "born": 1964,
-  "creator": "Kemeny & Kurtz",
-  "color": "#e3b341",
-  "paradigm": "解释型 / 教学",
-  "tagline": "为初学者设计，让编程走进大众。",
-  "flagship": false,
-  "rings": [
+  id: 'basic',
+  name: 'BASIC',
+  zhName: '初学者通用符号指令码',
+  born: 1964,
+  creator: 'John Kemeny / Thomas Kurtz',
+  color: '#e3b341',
+  paradigm: '解释型 / 教学',
+  tagline: '为初学者设计，让编程走出实验室、走进千家万户。',
+  flagship: false,
+
+  rings: [
     {
-      "year": 1964,
-      "version": "BASIC",
-      "title": "人人可学",
-      "desc": "语法简单，配合分时系统，让编程走出实验室。"
+      year: 1964,
+      version: 'Dartmouth BASIC',
+      title: '人人可学',
+      desc: '1964 年 5 月 1 日 Kemeny 与 Kurtz 在 Dartmouth 学院推出 BASIC，基于 FORTRAN II，配合分时系统 DTSS，让非理科学生也能编程。'
     },
     {
-      "year": 1991,
-      "version": "Visual Basic",
-      "title": "可视化革命",
-      "desc": "微软将其变为事件驱动的可视化开发工具。"
+      year: 1975,
+      version: 'Microsoft BASIC',
+      title: '走进微机',
+      desc: '盖茨与艾伦为 Altair 8800 移植 BASIC，随后 Microsoft BASIC 成为众多家用电脑标配，掀起个人电脑编程热潮。'
+    },
+    {
+      year: 1985,
+      version: '结构化 BASIC',
+      title: '走向结构化',
+      desc: 'True BASIC、QuickBASIC 等遵循 ANSI BASIC 标准，引入结构化与模块化，摆脱早期行号与 GOTO 的混乱。'
+    },
+    {
+      year: 1991,
+      version: 'Visual Basic',
+      title: '可视化革命',
+      desc: '1991 年 4 月微软发布 Visual Basic 1.0，把 BASIC 与可视化窗体设计、事件驱动结合，成为最流行的快速开发工具之一。'
+    },
+    {
+      year: 2001,
+      version: 'VB.NET',
+      title: '融入 .NET',
+      desc: 'Visual Basic .NET 迁移到 .NET 平台，成为现代 CLI 语言，延续 BASIC 系语言的生命力。'
     }
   ],
-  "influencedBy": [
-    "fortran",
-    "cobol"
-  ],
-  "influences": [
-    "visual-basic",
-    "python"
-  ],
-  "tutorials": []
+
+  influencedBy: ['fortran', 'algol60'],
+  influences: ['visual-basic'],
+
+  tutorials: [
+    {
+      id: 'basic-zero',
+      title: 'BASIC 零基础完整教程',
+      desc: '从 PRINT 与第一行的"你好世界"开始，掌握变量、输入、条件、循环、数组、子程序，写一个属于自己的小游戏。',
+      level: '系统课程',
+      chapters: [
+        {
+          title: '第 1 章 · 认识 BASIC',
+          body: [
+            'BASIC（Beginner\'s All-purpose Symbolic Instruction Code，初学者通用符号指令码）由 John Kemeny 与 Thomas Kurtz 于 1964 年 5 月 1 日在 Dartmouth 学院推出。它的目标是让非科学专业的学生也能使用计算机。',
+            'BASIC 的语句大多是英语单词的缩写：PRINT（打印）、INPUT（输入）、IF...THEN（条件）、GOTO（跳转）、FOR...NEXT（循环）。标准 BASIC 最初只有 17 条语句，简单易学。',
+            'BASIC 深刻影响了个人电脑的历史：1975 年 Microsoft BASIC 随微机普及，1991 年 Visual Basic 掀起可视化编程革命。本教程用 FreeBASIC（fbc）作为教学工具，它免费、跨平台、兼容经典 QBASIC 语法。'
+          ],
+          keyPoints: [
+            '1964 年 Kemeny 与 Kurtz 在 Dartmouth 推出，为初学者设计。',
+            '语句用英语单词缩写，最初仅 17 条语句。',
+            '推动个人电脑普及，衍生 Visual Basic/VB.NET。'
+          ]
+        },
+        {
+          title: '第 2 章 · 环境与第一个程序',
+          body: [
+            '安装 FreeBASIC（freebasic.net），命令行编译器是 fbc。用 fbc hello.bas -o hello 编译，运行 ./hello。也可以用在线编译器或 QB64。',
+            '经典 BASIC 用行号标识每行，如 10 PRINT "Hello"。FreeBASIC 不需要行号，但为兼容经典写法也支持。PRINT 输出内容，字符串用双引号包裹。',
+            'FreeBASIC 默认是编译型，也可用 -i 进入交互模式。我们主要写 .bas 源文件。'
+          ],
+          code: `' hello.bas —— 第一个 BASIC 程序
+PRINT "Hello, LangRings!"
+PRINT "1 + 2 ="; 1 + 2
+PRINT "你好，世界！"
+
+' 编译：fbc hello.bas -o hello
+' 运行：./hello`,
+          codeCaption: '第一个 BASIC 程序',
+          keyPoints: [
+            '用 FreeBASIC（fbc）编译 .bas 源文件。',
+            'PRINT 输出，字符串用双引号。',
+            'BASIC 的单引号是注释符号，注释可用于解释代码。'
+          ]
+        },
+        {
+          title: '第 3 章 · 变量与类型',
+          body: [
+            'BASIC 的变量多为动态类型，用 LET 或直接赋值：LET x = 10 或 x = 10。变量名通常用字母开头。FreeBASIC 中可用 DIM 声明变量并指定类型。',
+            '常见类型：INTEGER（整数）、SINGLE/DOUBLE（浮点）、STRING（字符串）。字符串变量后可加 $，如 name$ = "Tom"（经典写法）。',
+            'BASIC 的分号与逗号影响 PRINT 的输出格式：分号紧凑连接，逗号按区域对齐。理解变量与输出格式是后续学习的基础。'
+          ],
+          code: `' 变量与类型
+DIM age AS INTEGER
+DIM score AS DOUBLE
+DIM name AS STRING
+
+age = 20
+score = 95.5
+name = "Alice"
+
+PRINT "姓名："; name
+PRINT "年龄："; age
+PRINT "分数："; score
+PRINT age, score, name   ' 逗号分区对齐`,
+          codeCaption: '变量声明、赋值与输出',
+          keyPoints: [
+            'LET 可省略，直接 x = 10 赋值。',
+            '类型：INTEGER/SINGLE/DOUBLE/STRING。',
+            'PRINT 中分号紧凑、逗号分区对齐。'
+          ]
+        },
+        {
+          title: '第 4 章 · 输入与运算',
+          body: [
+            'INPUT 从键盘读取数据：INPUT "请输入年龄："; age，会先显示提示再等待输入。经典 BASIC 中 INPUT 后跟变量列表。',
+            '算术运算符：+、-、*、/、^（乘方）、MOD（取模）。运算优先级与数学一致，括号可改变顺序。',
+            'BASIC 里 / 是浮点除法，\ 是整数除法（FreeBASIC），MOD 取余数。理解这些运算符能写各种计算程序。'
+          ],
+          code: `' 输入与运算
+DIM a AS INTEGER, b AS INTEGER
+INPUT "请输入两个整数：", a, b
+PRINT "和："; a + b
+PRINT "差："; a - b
+PRINT "积："; a * b
+PRINT "商："; a / b
+PRINT "整除："; a \ b
+PRINT "余数："; a MOD b
+PRINT "平方和："; a ^ 2 + b ^ 2`,
+          codeCaption: 'INPUT 与算术运算',
+          keyPoints: [
+            'INPUT 提示并读取输入，可一次读多个变量。',
+            '运算符：+ - * / ^ MOD，\ 为整数除法。',
+            '运算优先级遵循数学规则，可用括号。'
+          ]
+        },
+        {
+          title: '第 5 章 · 条件判断',
+          body: [
+            'BASIC 用 IF...THEN 做判断：IF x > 0 THEN PRINT "正数"。多行形式用 IF...THEN ... ELSE ... END IF。',
+            '关系运算符：=、<>（不等）、>、<、>=、<=。逻辑运算用 AND、OR、NOT。经典 BASIC 常用 IF...THEN 行号实现跳转。',
+            'SELECT CASE 是多分支结构（类似 switch），CASE 列出匹配值，CASE ELSE 是默认。它让多条件判断更清晰。'
+          ],
+          code: `' 条件判断
+DIM score AS INTEGER
+INPUT "请输入分数：", score
+
+IF score >= 90 THEN
+    PRINT "优秀"
+ELSEIF score >= 60 THEN
+    PRINT "及格"
+ELSE
+    PRINT "不及格"
+END IF
+
+SELECT CASE score \ 10
+    CASE 10, 9
+        PRINT "A 等级"
+    CASE 8, 7
+        PRINT "B 等级"
+    CASE ELSE
+        PRINT "C 等级"
+END SELECT`,
+          codeCaption: 'IF / ELSEIF / END IF 与 SELECT CASE',
+          keyPoints: [
+            'IF...THEN...ELSE...END IF，单行或多行形式。',
+            '关系：= <> > < >= <=；逻辑：AND/OR/NOT。',
+            'SELECT CASE 实现多分支，CASE ELSE 是默认。'
+          ]
+        },
+        {
+          title: '第 6 章 · 循环',
+          body: [
+            'FOR...NEXT 是计数循环：FOR i = 1 TO 10 ... NEXT i，可加 STEP 指定步长。循环变量自动递增，到终值后退出。',
+            'DO...LOOP 是条件循环：DO WHILE 条件 ... LOOP 或 DO ... LOOP UNTIL 条件。EXIT FOR/EXIT DO 可提前跳出循环。',
+            '早期 BASIC 用 GOTO + IF 实现循环，现代 BASIC 推荐结构化循环。掌握 FOR 与 DO 两类循环，就能写各种重复逻辑。'
+          ],
+          code: `' 循环
+DIM i AS INTEGER, sum AS INTEGER
+
+' FOR 循环：1 到 10 求和
+sum = 0
+FOR i = 1 TO 10
+    sum = sum + i
+NEXT i
+PRINT "1..10 和 ="; sum
+
+' 带步长
+FOR i = 1 TO 10 STEP 2
+    PRINT i; " ";
+NEXT i
+PRINT
+
+' DO WHILE 循环
+i = 1
+DO WHILE i <= 5
+    PRINT "i ="; i
+    i = i + 1
+LOOP`,
+          codeCaption: 'FOR...NEXT 与 DO...LOOP',
+          keyPoints: [
+            'FOR i = start TO end STEP n ... NEXT i。',
+            'DO WHILE/LOOP UNTIL 是条件循环。',
+            'EXIT FOR/EXIT DO 提前跳出。'
+          ]
+        },
+        {
+          title: '第 7 章 · 数组',
+          body: [
+            '数组用 DIM 声明：DIM a(1 TO 10) AS INTEGER 定义下标 1–10 的数组。经典 BASIC 默认下标从 0 开始，FreeBASIC 可指定范围。',
+            '多维数组：DIM m(1 TO 3, 1 TO 4)。数组元素用 a(i) 访问。配合 FOR 循环遍历数组，是处理批量数据的基本方式。',
+            'OPTION BASE 1 可把默认下界改为 1。数组适合存储成绩、列表等有序数据。'
+          ],
+          code: `' 数组
+OPTION BASE 1
+DIM scores(1 TO 5) AS INTEGER
+DIM i AS INTEGER, sum AS INTEGER, avg AS DOUBLE
+
+FOR i = 1 TO 5
+    PRINT "请输入第"; i; "个成绩：";
+    INPUT scores(i)
+    sum = sum + scores(i)
+NEXT i
+
+avg = sum / 5
+PRINT "总分："; sum
+PRINT "平均："; avg
+
+' 找出最高分
+DIM max AS INTEGER
+max = scores(1)
+FOR i = 2 TO 5
+    IF scores(i) > max THEN max = scores(i)
+NEXT i
+PRINT "最高分："; max`,
+          codeCaption: '数组的输入、遍历与求最值',
+          keyPoints: [
+            'DIM a(1 TO 10) 声明数组，可指定下界上界。',
+            'OPTION BASE 1 让默认下标从 1 开始。',
+            '数组配合 FOR 循环遍历，处理批量数据。'
+          ]
+        },
+        {
+          title: '第 8 章 · 字符串处理',
+          body: [
+            '字符串用双引号包裹，STRING 类型存储。常用函数：LEN（长度）、LEFT$（左取）、RIGHT$（右取）、MID$（中间取）、UCASE$（转大写）、LCASE$（转小写）。',
+            '字符串连接用 + 或 &。INSTR 查找子串位置。经典 BASIC 中函数名带 $ 表示返回字符串。',
+            '字符串处理常用于文本解析、用户输入校验、简单加密等。掌握这些函数能写出实用的文本程序。'
+          ],
+          code: `' 字符串处理
+DIM s AS STRING
+s = "Hello, LangRings!"
+
+PRINT "长度："; LEN(s)
+PRINT "左取："; LEFT$(s, 5)
+PRINT "右取："; RIGHT$(s, 8)
+PRINT "中间："; MID$(s, 8, 9)
+PRINT "大写："; UCASE$(s)
+PRINT "小写："; LCASE$(s)
+PRINT "查找 LangRings 位置："; INSTR(s, "LangRings")
+
+DIM t AS STRING
+t = LEFT$(s, 5) & " World"
+PRINT "连接："; t`,
+          codeCaption: '常用字符串函数',
+          keyPoints: [
+            'LEN/LEFT$/RIGHT$/MID$ 处理长度与截取。',
+            'UCASE$/LCASE$ 转换大小写，INSTR 查找子串。',
+            '& 或 + 连接字符串。'
+          ]
+        },
+        {
+          title: '第 9 章 · 子程序与函数',
+          body: [
+            'BASIC 用 GOSUB...RETURN 调用子程序（早期方式），现代 BASIC 用 SUB 与 FUNCTION。SUB 执行操作不返回值，FUNCTION 返回值。',
+            '定义函数：FUNCTION Add(a, b) ... Add = a + b ... END FUNCTION，通过函数名返回结果。调用时 Add(3, 4)。',
+            '参数传递实现代码复用与模块化。现代 BASIC 支持局部变量、递归与参数类型，比早期 GOSUB 强大得多。'
+          ],
+          code: `' 函数与子程序
+DECLARE FUNCTION Add AS INTEGER (a AS INTEGER, b AS INTEGER)
+DECLARE SUB Greet (name AS STRING)
+
+DIM r AS INTEGER
+r = Add(7, 8)
+PRINT "7 + 8 ="; r
+Greet("Alice")
+
+FUNCTION Add (a AS INTEGER, b AS INTEGER) AS INTEGER
+    Add = a + b
+END FUNCTION
+
+SUB Greet (name AS STRING)
+    PRINT "你好，"; name; "！"
+END SUB`,
+          codeCaption: 'FUNCTION 与 SUB',
+          keyPoints: [
+            '早期用 GOSUB/RETURN，现代用 SUB/FUNCTION。',
+            'FUNCTION 通过函数名返回值，SUB 不返回值。',
+            'DECLARE 声明过程，支持参数与模块化。'
+          ]
+        },
+        {
+          title: '第 10 章 · 文件读写',
+          body: [
+            'BASIC 的文件操作用 OPEN 打开：OPEN "data.txt" FOR OUTPUT AS #1 写文件，FOR INPUT AS #1 读文件。#1 是文件号。',
+            '写入用 PRINT #1, 内容，读取用 INPUT #1, 变量 或 LINE INPUT #1, 行变量。EOF(1) 判断是否到文件末尾，CLOSE #1 关闭文件。',
+            '文件操作让程序持久化数据。掌握 OPEN/PRINT#/INPUT#/CLOSE，就能写数据记录与读取程序。'
+          ],
+          code: `' 文件写入
+DIM i AS INTEGER
+OPEN "data.txt" FOR OUTPUT AS #1
+FOR i = 1 TO 5
+    PRINT #1, i, i * i
+NEXT i
+CLOSE #1
+
+' 文件读取
+DIM n AS INTEGER, sq AS INTEGER
+OPEN "data.txt" FOR INPUT AS #1
+DO WHILE NOT EOF(1)
+    INPUT #1, n, sq
+    PRINT n; " 的平方是 "; sq
+LOOP
+CLOSE #1`,
+          codeCaption: 'OPEN / PRINT # / INPUT # / CLOSE',
+          keyPoints: [
+            'OPEN 文件 FOR OUTPUT/INPUT AS #n。',
+            'PRINT #n 写入，INPUT #n 或 LINE INPUT #n 读取。',
+            'EOF(n) 判断文件结束，CLOSE #n 关闭。'
+          ]
+        },
+        {
+          title: '第 11 章 · 绘图入门',
+          body: [
+            'BASIC 早期就以绘图能力著称。FreeBASIC 提供 SCREEN 设置图形模式，PSET 画点，LINE 画线，CIRCLE 画圆，COLOR 设颜色。',
+            '图形模式下用坐标 (x, y) 定位，原点在左上角。用循环配合 LINE/CIRCLE 能画复杂图形。',
+            '绘图是 BASIC 吸引初学者的魅力所在——几行代码就能看到图形反馈，非常适合学习编程逻辑。'
+          ],
+          code: `' 绘图入门（FreeBASIC 图形模式）
+SCREEN 13                  ' 320x200, 256 色
+COLOR 15
+
+' 画一个矩形
+LINE (50, 50)-(270, 150), 4, B
+
+' 画彩色圆
+FOR i = 1 TO 10
+    CIRCLE (160, 100), i * 8, i + 1
+NEXT i
+
+' 画点
+PSET (160, 100), 15
+
+SLEEP                      ' 等待按键
+SYSTEM`,
+          codeCaption: 'SCREEN / LINE / CIRCLE / PSET',
+          keyPoints: [
+            'SCREEN 设置图形模式，COLOR 设颜色。',
+            'LINE 画线/矩形，CIRCLE 画圆，PSET 画点。',
+            '循环配合绘图语句能生成复杂图形。'
+          ]
+        },
+        {
+          title: '第 12 章 · 综合实例：猜数字游戏',
+          body: [
+            '把所学组合起来：写一个猜数字游戏。程序随机生成 1–100 的数，玩家反复猜，程序提示"太大/太小"，直到猜中。',
+            '这个游戏用到变量、输入、条件、循环与随机数（RND）。它涵盖了 BASIC 的核心语法，是经典的入门练习。',
+            '关键在于 DO...LOOP 反复读取输入、IF 判断大小、计数器统计次数。写完可以扩展：限制次数、记录最高分。'
+          ],
+          code: `' 猜数字游戏
+RANDOMIZE TIMER
+DIM secret AS INTEGER, guess AS INTEGER, tries AS INTEGER
+secret = INT(RND * 100) + 1
+tries = 0
+
+PRINT "猜一个数（1-100）："
+DO
+    INPUT guess
+    tries = tries + 1
+    IF guess < secret THEN
+        PRINT "太小了！"
+    ELSEIF guess > secret THEN
+        PRINT "太大了！"
+    ELSE
+        PRINT "猜中了！用了"; tries; "次"
+        EXIT DO
+    END IF
+LOOP`,
+          codeCaption: '猜数字游戏完整代码',
+          keyPoints: [
+            'RANDOMIZE TIMER + RND 生成随机数。',
+            'DO LOOP + IF 实现反复猜测与提示。',
+            'EXIT DO 在猜中时退出，计数器统计次数。'
+          ]
+        },
+        {
+          title: '第 13 章 · Visual Basic 与现代传承',
+          body: [
+            '1991 年 Visual Basic 把 BASIC 与可视化窗体、事件驱动结合：拖放控件、写事件处理代码，快速构建 Windows 应用。它是 RAD（快速应用开发）的代表。',
+            'VB6 曾是最流行的开发工具之一。2001 年 VB.NET 迁移到 .NET 平台，成为现代化的 CLI 语言，至今仍在维护。',
+            'BASIC 的精神——易学易用、快速上手——影响了众多语言。从 GW-BASIC、QBASIC 到 Visual Basic、VB.NET，BASIC 家族陪伴了几代程序员的成长。'
+          ],
+          codeCaption: 'BASIC 家族谱系',
+          code: `BASIC 家族主要分支：
+- Dartmouth BASIC (1964)  —— 始祖
+- Microsoft BASIC (1975)  —— 微机时代
+- GW-BASIC / QBASIC       —— DOS 时代
+- QuickBASIC / True BASIC —— 结构化
+- Visual Basic (1991)     —— 可视化革命
+- VB.NET (2001)           —— .NET 时代
+- FreeBASIC / QB64        —— 现代开源实现`,
+          keyPoints: [
+            'Visual Basic 1991 结合可视化与事件驱动，开创 RAD。',
+            'VB.NET 迁移到 .NET 平台，延续生命力。',
+            'BASIC 家族：Dartmouth → MS-BASIC → VB → VB.NET。'
+          ]
+        },
+        {
+          title: '第 14 章 · 学习路线与总结',
+          body: [
+            '至此你已掌握 BASIC 的核心：变量与类型、输入输出、条件循环、数组、字符串、子程序、文件与绘图。这些概念是几乎所有编程语言的通用基础。',
+            'BASIC 是绝佳的编程入门语言——它的简单让你专注于逻辑本身，而非语法细节。学好 BASIC 后，转向 Python、C 等语言会很顺畅。',
+            '继续练习：写通讯录、计算器、文本冒险游戏，巩固所学。BASIC 六十年的历史证明：简单、易用、让更多人能编程，本身就是伟大的设计目标。'
+          ],
+          codeCaption: '练习建议与进阶方向',
+          code: `推荐练习项目：
+1. 通讯录（数组 + 文件）
+2. 计算器（输入 + 条件 + 函数）
+3. 文本冒险游戏（字符串 + 分支）
+4. 简易绘图程序（循环 + 图形语句）
+
+进阶方向：
+- 从 BASIC 过渡到 Python / C
+- 了解 Visual Basic .NET
+- 尝试 FreeBASIC 的高级特性`,
+          keyPoints: [
+            'BASIC 是绝佳入门语言，概念通用、易迁移。',
+            '练习：通讯录、计算器、冒险游戏、绘图。',
+            '进阶：Python/C、VB.NET、FreeBASIC 高级特性。'
+          ]
+        }
+      ]
+    }
+  ]
 });
 
 /* --- languages/c.js --- */
@@ -561,38 +1506,488 @@ LANG_REGISTRY.push({
 });
 
 /* --- languages/cobol.js --- */
-/* COBOL · 语言档案 */
+/* COBOL · 语言档案（已校准）
+   依据：Wikipedia COBOL 时间线、IBM 文档、百度百科
+   关键事实：1959 年 5 月五角大楼会议成立 CODASYL 短期委员会；1960 年 4 月发布 COBOL-60；
+   源自 Grace Hopper 的 FLOW-MATIC；1968 年首个 ANSI 标准；1985 重大修订；
+   2002 引入面向对象；最新标准 COBOL-2023（ISO/IEC 1989:2023）。*/
 LANG_REGISTRY.push({
-  "id": "cobol",
-  "name": "COBOL",
-  "zhName": "通用商业语言",
-  "born": 1959,
-  "creator": "Short Range Committee",
-  "color": "#3fb950",
-  "paradigm": "过程式 / 商业",
-  "tagline": "为商业数据处理而生，至今仍在金融系统服役。",
-  "flagship": false,
-  "rings": [
+  id: 'cobol',
+  name: 'COBOL',
+  zhName: '通用商业语言',
+  born: 1959,
+  creator: 'CODASYL 短期委员会',
+  color: '#3fb950',
+  paradigm: '过程式 / 商业数据处理',
+  tagline: '为商业数据处理而生，语法接近英语，至今仍在金融系统服役。',
+  flagship: false,
+
+  rings: [
     {
-      "year": 1959,
-      "version": "COBOL-60",
-      "title": "商业数据标准",
-      "desc": "面向商业数据处理，语法接近自然英语。"
+      year: 1959,
+      version: 'CODASYL',
+      title: '商业语言立项',
+      desc: '美国国防部召集会议成立 CODASYL 短期委员会， Jean Sammet 等人参考 Grace Hopper 的 FLOW-MATIC 设计出面向商业的通用语言。'
     },
     {
-      "year": 2002,
-      "version": "COBOL 2002",
-      "title": "面向对象",
-      "desc": "加入面向对象与 XML 支持。"
+      year: 1960,
+      version: 'COBOL-60',
+      title: '语法接近英语',
+      desc: '1960 年 4 月发布首个 COBOL 文本，采用 300 多个英语单词作保留字，语法接近自然英语，便于非数学背景的人阅读。'
+    },
+    {
+      year: 1968,
+      version: 'COBOL-68',
+      title: '第一个 ANSI 标准',
+      desc: 'ANSI 批准 X3.23-1968，COBOL 成为最早标准化的语言之一，模块化的功能级别提升了可移植性。'
+    },
+    {
+      year: 1985,
+      version: 'COBOL-85',
+      title: '重大修订',
+      desc: '融入结构化编程特性（如 END-IF、EVALUATE），修复早期版本缺陷，成为至今大量存量系统的基础。'
+    },
+    {
+      year: 2002,
+      version: 'COBOL 2002',
+      title: '面向对象',
+      desc: '引入面向对象、XML 支持与 Unicode，试图让语言适配现代开发，但采用有限。'
+    },
+    {
+      year: 2023,
+      version: 'COBOL 2023',
+      title: '最新标准',
+      desc: 'ISO/IEC 1989:2023 发布，增强与现代系统的互操作性，延续这门语言在金融、保险核心系统的生命力。'
     }
   ],
-  "influencedBy": [
-    "fortran"
-  ],
-  "influences": [
-    "basic"
-  ],
-  "tutorials": []
+
+  influencedBy: ['flowmatic', 'fortran'],
+  influences: ['basic'],
+
+  tutorials: [
+    {
+      id: 'cobol-zero',
+      title: 'COBOL 零基础完整教程',
+      desc: '从四部结构讲起，掌握数据描述、记录与文件、算术与流程控制，理解这门仍支撑全球金融系统的英语式语言。',
+      level: '系统课程',
+      chapters: [
+        {
+          title: '第 1 章 · 认识 COBOL',
+          body: [
+            'COBOL（Common Business-Oriented Language，通用商业语言）诞生于 1959–1960 年，是面向商业数据处理的高级语言。它的设计目标是用接近英语的语法描述数据与处理过程，让业务人员也能读懂程序。',
+            'COBOL 擅长"数据繁多、运算简单"的场景：统计报表、财务会计、工资单、保险、银行业务。它采用 300 多个英语保留字，有极强的文件处理与十进制运算能力。',
+            '虽然诞生已六十余年，COBOL 至今仍在大量银行与政府核心系统服役。2002 版加入面向对象，2023 年发布最新标准。本教程用免费的 GnuCOBOL（cobc）编译运行示例。'
+          ],
+          keyPoints: [
+            '1959–1960 年由 CODASYL 制定，语法接近英语。',
+            '专为商业数据处理设计，文件与十进制运算能力强。',
+            '至今在金融/保险核心系统服役，最新标准 COBOL 2023。'
+          ]
+        },
+        {
+          title: '第 2 章 · 环境与四部结构',
+          body: [
+            '安装 GnuCOBOL（cobc）。 Ubuntu 上可用 sudo apt install gnucobol。用 cobc --version 验证。COBOL 源文件常用 .cob 或 .cbl 扩展名。',
+            'COBOL 程序有严格的四部（DIVISION）结构：IDENTIFICATION DIVISION（标识部，给程序命名）、ENVIRONMENT DIVISION（环境部，描述软硬件环境）、DATA DIVISION（数据部，定义数据）、PROCEDURE DIVISION（过程部，写处理逻辑）。',
+            '每部下面有节（SECTION）与段（PARAGRAPH）。层次结构用层号（01、05、77 等）表示数据层级。COBOL 代码 traditionally 写在固定列位置，但 GnuCOBOL 也支持自由格式。'
+          ],
+          code: `       IDENTIFICATION DIVISION.
+       PROGRAM-ID. HELLO.
+       PROCEDURE DIVISION.
+           DISPLAY "Hello, LangRings!"
+           STOP RUN.
+
+       编译：cobc -x hello.cob -o hello
+       运行：./hello`,
+          codeCaption: '最小 COBOL 程序：四部结构的简化版',
+          keyPoints: [
+            '用 GnuCOBOL（cobc）编译 .cob 源文件。',
+            '四部：IDENTIFICATION / ENVIRONMENT / DATA / PROCEDURE。',
+            'PROGRAM-ID 给程序命名，DISPLAY 输出，STOP RUN 结束。'
+          ]
+        },
+        {
+          title: '第 3 章 · 标识部与数据部基础',
+          body: [
+            'IDENTIFICATION DIVISION 必须包含 PROGRAM-ID 段，给程序命名。还可写 AUTHOR、DATE-WRITTEN 等说明性段落（现代多为可选）。',
+            'DATA DIVISION 定义所有数据。FILE SECTION 描述文件记录，WORKING-STORAGE SECTION 描述内存工作变量。层号 01 是记录的根，77 是独立数据项。',
+            '数据项的 PIC（PICTURE）子句定义类型与格式：PIC 9(3) 是 3 位数字，PIC X(20) 是 20 个字符，PIC 9(3)V99 是带两位小数的定点数。VALUE 子句给初值。'
+          ],
+          code: `       IDENTIFICATION DIVISION.
+       PROGRAM-ID. DATADEMO.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  WS-NAME     PIC X(20) VALUE "LangRings".
+       01  WS-COUNT    PIC 9(3)  VALUE ZERO.
+       01  WS-PRICE    PIC 9(3)V99 VALUE 12.50.
+       PROCEDURE DIVISION.
+           DISPLAY "Name: " WS-NAME
+           DISPLAY "Count: " WS-COUNT
+           DISPLAY "Price: " WS-PRICE
+           STOP RUN.`,
+          codeCaption: '数据定义：PIC 与 VALUE',
+          keyPoints: [
+            'PROGRAM-ID 是标识部必需段。',
+            'DATA DIVISION 用层号 01/77 定义数据项。',
+            'PIC 定义类型：9=数字，X=字符，V=隐含小数点。'
+          ]
+        },
+        {
+          title: '第 4 章 · 算术运算',
+          body: [
+            'COBOL 的算术动词有 ADD、SUBTRACT、MULTIPLY、DIVIDE 和 COMPUTE。前四个是动词式语法，COMPUTE 用数学表达式更直观。',
+            'ADD A TO B 表示 B = B + A；ADD A B GIVING C 表示 C = A + B。COMPUTE C = A + B * 2 用熟悉的表达式形式。ROUNDED 控制舍入，ON SIZE ERROR 处理溢出。',
+            'COBOL 的定点十进制运算精确（不像二进制浮点），这是它在金融领域受信赖的重要原因。理解 PIC 的小数位与 COMPUTE 的舍入规则，是写好商业计算的关键。'
+          ],
+          code: `       IDENTIFICATION DIVISION.
+       PROGRAM-ID. ARITH.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  A PIC 9(3) VALUE 10.
+       01  B PIC 9(3) VALUE 3.
+       01  C PIC 9(4).
+       01  D PIC 9(3)V99.
+       PROCEDURE DIVISION.
+           COMPUTE C = A + B * 2
+           DISPLAY "C = " C
+           COMPUTE D = A / B
+           DISPLAY "D = " D
+           ADD A TO B
+           DISPLAY "B = " B
+           SUBTRACT 2 FROM B
+           DISPLAY "B = " B
+           STOP RUN.`,
+          codeCaption: 'COMPUTE / ADD / SUBTRACT',
+          keyPoints: [
+            '算术动词：ADD/SUBTRACT/MULTIPLY/DIVIDE/COMPUTE。',
+            'COMPUTE 用数学表达式；GIVING 指定结果存放处。',
+            '定点十进制运算精确，适合金融计算。'
+          ]
+        },
+        {
+          title: '第 5 章 · 条件与分支',
+          body: [
+            'COBOL 用 IF ... THEN ... ELSE ... END-IF 做条件判断。关系符号有 =、>、<，也可用 IS GREATER THAN 等英语写法。逻辑运算用 AND、OR、NOT。',
+            'IF 可以嵌套，必须用 END-IF 明确结束（COBOL-85 引入，避免悬垂问题）。权限分级、条件处理都靠 IF 实现。',
+            'EVALUATE 是多分支语句（类似其他语言的 switch），可对多个条件组合判断，WHEN 列出匹配情况，WHEN OTHER 是默认分支。它比嵌套 IF 更清晰。'
+          ],
+          code: `       IDENTIFICATION DIVISION.
+       PROGRAM-ID. BRANCH.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  SCORE PIC 9(3) VALUE 85.
+       PROCEDURE DIVISION.
+           IF SCORE >= 90 THEN
+               DISPLAY "优秀"
+           ELSE
+               IF SCORE >= 60 THEN
+                   DISPLAY "及格"
+               ELSE
+                   DISPLAY "不及格"
+               END-IF
+           END-IF
+
+           EVALUATE TRUE
+               WHEN SCORE >= 90  DISPLAY "等级 A"
+               WHEN SCORE >= 60  DISPLAY "等级 B"
+               WHEN OTHER        DISPLAY "等级 C"
+           END-EVALUATE
+           STOP RUN.`,
+          codeCaption: 'IF / END-IF 与 EVALUATE',
+          keyPoints: [
+            'IF ... THEN ... ELSE ... END-IF，END-IF 明确结束。',
+            'EVALUATE 实现多分支，WHEN OTHER 是默认情况。',
+            '关系可用符号或英语，逻辑用 AND/OR/NOT。'
+          ]
+        },
+        {
+          title: '第 6 章 · 循环与 PERFORM',
+          body: [
+            'COBOL 的循环主要通过 PERFORM 实现。PERFORM 段落名 执行某个段落；PERFORM ... UNTIL 条件 反复执行直到条件成立；PERFORM VARYING 变量 FROM 初值 BY 步长 UNTIL 条件 是计数循环。',
+            'PERFORM 还可指定次数：PERFORM para-name TIMES。段落是 PROCEDURE DIVISION 里带标签的代码块。',
+            '理解 PERFORM 是掌握 COBOL 流程的关键——它既是"调用子程序"，又是"循环"，取决于是否有 UNTIL/VARYING/TIMES 子句。'
+          ],
+          code: `       IDENTIFICATION DIVISION.
+       PROGRAM-ID. LOOP.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  I PIC 9(3).
+       01  SUM PIC 9(5) VALUE ZERO.
+       PROCEDURE DIVISION.
+           PERFORM VARYING I FROM 1 BY 1 UNTIL I > 10
+               COMPUTE SUM = SUM + I
+           END-PERFORM
+           DISPLAY "1..10 和 = " SUM
+
+           MOVE 3 TO I
+           PERFORM UNTIL I <= 0
+               DISPLAY "倒计时: " I
+               SUBTRACT 1 FROM I
+           END-PERFORM
+           STOP RUN.`,
+          codeCaption: 'PERFORM VARYING 与 PERFORM UNTIL',
+          keyPoints: [
+            'PERFORM 既可调用段落，也可实现循环。',
+            'PERFORM VARYING ... UNTIL 是计数循环。',
+            'UNTIL 在每次执行前判断条件，END-PERFORM 结束。'
+          ]
+        },
+        {
+          title: '第 7 章 · 字符串处理',
+          body: [
+            'COBOL 有丰富的字符串动词：MOVE 赋值、STRING 拼接、UNSTRING 拆分、INSPECT 检查/替换、REFERENCE MODIFICATION 取子串。',
+            '字符串用 PIC X(n) 定义，定长且右补空格。FUNCTION LENGTH 取长度，FUNCTION TRIM 去空格。STRING ... DELIMITED BY SIZE 拼接字符串。',
+            '商业数据大量是文本（姓名、地址、编号），字符串处理是 COBOL 的日常工作。INSPECT 可统计字符出现次数或替换字符，非常实用。'
+          ],
+          code: `       IDENTIFICATION DIVISION.
+       PROGRAM-ID. STRDEMO.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  FIRST   PIC X(10) VALUE "Hello".
+       01  SECOND  PIC X(10) VALUE "World".
+       01  RESULT  PIC X(25).
+       01  CNT     PIC 9(3).
+       PROCEDURE DIVISION.
+           STRING FIRST DELIMITED BY "  "
+                  " " DELIMITED BY SIZE
+                  SECOND DELIMITED BY "  "
+                  INTO RESULT
+           DISPLAY "拼接: " RESULT
+
+           MOVE "banana" TO RESULT
+           INSPECT RESULT TALLYING CNT FOR ALL "a"
+           DISPLAY "a 的个数: " CNT
+
+           DISPLAY "首字符: " RESULT(1:1)
+           STOP RUN.`,
+          codeCaption: 'STRING / INSPECT / 子串',
+          keyPoints: [
+            'STRING 拼接、UNSTRING 拆分、INSPECT 检查替换。',
+            'PIC X(n) 定长字符串，右补空格。',
+            'RESULT(1:1) 是引用修改，取子串（起始位:长度）。'
+          ]
+        },
+        {
+          title: '第 8 章 · 表（数组）与下标',
+          body: [
+            'COBOL 的"表"（table）就是数组，用 OCCURS 子句定义：01 TABLE PIC 9(3) OCCURS 10 TIMES. 定义 10 个元素。用下标 TABLE(1)、TABLE(I) 访问。',
+            '多维表用多个 OCCURS，或用下标 (I, J)。表常用于查找、汇总、排序等业务数据处理。',
+            'SEARCH 动词可在表中查找元素，配合 INDEXED BY 定义索引，SET 设置索引值。理解 OCCURS 与下标，是处理批量数据的关键。'
+          ],
+          code: `       IDENTIFICATION DIVISION.
+       PROGRAM-ID. TABLEDEMO.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  SCORES.
+           05  SCORE PIC 9(3) OCCURS 5 TIMES.
+       01  I PIC 9(2).
+       01  SUM PIC 9(4) VALUE ZERO.
+       PROCEDURE DIVISION.
+           MOVE 80 TO SCORE(1)
+           MOVE 90 TO SCORE(2)
+           MOVE 75 TO SCORE(3)
+           MOVE 88 TO SCORE(4)
+           MOVE 92 TO SCORE(5)
+
+           PERFORM VARYING I FROM 1 BY 1 UNTIL I > 5
+               COMPUTE SUM = SUM + SCORE(I)
+           END-PERFORM
+           DISPLAY "总分: " SUM
+           DISPLAY "平均: " FUNCTION ROUNDED(SUM / 5)
+           STOP RUN.`,
+          codeCaption: 'OCCURS 定义表与下标访问',
+          keyPoints: [
+            'OCCURS n TIMES 定义数组（表），下标从 1 开始。',
+            'SCORE(I) 访问元素，可多维 OCCURS。',
+            'SEARCH + INDEXED BY 用于表查找。'
+          ]
+        },
+        {
+          title: '第 9 章 · 记录与结构化数据',
+          body: [
+            'COBOL 用层号定义层次化的记录。01 是记录根，05、10 等是下级字段，数字越大层级越深。这种结构非常适合描述业务记录（如员工档案：姓名、部门、薪资）。',
+            '组项（group item）是包含下级项的字段，可整体 MOVE；基本项（elementary item）有 PIC，是最底层数据。REDEFINES 让同一内存用不同结构解释，常用于节省内存。',
+            '层次化数据描述是 COBOL 的精髓——它让复杂业务数据结构清晰可读，这也是 COBOL 擅长处理商业数据的原因之一。'
+          ],
+          code: `       IDENTIFICATION DIVISION.
+       PROGRAM-ID. RECORDDEMO.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  EMPLOYEE.
+           05  EMP-NAME.
+               10  FIRST-NAME  PIC X(10) VALUE "Alice".
+               10  LAST-NAME   PIC X(10) VALUE "Smith".
+           05  EMP-DEPT       PIC X(15) VALUE "Engineering".
+           05  EMP-SALARY     PIC 9(5)V99 VALUE 8500.00.
+       PROCEDURE DIVISION.
+           DISPLAY "姓名: " FIRST-NAME " " LAST-NAME
+           DISPLAY "部门: " EMP-DEPT
+           DISPLAY "薪资: " EMP-SALARY
+           DISPLAY "整条记录: " EMPLOYEE
+           STOP RUN.`,
+          codeCaption: '层次化记录与组项',
+          keyPoints: [
+            '层号 01/05/10 定义数据层次，数字越大层级越深。',
+            '组项可整体 MOVE，基本项有 PIC。',
+            'REDEFINES 让同一内存有多种结构解释。'
+          ]
+        },
+        {
+          title: '第 10 章 · 文件读写（核心）',
+          body: [
+            'COBOL 的文件处理能力的它立足商业领域的根本。ENVIRONMENT DIVISION 的 INPUT-OUTPUT SECTION 用 SELECT ... ASSIGN TO 把逻辑文件名映射到实际文件。',
+            'DATA DIVISION 的 FILE SECTION 用 FD（File Description）描述文件，01 记录描述其结构。OPEN INPUT/OUTPUT 打开文件，READ 读取，WRITE 写入，CLOSE 关闭。',
+            'MOVE 数据到记录区后 WRITE，读文件时 AT END 处理文件结束。顺序文件是最常用形式，COBOL 也支持索引与相对文件。'
+          ],
+          code: `       IDENTIFICATION DIVISION.
+       PROGRAM-ID. FILEDEMO.
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT OUTFILE ASSIGN TO "data.txt"
+               ORGANIZATION IS LINE SEQUENTIAL.
+       DATA DIVISION.
+       FILE SECTION.
+       FD  OUTFILE.
+       01  OUT-REC PIC X(30).
+       WORKING-STORAGE SECTION.
+       01  I PIC 9(2).
+       PROCEDURE DIVISION.
+           OPEN OUTPUT OUTFILE
+           PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3
+               MOVE I TO OUT-REC
+               WRITE OUT-REC
+           END-PERFORM
+           CLOSE OUTFILE
+           DISPLAY "文件写入完成"
+           STOP RUN.`,
+          codeCaption: 'SELECT / FD / OPEN / WRITE / CLOSE',
+          keyPoints: [
+            'SELECT ... ASSIGN TO 映射逻辑文件到实际文件。',
+            'FD 描述文件，01 描述记录结构。',
+            'OPEN/READ/WRITE/CLOSE 完成文件生命周期。'
+          ]
+        },
+        {
+          title: '第 11 章 · 子程序与模块化',
+          body: [
+            'COBOL 用 CALL 调用独立编译的子程序。子程序是另一个 PROGRAM-ID，通过 USING 传递参数（BY REFERENCE 传引用，BY VALUE 传值）。LINKAGE SECTION 描述传入的参数。',
+            'CALL "SUBPROG" USING ARG1 ARG2 调用子程序；子程序用 PROCEDURE DIVISION USING ... 接收。GOBACK 返回调用者。',
+            '嵌套程序（CONTAINS）把子程序写在主程序内部。模块化让大型商业系统可分工开发、复用代码，是 COBOL 工程化的重要手段。'
+          ],
+          code: `       IDENTIFICATION DIVISION.
+       PROGRAM-ID. MAINPROG.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  NUM1 PIC 9(3) VALUE 7.
+       01  NUM2 PIC 9(3) VALUE 8.
+       01  RES  PIC 9(4).
+       PROCEDURE DIVISION.
+           CALL "ADDER" USING NUM1 NUM2 RES
+           DISPLAY "结果: " RES
+           STOP RUN.
+
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. ADDER.
+       DATA DIVISION.
+       LINKAGE SECTION.
+       01  A PIC 9(3).
+       01  B PIC 9(3).
+       01  C PIC 9(4).
+       PROCEDURE DIVISION USING A B C.
+           COMPUTE C = A + B
+           GOBACK.`,
+          codeCaption: 'CALL ... USING 与 LINKAGE SECTION',
+          keyPoints: [
+            'CALL 调用子程序，USING 传参（默认传引用）。',
+            'LINKAGE SECTION 描述传入参数。',
+            'PROCEDURE DIVISION USING 接收参数，GOBACK 返回。'
+          ]
+        },
+        {
+          title: '第 12 章 · 报表与打印',
+          body: [
+            'COBOL 为报表生成提供了强大支持。REPORT SECTION 与 RD（Report Description）描述报表格式，GENERATE 生成报表行，报表writer 自动处理分页、标题、小计。',
+            '传统上 COBOL 大量用于打印工资单、账单、统计报表。报表栏目用 COLUMN NUMBER、PIC、LINE NUMBER 定义，自动对齐。',
+            '虽然现代系统多用 Web 展示，但理解 COBOL 报表能力有助于维护存量系统。简单的报表也可直接用 DISPLAY 配合 PIC 格式实现。'
+          ],
+          code: `       IDENTIFICATION DIVISION.
+       PROGRAM-ID. REPORTDEMO.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  HDR PIC X(30) VALUE
+           "===== 销售报表 =====".
+       01  LINE-1.
+           05  NAME-F  PIC X(10) VALUE "产品".
+           05  FILLER  PIC X(3)  VALUE "  |".
+           05  QTY-F   PIC 9(5)  VALUE 120.
+       PROCEDURE DIVISION.
+           DISPLAY HDR
+           DISPLAY LINE-1
+           DISPLAY "------------------------------"
+           STOP RUN.`,
+          codeCaption: '用 PIC 排版简单报表',
+          keyPoints: [
+            'REPORT SECTION/RD 提供专业报表生成能力。',
+            'GENERATE 触发生成报表行，自动分页与小计。',
+            '简单报表可用 DISPLAY + PIC 格式对齐。'
+          ]
+        },
+        {
+          title: '第 13 章 · 调试与最佳实践',
+          body: [
+            '调试 COBOL：用 DISPLAY 输出中间值，编译时加 -g 配合 gdb，或用 -ftrace 跟踪。GnuCOBOL 的 -Wall 开启警告，帮助发现未初始化数据等问题。',
+            '最佳实践：变量命名有层次（如 WS- 前缀表示工作区），每个 IF/ PERFORM 用明确的 END-IF/END-PERFORM，PIC 定义精确的小数位，文件操作检查状态。',
+            'COBOL 代码冗长但可读性强。清晰的命名、规范的缩进、明确的结束标记，是维护大型存量系统的关键素养。'
+          ],
+          codeCaption: '编译与调试命令',
+          code: `# 编译（开启警告与调试）
+cobc -x -g -Wall -ftrace program.cob -o program
+
+# 运行
+./program
+
+# 常见注意点：
+# - 变量先 MOVE 初值再使用
+# - IF/PERFORM/EVALUATE 显式写 END-xxx
+# - PIC 小数位要匹配业务精度
+# - 文件 READ 后检查 AT END / FILE STATUS`,
+          keyPoints: [
+            'cobc -g -Wall -ftrace 辅助调试与警告。',
+            '显式 END-IF/END-PERFORM，变量先初始化。',
+            'PIC 精度匹配业务，文件操作检查状态。'
+          ]
+        },
+        {
+          title: '第 14 章 · 现代 COBOL 与学习路线',
+          body: [
+            '现代 COBOL（2002/2014/2023）加入面向对象、XML、Unicode、动态容量表等特性，努力与当代系统集成。GnuCOBOL 让你在 Linux 上免费体验，还有商用编译器 Micro Focus 等。',
+            'COBOL 仍支撑全球大量金融、保险、政府核心系统，维护 These 系统需要大量 COBOL 人才，市场价值不低。理解 COBOL 也是理解现代金融基础设施的窗口。',
+            '学习路线：掌握四部结构与 PIC → 熟练 PERFORM 与文件操作 → 了解表与子程序 → 接触 OO COBOL 与现代化工具。坚持动手写示例，你会发现这门"古老"语言逻辑清晰、严谨可靠。'
+          ],
+          codeCaption: '生态、就业与进阶',
+          code: `# 安装 GnuCOBOL
+sudo apt install gnucobol        # Debian/Ubuntu
+
+# 更多资源：
+# - GnuCOBOL 官方文档
+# - IBM COBOL 企业编译器文档
+# - Micro Focus COBOL 现代化方案
+#
+# 进阶主题：
+# - OO COBOL（2002+）
+# - 索引文件 vs 顺序文件
+# - 与 C/数据库集成
+# - 大型机 z/OS 环境`,
+          keyPoints: [
+            'COBOL 2023 是最新标准，GnuCOBOL 可免费实践。',
+            '金融/政府核心系统仍大量使用 COBOL，人才需求稳定。',
+            '进阶：OO COBOL、索引文件、数据库集成。'
+          ]
+        }
+      ]
+    }
+  ]
 });
 
 /* --- languages/cpp.js --- */
@@ -1265,46 +2660,562 @@ LANG_REGISTRY.push({
 });
 
 /* --- languages/fortran.js --- */
-/* Fortran · 语言档案 */
+/* Fortran · 语言档案（已校准）
+   依据：Wikipedia Fortran 时间线、科普中国、ANSI/ISO 标准记录
+   关键事实：John Backus 1957 年在 IBM 推出 FORTRAN I；
+   FORTRAN 66（ANSI X3.9-1966）是首个标准；
+   FORTRAN 77 原计划 1977，实际 1978 年 4 月由 ANSI 正式公布（X3.9-1978）；
+   Fortran 90(1991)、95(1997)、2003(ISO 2004)、2008(2010)、2018、2023。*/
 LANG_REGISTRY.push({
-  "id": "fortran",
-  "name": "Fortran",
-  "zhName": "公式翻译语言",
-  "born": 1957,
-  "creator": "John Backus",
-  "color": "#7c5cff",
-  "paradigm": "过程式 / 科学计算",
-  "tagline": "第一个被广泛使用的高级语言，为科学计算而生。",
-  "flagship": false,
-  "rings": [
+  id: 'fortran',
+  name: 'Fortran',
+  zhName: '公式翻译语言',
+  born: 1957,
+  creator: 'John Backus / IBM',
+  color: '#7c5cff',
+  paradigm: '过程式 / 科学计算',
+  tagline: '第一个被广泛使用的高级语言，为科学计算而生，至今仍是超算基石。',
+  flagship: false,
+
+  rings: [
     {
-      "year": 1957,
-      "version": "FORTRAN I",
-      "title": "公式直接翻译",
-      "desc": "让数学公式可以直接写成代码，由编译器翻译为机器指令。"
+      year: 1957,
+      version: 'FORTRAN I',
+      title: '公式直接翻译',
+      desc: 'John Backus 团队在 IBM 推出 FORTRAN I，让数学公式可直接写成代码，由编译器翻译为机器指令，被认为是第一个成功商用高级语言。'
     },
     {
-      "year": 1977,
-      "version": "FORTRAN 77",
-      "title": "结构化扩展",
-      "desc": "成为数十年来科学计算事实上的标准。"
+      year: 1966,
+      version: 'FORTRAN 66',
+      title: '第一个标准',
+      desc: 'ANSI 公布 X3.9-1966（FORTRAN 66），成为世界上最早标准化的编程语言之一，初步解决可移植性问题。'
     },
     {
-      "year": 2003,
-      "version": "Fortran 2003",
-      "title": "面向对象支持",
-      "desc": "引入面向对象、泛型等现代特性。"
+      year: 1978,
+      version: 'FORTRAN 77',
+      title: '结构化扩展',
+      desc: '原计划 1977 年发布，实际于 1978 年 4 月由 ANSI 正式公布。加入字符处理与结构化控制，成为数十年科学计算的事实标准。'
+    },
+    {
+      year: 1991,
+      version: 'Fortran 90',
+      title: '现代化转型',
+      desc: '引入数组整体运算、模块、派生类型、动态数组与自由源代码格式，让传统 Fortran 焕发现代气息。'
+    },
+    {
+      year: 2004,
+      version: 'Fortran 2003',
+      title: '面向对象支持',
+      desc: 'ISO/IEC 1539-1:2004 发布，引入面向对象、泛型、可分配多态与 C 互操作，大幅增强现代工程能力。'
+    },
+    {
+      year: 2018,
+      version: 'Fortran 2018',
+      title: '并行与互操作',
+      desc: '强化 coarray 并行编程、与 C 的互操作，继续巩固其在高性能计算（HPC）领域的地位。'
+    },
+    {
+      year: 2023,
+      version: 'Fortran 2023',
+      title: '持续演进',
+      desc: 'ISO/IEC 1539-1:2023 发布，加入简化语法、增强的数组与并行特性，是最新版本标准。'
     }
   ],
-  "influencedBy": [
-    "assembly"
-  ],
-  "influences": [
-    "basic",
-    "c",
-    "cobol"
-  ],
-  "tutorials": []
+
+  influencedBy: ['assembly'],
+  influences: ['basic', 'c', 'cobol'],
+
+  tutorials: [
+    {
+      id: 'fortran-zero',
+      title: 'Fortran 零基础完整教程',
+      desc: '从第一行代码到数组、子程序、模块与科学计算实践，用现代 Fortran（90/2003）掌握这门超算常青语言。',
+      level: '系统课程',
+      chapters: [
+        {
+          title: '第 1 章 · 认识 Fortran',
+          body: [
+            'Fortran（FORmula TRANslation，公式翻译）由 John Backus 于 1957 年在 IBM 推出，是第一个被广泛使用的高级编程语言。它的诞生目标是让科学家用接近数学公式的方式写程序，而不必面对晦涩的机器码。',
+            'Fortran 在科学计算、气象、航空航天、物理模拟、数值线性代数领域统治至今。顶级超级计算机的性能测试（如 LINPACK 基准）程序大量用 Fortran 编写，数组运算与编译器优化是它的强项。',
+            '版本演进：FORTRAN 66（首个标准）、FORTRAN 77（1978）、Fortran 90（现代化）、95、2003（面向对象）、2008、2018、2023。本教程采用现代自由格式（.f90），而非早期的固定格式打孔卡写法。'
+          ],
+          keyPoints: [
+            '1957 年 John Backus 在 IBM 推出，是最早成功的高级语言。',
+            '长期主导科学计算与高性能计算（HPC）。',
+            '现代 Fortran（90/2003+）支持数组运算、模块与面向对象。'
+          ]
+        },
+        {
+          title: '第 2 章 · 环境与第一个程序',
+          body: [
+            '安装 gfortran（GCC 的 Fortran 编译器），它免费且跨平台。用 gfortran --version 验证。编辑器推荐 VS Code 配合 Fortran 插件。',
+            '现代 Fortran 使用自由源代码格式，源文件通常以 .f90 为扩展名。program 开始、end program 结束，print 语句输出。注释用感叹号 !。',
+            '编译并运行：gfortran hello.f90 -o hello，然后 ./hello。Fortran 大小写不敏感，变量名 Hello 与 hello 是同一个。'
+          ],
+          code: `! hello.f90 —— 第一个 Fortran 程序
+program hello
+    implicit none
+    print *, "Hello, LangRings!"
+    print *, "1 + 2 =", 1 + 2
+end program hello
+
+! 编译：gfortran hello.f90 -o hello
+! 运行：./hello`,
+          codeCaption: '第一个 Fortran 程序',
+          keyPoints: [
+            '用 gfortran 编译 .f90 自由格式源文件。',
+            'program/end program 定义主程序，print * 输出。',
+            '! 是注释，Fortran 大小写不敏感。'
+          ]
+        },
+        {
+          title: '第 3 章 · 变量与基本类型',
+          body: [
+            'Fortran 是强类型静态语言。基本类型：integer（整数）、real（实数）、complex（复数）、logical（逻辑）、character（字符）。声明写在程序开头、可执行语句之前。',
+            'implicit none 强制所有变量必须先声明——这是现代 Fortran 的最佳实践，能捕获拼写错误。没有它，以 i–n 开头的变量会被隐式当作整数，隐患很大。',
+            '用 :: 声明时可带初始化，如 integer :: count = 0。参数用 parameter 定义常量。字符长度用 len，如 character(len=20) :: name。'
+          ],
+          code: `program types
+    implicit none
+    integer :: n = 42
+    real :: pi = 3.14159
+    complex :: z = (1.0, 2.0)
+    logical :: ok = .true.
+    character(len=12) :: msg = "Fortran rules"
+    integer, parameter :: MAX = 100
+
+    print *, "n =", n
+    print *, "pi =", pi
+    print *, "z =", z
+    print *, "ok =", ok
+    print *, "msg =", msg
+    print *, "MAX =", MAX
+end program types`,
+          codeCaption: '基本数据类型与声明',
+          keyPoints: [
+            '五种基本类型：integer/real/complex/logical/character。',
+            'implicit none 强制显式声明，是现代 Fortran 必写。',
+            'parameter 定义常量，character(len=n) 定义定长字符串。'
+          ]
+        },
+        {
+          title: '第 4 章 · 运算符与表达式',
+          body: [
+            '算术运算符：+、-、*、/、**（乘方），优先级 ** 最高。注意 Fortran 中 ** 结合性是从右到左，2**3**2 = 2**(3**2) = 512。',
+            '关系运算符有两种写法：现代写法 ==、/=、<、<=、>、>=，以及老式写法 .eq.、.ne.、.lt.、.le.、.gt.、.ge.。逻辑运算符：.and.、.or.、.not.、.eqv.、.neqv.。',
+            '混合类型运算会按规则转换，但要注意整数除法：7/2 = 3（截断），要得到 3.5 需写成 7.0/2.0。这是初学者最常踩的坑。'
+          ],
+          code: `program ops
+    implicit none
+    print *, "2**10 =", 2**10
+    print *, "2**3**2 =", 2**3**2      ! 512，右结合
+    print *, "7/2 =", 7/2              ! 整数除法：3
+    print *, "7.0/2.0 =", 7.0/2.0      ! 实数除法：3.5
+    print *, "5 > 3 =", 5 > 3
+    print *, ".true. .and. .false. =", .true. .and. .false.
+end program ops`,
+          codeCaption: '运算符与表达式',
+          keyPoints: [
+            '** 是乘方且右结合；整数除法会截断。',
+            '关系/逻辑运算符有符号与点号两种写法。',
+            '想要实数结果，操作数至少要有一个写成实数。'
+          ]
+        },
+        {
+          title: '第 5 章 · 输入与输出',
+          body: [
+            'print *, 是最简单的输出（列表导向输出），write(*,*) 更通用。read(*,*) 从键盘读取输入。星号 * 表示默认格式。',
+            '格式化输出用 write 加格式串，如 write(*,"(F8.2)") x 表示用 8 位宽度、2 位小数的实数格式输出。格式控制能精确对齐表格数据。',
+            'do 循环配合 write 可以打印整齐的表格。格式描述符：I（整数）、F（实数定点）、E（科学计数）、A（字符）、X（空格）。'
+          ],
+          code: `program io
+    implicit none
+    integer :: age
+    real :: score
+    print *, "请输入年龄和分数："
+    read *, age, score
+    print *, "你输入的是：", age, score
+
+    ! 格式化输出
+    write(*,"(A, I3)") "年龄:", age
+    write(*,"(A, F6.2)") "分数:", score
+    write(*,"(F8.3, 2X, E12.4)") 3.14159, 12345.0
+end program io`,
+          codeCaption: '输入输出与格式化',
+          keyPoints: [
+            'print */write(*,*) 列表导向输出，read(*,*) 读取输入。',
+            '格式描述符 I/F/E/A/X 控制精确排版。',
+            'F8.2 表示宽度 8、小数 2 位的实数格式。'
+          ]
+        },
+        {
+          title: '第 6 章 · 选择结构',
+          body: [
+            'if 语句支持单行与块两种形式。块形式：if (条件) then ... else if (条件) then ... else ... end if。逻辑值 .true. 时执行对应分支。',
+            'select case 适合多分支选择：select case (变量)，各 case 列出取值或范围，case default 处理其余。它比长串 else if 更清晰。',
+            'Fortran 的条件是表达式而非 goto 组合，配合块结构可读性好。注意 then 前不要漏写，end if 要配对。'
+          ],
+          code: `program choice
+    implicit none
+    integer :: score
+    print *, "输入分数："
+    read *, score
+
+    if (score >= 90) then
+        print *, "优秀"
+    else if (score >= 60) then
+        print *, "及格"
+    else
+        print *, "不及格"
+    end if
+
+    select case (score / 10)
+    case (10, 9)
+        print *, "A 等级"
+    case (8, 7)
+        print *, "B 等级"
+    case (6)
+        print *, "C 等级"
+    case default
+        print *, "D 等级"
+    end select
+end program choice`,
+          codeCaption: 'if 与 select case',
+          keyPoints: [
+            '块 if 以 end if 结束，else if 实现多分支。',
+            'select case 适合离散值/范围的多路选择。',
+            'case default 处理未匹配的情况。'
+          ]
+        },
+        {
+          title: '第 7 章 · 循环结构',
+          body: [
+            'Fortran 有三种循环：do 计数循环、do while 条件循环、以及无限 do 配合 exit。计数循环 do i = 开始, 结束, 步长，end do 结束；步长省略默认为 1。',
+            'do while (条件) 在条件为真时反复执行。循环内可用 exit 跳出、cycle 跳过本次，类似其他语言的 break 与 continue。',
+            '带标签的 do 可以控制嵌套循环的退出。理解循环变量的作用域与循环后的值（循环结束通常是终值+步长）对数值算法很重要。'
+          ],
+          code: `program loops
+    implicit none
+    integer :: i, s = 0
+
+    ! 计数循环：1 到 10 求和
+    do i = 1, 10
+        s = s + i
+    end do
+    print *, "1..10 和 =", s          ! 55
+
+    ! 带步长：1,3,5,7,9
+    do i = 1, 10, 2
+        print *, i
+    end do
+
+    ! do while
+    i = 1
+    do while (i <= 5)
+        print *, "i =", i
+        i = i + 1
+    end do
+
+    ! exit 与 cycle
+    do i = 1, 10
+        if (mod(i,2) == 0) cycle      ! 跳过偶数
+        if (i > 7) exit               ! 提前退出
+        print *, "奇数:", i
+    end do
+end program loops`,
+          codeCaption: 'do / do while / exit / cycle',
+          keyPoints: [
+            'do i = start, end, step 是计数循环，end do 结束。',
+            'do while 在条件为真时循环；exit 跳出，cycle 跳过本次。',
+            '步长默认为 1，mod 可取余。'
+          ]
+        },
+        {
+          title: '第 8 章 · 数组（Fortran 的强项）',
+          body: [
+            '数组是 Fortran 的核心优势。声明：integer :: a(10) 表示 10 个元素的数组，下标默认从 1 开始（不像 C 从 0 开始）。可自定义下界：integer :: b(0:9)。',
+            'Fortran 支持数组整体运算（这是它领先时代的能力）：a = b + c 直接对整段数组逐元素相加，无需手写循环。切片 a(1:5) 取子数组，a(::2) 隔一个取一个。',
+            '多维数组 integer :: m(3,4) 按列优先存储（与 C 的行优先相反）。注意 Fortran 列优先：内存中第一维变化最快，处理大型矩阵时要考虑缓存局部性。'
+          ],
+          code: `program arrays
+    implicit none
+    integer :: a(5) = [1, 2, 3, 4, 5]
+    integer :: b(5), c(5)
+    integer :: m(2,3)
+    integer :: i, j
+
+    b = [10, 20, 30, 40, 50]
+    c = a + b                    ! 数组整体相加
+    print *, "c =", c            ! 11 22 33 44 55
+
+    print *, "a(2:4) =", a(2:4)   ! 切片：2 3 4
+    print *, "a(::2) =", a(::2)   ! 步长切片：1 3 5
+
+    ! 二维数组（列优先）
+    do j = 1, 3
+        do i = 1, 2
+            m(i,j) = i*10 + j
+        end do
+    end do
+    print *, "m =", m
+
+    print *, "sum =", sum(a), " max =", maxval(a)
+end program arrays`,
+          codeCaption: '数组整体运算与切片',
+          keyPoints: [
+            '下标默认从 1 开始，可自定义下界 a(0:9)。',
+            '数组整体运算 a=b+c 与切片 a(1:5)、a(::2) 是 Fortran 特色。',
+            '多维数组列优先存储；sum/maxval 等内置函数直接作用于数组。'
+          ]
+        },
+        {
+          title: '第 9 章 · 子程序与函数',
+          body: [
+            'Fortran 用 subroutine（子程序）和 function（函数）封装过程。函数通过函数名返回结果，子程序通过参数返回结果。参数在括号内声明，用 intent(in)/intent(out)/intent(inout) 标明意图。',
+            '现代 Fortran 把过程放进 module（模块）里，调用方用 use 引入，编译器可做接口检查，避免参数不匹配的错误。这是强烈推荐的做法。',
+            'intent 属性能让编译器帮你发现错误：intent(in) 的参数不可修改。函数结果类型用 real :: f 或在函数体内声明，递归函数加 recursive 关键字。'
+          ],
+          code: `module mathmod
+    implicit none
+contains
+    function square(x) result(y)
+        real, intent(in) :: x
+        real :: y
+        y = x * x
+    end function square
+
+    subroutine factorial(n, result)
+        integer, intent(in) :: n
+        integer, intent(out) :: result
+        integer :: i
+        result = 1
+        do i = 2, n
+            result = result * i
+        end do
+    end subroutine factorial
+end module mathmod
+
+program procs
+    use mathmod
+    implicit none
+    integer :: f
+    print *, "square(4) =", square(4.0)
+    call factorial(5, f)
+    print *, "5! =", f
+end program procs`,
+          codeCaption: '模块中的函数与子程序',
+          keyPoints: [
+            'function 用函数名返回，subroutine 用参数返回，call 调用子程序。',
+            'intent(in/out/inout) 声明参数意图，便于编译检查。',
+            '过程放进 module，用 use 引入以获得接口检查。'
+          ]
+        },
+        {
+          title: '第 10 章 · 派生类型与模块',
+          body: [
+            '派生类型（type）类似 C 的结构体，用 type :: 名字 ... end type 定义，用 % 访问成员。它让 Fortran 能组织复杂数据。',
+            '模块（module）不仅放过程，也能放类型、常量与变量，实现数据封装与复用。public/private 控制可见性，实现信息隐藏。',
+            '用 type 定义向量、复数、粒子等数据结构，配合类型绑定过程（Fortran 2003 的面向对象特性）可写出模块化、可扩展的科学程序。'
+          ],
+          code: `module geom
+    implicit none
+    type :: Point
+        real :: x = 0.0
+        real :: y = 0.0
+    end type Point
+contains
+    function distance(a, b) result(d)
+        type(Point), intent(in) :: a, b
+        real :: d
+        d = sqrt((a%x - b%x)**2 + (a%y - b%y)**2)
+    end function distance
+end module geom
+
+program derived
+    use geom
+    implicit none
+    type(Point) :: p1, p2
+    p1 = Point(0.0, 0.0)
+    p2%x = 3.0
+    p2%y = 4.0
+    print *, "距离 =", distance(p1, p2)   ! 5.0
+end program derived`,
+          codeCaption: '派生类型 Point 与模块',
+          keyPoints: [
+            'type 定义派生类型，% 访问成员，类似结构体。',
+            'module 封装类型与过程，public/private 控制可见性。',
+            'Fortran 2003 起支持类型绑定过程（面向对象）。'
+          ]
+        },
+        {
+          title: '第 11 章 · 字符串与字符处理',
+          body: [
+            'character(len=n) 定义定长字符串，长度固定，不足补空格。可用 character(:), allocatable 定义可分配长度字符串（Fortran 2003），自动适应长度。',
+            '字符串操作包括：连接 //、取子串 s(2:5)、比较、以及内置函数 len/trim/adjustl/index。trim 去掉尾部空格，常与 // 搭配。',
+            '从文件读取文本、解析数据行是 Fortran 常见任务。理解定长与可变长字符串、trim 去空格，是正确处理文本的关键。'
+          ],
+          code: `program strings
+    implicit none
+    character(len=12) :: a = "Hello"
+    character(len=12) :: b = "World"
+    character(:), allocatable :: c
+
+    print *, "[" // a // "]"            ! 定长，尾部有空格
+    print *, "[" // trim(a) // "]"       ! 去尾部空格
+
+    c = trim(a) // ", " // trim(b)       ! 自动分配长度
+    print *, c
+
+    print *, "子串:", a(1:5)
+    print *, "长度:", len(trim(c))
+    print *, "World 位置:", index(c, "World")
+end program strings`,
+          codeCaption: '字符串连接、截取与处理',
+          keyPoints: [
+            '定长字符串尾部补空格，trim 可去除。',
+            '// 连接字符串，s(2:5) 取子串。',
+            'character(:), allocatable 是可变长字符串（2003+）。'
+          ]
+        },
+        {
+          title: '第 12 章 · 文件读写',
+          body: [
+            'Fortran 的文件操作用 open/read/write/close。open 指定 unit（文件号）、file（文件名）、status、action。unit 通常用 10、20 等，或用 newunit 自动分配。',
+            '读写用 read(unit,*) 与 write(unit,*)，列表导向或格式化。逐行读取直到文件结束需要 iostat 或 end 标签处理 EOF。',
+            '科学计算常把结果写入数据文件供绘图。掌握格式化写入（如 "(F10.4, 2X, F10.4)"）能输出规整的数据表。'
+          ],
+          code: `program files
+    implicit none
+    integer :: u, i, ios
+    real :: x, y
+
+    open(newunit=u, file="data.txt", status="replace", action="write")
+    do i = 1, 10
+        x = real(i)
+        y = x*x
+        write(u,"(F8.2, 2X, F10.2)") x, y
+    end do
+    close(u)
+
+    ! 读回并打印
+    open(newunit=u, file="data.txt", status="old", action="read")
+    do
+        read(u, *, iostat=ios) x, y
+        if (ios /= 0) exit
+        print *, x, y
+    end do
+    close(u)
+end program files`,
+          codeCaption: '文件写入与读取',
+          keyPoints: [
+            'open/read/write/close 完成文件操作，newunit 自动分配文件号。',
+            'iostat 检测文件结束与错误，ios/=0 表示结束或异常。',
+            '格式化写入可输出整齐的数据表。'
+          ]
+        },
+        {
+          title: '第 13 章 · 指针与动态内存',
+          body: [
+            'Fortran 的指针用 pointer 属性与 => 赋值（关联），target 标记可被指向的对象。associated 判断是否已关联。与 C 指针不同，Fortran 指针是更强的描述符，含边界与类型信息。',
+            '更常用的动态内存方式是可分配数组：integer, allocatable :: a(:)，用 allocate(a(n)) 分配、deallocate(a) 释放。它比裸指针安全，是现代 Fortran 的推荐做法。',
+            '可分配数组能自动管理内存、随用随分配，适合尺寸运行时才确定的科学计算数组。allocated 可检查是否已分配。'
+          ],
+          code: `program memory
+    implicit none
+    integer, allocatable :: a(:)
+    integer, pointer :: p(:)
+    integer, target :: t(5) = [1,2,3,4,5]
+    integer :: n, i
+
+    print *, "输入数组长度："
+    read *, n
+    allocate(a(n))
+    do i = 1, n
+        a(i) = i*i
+    end do
+    print *, "a =", a
+    print *, "已分配:", allocated(a)
+    deallocate(a)
+
+    p => t                      ! 指针关联到 target
+    print *, "p(3) =", p(3)
+    print *, "已关联:", associated(p)
+end program memory`,
+          codeCaption: '可分配数组与指针',
+          keyPoints: [
+            'allocatable + allocate/deallocate 是推荐的动态内存方式。',
+            'pointer 用 => 关联到 target 对象，associated 检测关联。',
+            '可分配数组安全且携带边界信息，优于裸指针。'
+          ]
+        },
+        {
+          title: '第 14 章 · 科学计算实战',
+          body: [
+            '把所学组合起来：用高斯消元法解线性方程组，或计算定积分。Fortran 的数组整体运算与内置函数让数值算法写得简洁高效。',
+            '数值计算要注意精度：real 通常是单精度，real(8)/double precision 是双精度。矩阵运算、迭代求解、收敛判据都是常见主题。',
+            'LINPACK 等基准测试彰显 Fortran 在 HPC 的地位。编译器优化（如 -O3）配合数组运算，能发挥接近手写汇编的性能。'
+          ],
+          code: `program integrate
+    implicit none
+    integer, parameter :: n = 100000
+    real(8) :: h, x, s, a, b
+    integer :: i
+
+    a = 0.0d0
+    b = 1.0d0
+    h = (b - a) / n
+    s = 0.0d0
+
+    ! 梯形法积分 sin(x) 从 0 到 1
+    do i = 0, n
+        x = a + i*h
+        if (i == 0 .or. i == n) then
+            s = s + 0.5d0*sin(x)
+        else
+            s = s + sin(x)
+        end if
+    end do
+    s = s * h
+    print *, "积分近似值 =", s       ! 约 0.4597
+end program integrate`,
+          codeCaption: '梯形法数值积分',
+          keyPoints: [
+            'real(8)/double precision 提供双精度，d0 表示双精度字面量。',
+            '数组运算 + 编译器 -O3 优化让 Fortran 在 HPC 中高效。',
+            '数值算法需关注精度、收敛与误差。'
+          ]
+        },
+        {
+          title: '第 15 章 · 与 C 互操作及学习路线',
+          body: [
+            'Fortran 2003 引入与 C 的互操作（iso_c_binding 模块），可安全调用 C 函数、共享数据类型，让 Fortran 数值核心与 C/C++ 系统代码结合。',
+            '常用库：BLAS/LAPACK（线性代数）、FFTW（傅里叶变换）、MPI（并行）。这些久经考验的库让 Fortran 在现代 HPC 中依然强大。',
+            '学习路线：掌握数组与模块 → 熟悉数值算法 → 了解并行（coarray/MPI）→ 阅读经典数值库。Fortran 六十余年积累的生态，值得深入。'
+          ],
+          codeCaption: '生态与进阶方向',
+          code: `! 使用 iso_c_binding 与 C 互操作（示意）
+program c_interop
+    use iso_c_binding
+    implicit none
+    interface
+        function c_sqrt(x) bind(C, name="sqrt") result(r)
+            import :: c_double
+            real(c_double), value :: x
+            real(c_double) :: r
+        end function c_sqrt
+    end interface
+
+    print *, "sqrt(2) =", c_sqrt(2.0_c_double)
+end program c_interop`,
+          keyPoints: [
+            'iso_c_binding 实现 Fortran 与 C 的安全互操作。',
+            'BLAS/LAPACK、FFTW、MPI 是 HPC 核心库。',
+            '进阶：数值算法 → 并行编程 → 阅读经典数值库。'
+          ]
+        }
+      ]
+    }
+  ]
 });
 
 /* --- languages/go.js --- */
@@ -2327,45 +4238,500 @@ LANG_REGISTRY.push({
 });
 
 /* --- languages/lisp.js --- */
-/* Lisp · 语言档案 */
+/* Lisp · 语言档案（已校准）
+   依据：Wikipedia Lisp、中文维基
+   关键事实：John McCarthy 1958 提出 Lisp，1960 年 4 月 1 日在 CACM 发表设计论文；
+   1975 年 Sussman 与 Steele 开发 Scheme（首个词法作用域 + 尾调用优化的方言）；
+   1980–1990 年代统一为 Common Lisp，1994 年 ANSI 发布 X3.226-1994 标准。*/
 LANG_REGISTRY.push({
-  "id": "lisp",
-  "name": "Lisp",
-  "zhName": "列表处理语言",
-  "born": 1958,
-  "creator": "John McCarthy",
-  "color": "#ff6b9d",
-  "paradigm": "函数式",
-  "tagline": "函数式编程的活化石，代码即数据。",
-  "flagship": false,
-  "rings": [
+  id: 'lisp',
+  name: 'Lisp',
+  zhName: '列表处理语言',
+  born: 1958,
+  creator: 'John McCarthy',
+  color: '#ff6b9d',
+  paradigm: '函数式 / 符号计算',
+  tagline: '函数式编程的活化石，代码即数据，括号里的宇宙。',
+  flagship: false,
+
+  rings: [
     {
-      "year": 1958,
-      "version": "Lisp 1",
-      "title": "递归与列表",
-      "desc": "引入递归、动态数据结构和垃圾回收的雏形。"
+      year: 1958,
+      version: 'Lisp 1',
+      title: '递归与列表',
+      desc: 'John McCarthy 在 MIT 提出 Lisp，以列表为核心数据结构，引入递归、动态数据结构与垃圾回收雏形。'
     },
     {
-      "year": 1975,
-      "version": "Scheme",
-      "title": "极简方言",
-      "desc": "以最小的语言核心著称，影响后续函数式语言。"
+      year: 1960,
+      version: 'CACM 论文',
+      title: '图灵完备的形式化',
+      desc: 'McCarthy 发表《Recursive Functions of Symbolic Expressions...》，证明用几个简单算子和匿名函数即可构造图灵完备语言。'
     },
     {
-      "year": "1990s",
-      "version": "Common Lisp",
-      "title": "标准化尝试",
-      "desc": "整合众多方言，成为通用 Lisp 的事实标准。"
+      year: 1975,
+      version: 'Scheme',
+      title: '极简方言',
+      desc: 'Sussman 与 Steele 开发 Scheme，首个采用词法作用域与尾调用优化的 Lisp 方言，深刻影响后续函数式语言。'
+    },
+    {
+      year: 1994,
+      version: 'Common Lisp',
+      title: 'ANSI 标准化',
+      desc: '整合 ZetaLisp、NIL 等众多方言，ANSI 发布 X3.226-1994 标准，成为通用 Lisp 的事实标准。'
+    },
+    {
+      year: 2007,
+      version: 'Clojure',
+      title: '现代复兴',
+      desc: 'Clojure 运行在 JVM 上，强调并发与不可变数据，让 Lisp 思想在大数据与后端领域焕发新生。'
     }
   ],
-  "influencedBy": [],
-  "influences": [
-    "scheme",
-    "clojure",
-    "python",
-    "javascript"
-  ],
-  "tutorials": []
+
+  influencedBy: [],
+  influences: ['scheme', 'clojure', 'python', 'javascript', 'haskell'],
+
+  tutorials: [
+    {
+      id: 'lisp-zero',
+      title: 'Lisp 零基础完整教程',
+      desc: '从 S 表达式和列表出发，掌握函数式编程、递归、高阶函数、宏与"代码即数据"，用 Racket 方言动手实践。',
+      level: '系统课程',
+      chapters: [
+        {
+          title: '第 1 章 · 认识 Lisp',
+          body: [
+            'Lisp（List Processing）由 John McCarthy 于 1958 年在 MIT 提出，是历史第二悠久、至今仍广泛使用的高级语言（仅次于 Fortran）。它的名字来自"列表处理"——列表既是主要数据结构，也是代码的表示形式。',
+            'Lisp 开创业界众多概念：树结构、自动垃圾回收、动态类型、条件表达式、高阶函数、递归、REPL（读取-求值-打印循环）以及自举编译器。它长期是人工智能研究的主流语言。',
+            'Lisp 的标志是满屏括号。所有代码都是 S 表达式（s-expression），形如 (函数 参数1 参数2)。本教程用 Racket（Scheme 家族的现代实现）作为教学方言，可直接运行示例。'
+          ],
+          keyPoints: [
+            '1958 年 John McCarthy 提出，历史第二悠久的高级语言。',
+            '开创 GC、动态类型、高阶函数、REPL 等众多概念。',
+            '代码与数据都用 S 表达式表示，本教程用 Racket 方言。'
+          ]
+        },
+        {
+          title: '第 2 章 · 环境与 REPL',
+          body: [
+            '安装 Racket（racket-lang.org），它自带解释器 racket 与交互式 REPL racket -i。REPL 是最快的学习工具：输入表达式，立即看到结果。',
+            'Racket 程序文件以 #lang racket 开头声明语言。用 racket file.rkt 运行文件。DrRacket 是配套的图形化 IDE，适合初学者。',
+            '在 REPL 里输入 (+ 1 2) 会立即得到 3。这种即时反馈是 Lisp 文化的重要部分——边写边试，快速迭代。'
+          ],
+          code: `#lang racket
+
+;; file.rkt —— 第一个 Racket 程序
+(displayln "Hello, LangRings!")
+(+ 1 2 3)                 ; => 6
+(* 2 (+ 3 4))             ; => 14
+
+;; REPL 交互示例：
+;; > (+ 10 20)
+;; 30
+;; > (list 1 2 3)
+;; '(1 2 3)`,
+          codeCaption: '第一个 Racket 程序与 REPL',
+          keyPoints: [
+            'Racket 文件以 #lang racket 开头，用 racket 命令运行。',
+            'REPL 提供即时反馈，是学习 Lisp 的利器。',
+            '表达式写在括号里，前缀表示法：(操作符 参数...)。'
+          ]
+        },
+        {
+          title: '第 3 章 · S 表达式与基本运算',
+          body: [
+            'Lisp 的一切都是 S 表达式：原子（数字、符号、字符串）和列表（括号包裹的表达式序列）。列表形如 (a b c)，空列表 () 也叫 nil。',
+            '求值规则：对列表求值时，第一个元素被当作操作符，其余是参数。(+ 1 2) 中 + 是函数，1 和 2 是参数。嵌套列表先求值内层：(1 + (2 * 3)) 写作 (* (+ 1 2) 3) 之类。',
+            "前缀表示法看似别扭，实则统一且强大：函数可接受任意数量参数，如 (+ 1 2 3 4)。单引号阻止求值，写作 '(1 2 3)，表示数据列表本身。"
+          ],
+          code: `#lang racket
+(+ 1 2 3 4)               ; => 10，可变参数
+(- 10 3)                  ; => 7
+(/ 10 2)                  ; => 5
+(= 1 1)                   ; => #t（真）
+(< 1 2 3)                 ; => #t（链式比较）
+
+;; 引号：把列表当作数据，不求值
+'(1 2 3)                  ; => '(1 2 3)
+'(a b c)                  ; => '(a b c) 符号列表
+
+;; 引用 vs 求值
+(quote (+ 1 2))           ; => '(+ 1 2) 数据
+`,
+          codeCaption: 'S 表达式、前缀运算与引号',
+          keyPoints: [
+            'S 表达式 = 原子或列表；列表首元素作操作符。',
+            '前缀表示法支持可变参数，如 (+ 1 2 3 4)。',
+            "' 或 quote 阻止求值，把代码当作数据。"
+          ]
+        },
+        {
+          title: '第 4 章 · 变量、define 与函数',
+          body: [
+            'define 用于绑定变量与定义函数。(define x 10) 绑定变量； (define (square x) (* x x)) 定义函数，等价于 (define square (lambda (x) (* x x)))。',
+            '函数调用就是 S 表达式：(square 5) 返回 25。Lisp 的函数是一等公民——可作为参数传递、作为返回值、存入数据结构。',
+            'lambda 创建匿名函数：(lambda (x) (+ x 1))。let 创建局部变量绑定：(let ([x 1] [y 2]) (+ x y))。理解 define/lambda/let 是掌握 Lisp 的基础。'
+          ],
+          code: `#lang racket
+(define pi 3.14159)
+
+(define (area r)
+  (* pi r r))
+
+(define (square x) (* x x))
+(square 5)                ; => 25
+(area 2)                  ; => 12.566...
+
+;; 匿名函数
+((lambda (x) (+ x 1)) 10) ; => 11
+
+;; 局部变量
+(let ([x 2] [y 3])
+  (+ (square x) (square y)))  ; => 13
+
+;; 递归函数：阶乘
+(define (fact n)
+  (if (= n 0) 1 (* n (fact (- n 1)))))
+(fact 5)                  ; => 120`,
+          codeCaption: 'define、lambda、let 与递归',
+          keyPoints: [
+            'define 定义变量与函数；(define (f x) ...) 是语法糖。',
+            'lambda 创建匿名函数，函数是一等公民。',
+            'let 绑定局部变量，递归是 Lisp 的核心控制手段。'
+          ]
+        },
+        {
+          title: '第 5 章 · 列表操作',
+          body: [
+            '列表（list）是 Lisp 的核心数据结构。常用操作：cons（在头部添加元素）、car（取第一个元素）、cdr（取剩余部分）、list（构造列表）、append（拼接）、length（长度）、reverse（反转）。',
+            '列表由"对"（cons cell）组成，每个含有 car 与 cdr。\'(1 2 3) 等价于 (cons 1 (cons 2 (cons 3 \'())))。理解 cons 结构是掌握列表的关键。',
+            '访问嵌套元素用组合函数：cadr = car(cdr(x))，即第二个元素；caddr 是第三个。列表索引访问较慢（链表结构），但头部操作极快。'
+          ],
+          code: `#lang racket
+(define lst '(1 2 3 4 5))
+(car lst)                 ; => 1
+(cdr lst)                 ; => '(2 3 4 5)
+(cons 0 lst)              ; => '(0 1 2 3 4 5)
+(list 1 2 3)              ; => '(1 2 3)
+(append '(1 2) '(3 4))    ; => '(1 2 3 4)
+(length lst)              ; => 5
+(reverse lst)             ; => '(5 4 3 2 1)
+(cadr lst)                ; => 2（第二个）
+(caddr lst)               ; => 3（第三个）
+
+;; 构造与解构
+(cons 'a '())             ; => '(a)
+(null? '())               ; => #t`,
+          codeCaption: 'cons / car / cdr 与列表操作',
+          keyPoints: [
+            'cons 在头部加元素，car 取首元素，cdr 取剩余列表。',
+            '列表由 cons 单元组成，以空列表 () 结尾。',
+            'cadr/caddr 是 car∘cdr 的组合，取第 2/3 个元素。'
+          ]
+        },
+        {
+          title: '第 6 章 · 条件与递归',
+          body: [
+            'Lisp 的条件表达式：if（二分支）、cond（多分支）、when/unless。if 形如 (if 条件 真分支 假分支)，cond 形如 (cond [条件 结果] ... [else 结果])。',
+            '递归是 Lisp 处理列表与树的核心范式。写递归的套路：先处理空列表（基线条件），再用 car/cdr 分解问题、递归处理剩余部分、合并结果。',
+            '尾递归是关键优化：若递归调用是函数最后一个动作，编译器可复用栈帧，避免栈溢出。Scheme/Racket 保证尾调用优化，因此循环常用尾递归表达。'
+          ],
+          code: `#lang racket
+;; cond 多分支
+(define (sign x)
+  (cond [(> x 0) 'positive]
+        [(< x 0) 'negative]
+        [else 'zero]))
+(sign 5)                  ; => 'positive
+
+;; 递归求和
+(define (sum lst)
+  (if (null? lst) 0
+      (+ (car lst) (sum (cdr lst)))))
+(sum '(1 2 3 4 5))        ; => 15
+
+;; 尾递归求和（带累加器）
+(define (sum-tail lst acc)
+  (if (null? lst) acc
+      (sum-tail (cdr lst) (+ acc (car lst)))))
+(sum-tail '(1 2 3 4 5) 0) ; => 15
+
+;; when / unless
+(when (> 3 2) (displayln "yes"))`,
+          codeCaption: 'cond、递归与尾递归',
+          keyPoints: [
+            'if 二分支，cond 多分支，when/unless 单分支。',
+            '递归套路：基线条件 + car/cdr 分解 + 合并。',
+            '尾递归被优化为循环，避免栈溢出。'
+          ]
+        },
+        {
+          title: '第 7 章 · 高阶函数',
+          body: [
+            '高阶函数是接受函数作为参数或返回函数的函数。Lisp 的典型代表：map（对列表每元素应用函数）、filter（筛选）、foldl/foldr（折叠归约）。',
+            "map 把函数映射到列表：(map square '(1 2 3)) 得到 '(1 4 9)。filter 保留满足谓词的元素。foldl 用二元函数把列表归约为单值，如求和、求积。",
+            '高阶函数让代码声明式而简洁：描述"做什么"而非"怎么做"。这种风格深刻影响了 Python、JavaScript 等现代语言的 map/filter/reduce。'
+          ],
+          code: `#lang racket
+(define (square x) (* x x))
+
+(map square '(1 2 3 4))    ; => '(1 4 9 16)
+(filter even? '(1 2 3 4 5 6))  ; => '(2 4 6)
+(foldl + 0 '(1 2 3 4 5))  ; => 15
+(foldl * 1 '(1 2 3 4 5))  ; => 120
+
+;; 返回函数的函数
+(define (make-adder n)
+  (lambda (x) (+ x n)))
+(define add10 (make-adder 10))
+(add10 5)                 ; => 15
+
+;; 组合使用
+(foldl + 0 (map square (filter odd? '(1 2 3 4 5))))
+;; => 1 + 9 + 25 = 35`,
+          codeCaption: 'map / filter / foldl 与闭包',
+          keyPoints: [
+            '高阶函数接受/返回函数；map/filter/foldl 是三大件。',
+            '闭包：make-adder 返回捕获了环境参数的 lambda。',
+            '声明式风格影响现代语言的 map/filter/reduce。'
+          ]
+        },
+        {
+          title: '第 8 章 · 关联表与数据结构',
+          body: [
+            "Lisp 常用关联表（association list）表示键值映射：'((a . 1) (b . 2))，其中元素是点对（cons pair）。assoc 按键查找，assq/assoc 用不同比较方式。",
+            'Racket 还提供 hash 表（hash、hash-ref、hash-set）、向量（vector，数组式随机访问）与结构体（struct）。函数式风格偏向不可变数据，也有可变版本。',
+            '选择数据结构：列表适合顺序处理与递归；向量适合按索引访问；hash 适合键值查找。理解各自特性，才能写出高效代码。'
+          ],
+          code: `#lang racket
+;; 关联表
+(define alist '((a . 1) (b . 2) (c . 3)))
+(assoc 'b alist)          ; => '(b . 2)
+(cdr (assoc 'b alist))    ; => 2
+
+;; hash 表
+(define h (hash 'a 1 'b 2))
+(hash-ref h 'a)           ; => 1
+(hash-ref h 'z #f)        ; => #f（默认值）
+(define h2 (hash-set h 'c 3))  ; 返回新 hash（不可变）
+
+;; 向量
+(define v (vector 10 20 30))
+(vector-ref v 1)          ; => 20
+
+;; 结构体
+(struct point (x y) #:transparent)
+(define p (point 3 4))
+(point-x p)               ; => 3`,
+          codeCaption: '关联表、hash、向量与结构体',
+          keyPoints: [
+            '关联表用点对表示键值，assoc 查找。',
+            'hash 提供键值映射，hash-set 返回新的不可变 hash。',
+            '向量支持索引访问，struct 定义结构化数据。'
+          ]
+        },
+        {
+          title: '第 9 章 · 代码即数据与 quote',
+          body: [
+            "Lisp 最独特的思想：代码就是数据。'(+ 1 2) 是一个列表，也可以被程序操纵。quote 阻止求值，让列表作为数据存在。这叫同像性（homoiconicity）。",
+            "eval 可对数据形式的表达式求值：(eval '(+ 1 2)) 返回 3。这开启了元编程的大门——程序可以读写、生成、转换其他程序。",
+            '这种特性是 Lisp 宏的基础。理解 quote 与 eval，就理解了 Lisp 为何被称为可编程的编程语言。',
+          ],
+          code: `#lang racket
+;; 代码作为数据
+(define expr '(+ 1 2 3))
+expr                      ; => '(+ 1 2 3) 是数据
+(eval expr)               ; => 6，当作代码求值
+
+;; 构造表达式
+(define e2 (list '+ 10 20))
+(eval e2)                 ; => 30
+
+;; 数据变换：把表达式里所有 + 换成 *
+(define (swap-op e)
+  (if (list? e)
+      (map (lambda (x) (if (eq? x '+) '* x)) e)
+      e))
+(swap-op '(+ 1 2))        ; => '(* 1 2)
+(eval (swap-op '(+ 1 2))) ; => 2`,
+          codeCaption: 'quote、eval 与程序变换',
+          keyPoints: [
+            '同像性：代码与数据共享 S 表达式表示。',
+            'quote 阻止求值，eval 对数据形式表达式求值。',
+            '代码可程序化生成与变换，这是元编程的基础。'
+          ]
+        },
+        {
+          title: '第 10 章 · 宏（Macro）',
+          body: [
+            '宏是 Lisp 最强的特性：它在编译期转换代码，能创造新的语法。define-syntax 与 syntax-rules 定义宏。宏接收的是代码（语法），返回转换后的代码。',
+            '简单例子：unless 宏——(unless 条件 body...) 当条件为假时执行 body。宏展开成 (if 条件 (void) (begin body...))。宏让语言可被用户扩展。',
+            '宏与函数不同：函数处理运行时的值，宏处理编译时的代码。善用宏能消除重复、封装模式、甚至嵌入领域专用语言（DSL）。但宏也需谨慎——它比函数更难调试。'
+          ],
+          code: `#lang racket
+;; 定义一个 when-not 宏
+(define-syntax-rule (when-not condition body ...)
+  (if condition (void) (begin body ...)))
+
+(when-not #f (displayln "执行了"))   ; 打印：执行了
+(when-not #t (displayln "不会打印"))
+
+;; using syntax-rules
+(define-syntax swap!
+  (syntax-rules ()
+    [(_ a b)
+     (let ([tmp a])
+       (set! a b)
+       (set! b tmp))]))
+
+(define x 1)
+(define y 2)
+(swap! x y)
+(list x y)                ; => '(2 1)`,
+          codeCaption: 'define-syntax-rule 与 swap 宏',
+          keyPoints: [
+            '宏在编译期转换代码，可创造新语法。',
+            'define-syntax-rule 定义简单宏；syntax-rules 支持模式匹配。',
+            '宏处理代码、函数处理值；宏能实现 DSL。'
+          ]
+        },
+        {
+          title: '第 11 章 · 递归与树：深层数据结构',
+          body: [
+            "Lisp 擅长处理树形结构。二叉树可用列表表示：'(1 (2 3) 4) 或者嵌套列表。遍历、查找、变换树都以递归实现，代码自然优雅。",
+            '处理嵌套列表（树）的递归：若元素是列表则递归处理，否则处理原子。这种"结构化递归"是 Lisp 的精髓。',
+            '高阶函数配合递归能写出极简洁的树操作。理解递归 + 列表 + 高阶函数三者结合，就掌握了 Lisp 的思维方式。'
+          ],
+          code: `#lang racket
+;; 树的叶子求和（嵌套列表）
+(define (deep-sum tree)
+  (cond [(null? tree) 0]
+        [(list? tree) (+ (deep-sum (car tree))
+                         (deep-sum (cdr tree)))]
+        [else tree]))
+(deep-sum '(1 (2 3) (4 (5))))  ; => 15
+
+;; 统计原子个数
+(define (count-atoms tree)
+  (cond [(null? tree) 0]
+        [(list? tree) (+ (count-atoms (car tree))
+                         (count-atoms (cdr tree)))]
+        [else 1]))
+(count-atoms '(a (b c) d))     ; => 4
+
+;;  flatten：展平嵌套列表
+(define (flatten tree)
+  (cond [(null? tree) '()]
+        [(list? tree) (append (flatten (car tree))
+                              (flatten (cdr tree)))]
+        [else (list tree)]))
+(flatten '(1 (2 3) (4 (5))))   ; => '(1 2 3 4 5)`,
+          codeCaption: '嵌套列表的递归处理',
+          keyPoints: [
+            '树用嵌套列表表示，结构化递归自然处理。',
+            '判断 list? 后递归 car/cdr，否则处理原子。',
+            'deep-sum、flatten 是经典的树操作练习。'
+          ]
+        },
+        {
+          title: '第 12 章 · 函数式思维与不可变性',
+          body: [
+            '函数式编程强调纯函数（无副作用）、不可变数据与声明式风格。纯函数给定相同输入总是返回相同输出，不改变外部状态——这让程序更易推理、测试与并行。',
+            'Lisp 虽允许可变数据（set!），但现代方言（如 Clojure）与 Racket 的函数式风格鼓励不可变。前面的 hash-set 返回新 hash 而非修改原值，正是这种思想。',
+            '递归代替循环、高阶函数抽象模式、闭包封装状态，这些都是函数式工具。掌握它们会改变你思考程序的方式。'
+          ],
+          code: `#lang racket
+;; 纯函数 vs 副作用
+(define (pure-add a b) (+ a b))  ; 纯函数
+
+(define counter 0)
+(define (impure-inc!)            ; 有副作用：修改全局状态
+  (set! counter (+ counter 1)))
+
+;; 用闭包封装状态（函数式风格）
+(define (make-counter)
+  (let ([n 0])
+    (lambda ()
+      (set! n (+ n 1))
+      n)))
+(define c (make-counter))
+(c)  ; => 1
+(c)  ; => 2
+
+;; 不可变数据流
+(define numbers '(1 2 3 4 5))
+(define result
+  (foldl + 0 (filter even? (map square numbers))))
+;; 每一步都产生新数据，不修改原列表`,
+          codeCaption: '纯函数、闭包状态与不可变数据流',
+          keyPoints: [
+            '纯函数无副作用，相同输入总返回相同输出。',
+            '闭包可封装状态，兼顾函数式风格与状态需求。',
+            '不可变 + 高阶函数让数据流清晰、易并行。'
+          ]
+        },
+        {
+          title: '第 13 章 · 方言与生态',
+          body: [
+            'Lisp 是语言家族，主要方言：Common Lisp（通用、工业级、ANSI 标准）、Scheme（极简、学术）、Racket（Scheme 后裔、现代生态）、Clojure（JVM、并发）、Emacs Lisp（编辑器扩展）、AutoLISP（CAD）。',
+            'Common Lisp 强大而庞大，SBCL 是主流实现；Racket 生态完善、教学友好；Clojure 在大数据与后端领域活跃。各方言核心思想相通，语法细节不同。',
+            'Lisp 影响深远：Python 的 lambda、JavaScript 的函数式特性、Ruby 的元编程、甚至 JSON 的括号结构，都能看到 Lisp 思想的影子。'
+          ],
+          code: `#lang racket
+;; Racket 的模块系统
+(module m racket
+  (provide greet)
+  (define (greet name)
+    (string-append "Hello, " name)))
+
+(require 'm)
+(greet "Lisp")            ; => "Hello, Lisp"
+
+;; 语言家族一览（示意）
+;; Common Lisp —— SBCL/CLISP，工业级
+;; Scheme      —— R5RS/R7RS，极简学术
+;; Racket      —— 现代 Scheme 后裔，教学与工程
+;; Clojure     —— JVM，并发与数据
+;; Emacs Lisp  —— 编辑器扩展`,
+          codeCaption: 'Racket 模块与 Lisp 方言家族',
+          keyPoints: [
+            '主要方言：Common Lisp、Scheme、Racket、Clojure、Emacs Lisp。',
+            'Common Lisp 工业级，Racket 教学友好，Clojure 现代并发。',
+            'Lisp 思想深刻影响 Python/JavaScript/Ruby 等语言。'
+          ]
+        },
+        {
+          title: '第 14 章 · 综合实践与学习路线',
+          body: [
+            '把所学组合起来：写一个词频统计程序（用 hash 表 + 高阶函数）、实现一个简单的解释器（用 quote/eval 思想）、或用宏定义一个小型 DSL。这些都是 Lisp 的经典练习。',
+            '继续深入的方向：Common Lisp 的 CLOS（对象系统）、Racket 的契约与模块、Clojure 的并发模型（STM）、宏与编译原理、美国计算机科学经典教材《SICP》。',
+            'Lisp 不只是语言，更是一种思维方式。掌握递归、高阶函数、代码即数据与宏，你会用全新的视角看待所有编程语言。保持动手，多读经典代码。'
+          ],
+          code: `#lang racket
+;; 综合：词频统计
+(define text '("lisp" "is" "fun" "lisp" "is" "powerful"))
+(define (word-freq words)
+  (foldl (lambda (w h)
+           (hash-update h w add1 0))
+         (hash)
+         words))
+(word-freq text)
+;; => '#hash((lisp . 2) (is . 2) (fun . 1) (powerful . 1))
+
+;; 进阶方向：
+;; - SICP 教材（计算机程序的构造和解释）
+;; - Common Lisp / CLOS 对象系统
+;; - Clojure 并发与 STM
+;; - 宏与元编程、编译原理`,
+          codeCaption: '词频统计与进阶方向',
+          keyPoints: [
+            '用 hash-update + foldl 实现词频统计。',
+            '进阶：SICP、CLOS、Clojure 并发、宏与编译原理。',
+            'Lisp 是一种思维方式，递归与元编程是核心。'
+          ]
+        }
+      ]
+    }
+  ]
 });
 
 /* --- languages/php.js --- */

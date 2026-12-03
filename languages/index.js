@@ -109,5 +109,13 @@ var EXTERNAL_NODES = {
   "delphi": {
     "name": "Delphi",
     "born": 1995
+  },
+  "flowmatic": {
+    "name": "FLOW-MATIC",
+    "born": 1956
+  },
+  "algol60": {
+    "name": "ALGOL 60",
+    "born": 1960
   }
 };
