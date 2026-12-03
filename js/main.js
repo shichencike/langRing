@@ -5,6 +5,7 @@
 
 let currentFilter = 'all';
 let currentQuery = '';
+let currentView = 'grid';
 
 function renderHome() {
   const grid = document.getElementById('lang-grid');
@@ -73,6 +74,9 @@ function renderHome() {
       btn.classList.toggle('active', btn.dataset.filter === currentFilter);
     });
   }
+
+  // 时间轴视图复用同一份筛选结果
+  if (typeof renderTimeline === 'function') renderTimeline(list);
 }
 
 /** 在文本中高亮匹配的关键词（安全：先转义再替换） */
@@ -133,5 +137,35 @@ document.addEventListener('DOMContentLoaded', () => {
     renderHome();
   });
 
+  // 视图切换：图鉴 / 时间轴
+  const viewSwitch = document.getElementById('view-switch');
+  if (viewSwitch) {
+    viewSwitch.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentView = btn.dataset.view;
+        applyView();
+      });
+    });
+  }
+  const viewParam = params.get('view');
+  if (viewParam === 'timeline') currentView = 'timeline';
+  applyView();
+
   renderHome();
+  if (typeof LRProgress !== 'undefined') LRProgress.renderDashboard(ENTITIES);
 });
+
+/** 切换图鉴 / 时间轴视图，并同步深链参数 */
+function applyView() {
+  const grid = document.getElementById('view-grid');
+  const tl = document.getElementById('view-timeline');
+  if (grid) grid.classList.toggle('hidden', currentView !== 'grid');
+  if (tl) tl.classList.toggle('hidden', currentView !== 'timeline');
+  document.querySelectorAll('.view-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === currentView);
+  });
+  const url = new URL(window.location.href);
+  if (currentView === 'timeline') url.searchParams.set('view', 'timeline');
+  else url.searchParams.delete('view');
+  history.replaceState(null, '', url);
+}

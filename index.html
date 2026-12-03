@@ -35,10 +35,24 @@
       </div>
     </section>
 
+    <section class="container" id="learning-wrap">
+      <div class="section-head">
+        <h2>我的学习</h2>
+        <span class="count">进度自动保存在本机</span>
+      </div>
+      <div id="learning-dashboard"></div>
+    </section>
+
     <section class="container">
       <div class="section-head">
         <h2>年轮图鉴</h2>
-        <span class="count" id="lang-count"></span>
+        <div class="head-right">
+          <span class="count" id="lang-count"></span>
+          <div class="view-switch" id="view-switch">
+            <button class="view-btn active" data-view="grid" title="图鉴视图">▦ 图鉴</button>
+            <button class="view-btn" data-view="timeline" title="时间轴总览">⌁ 时间轴</button>
+          </div>
+        </div>
       </div>
       <div class="toolbar">
         <div class="filter-bar" id="filter-bar">
@@ -55,7 +69,18 @@
           <button class="search-clear" id="search-clear" aria-label="清空搜索" title="清空">×</button>
         </div>
       </div>
-      <div class="lang-grid" id="lang-grid"></div>
+
+      <div id="view-grid">
+        <div class="lang-grid" id="lang-grid"></div>
+      </div>
+
+      <div id="view-timeline" class="hidden">
+        <div class="timeline-intro">
+          <div class="ti-title">一条时间轴，看尽语言与系统的诞生</div>
+          <div class="ti-desc">横线是实体的生命轨迹，圆点是语言、方点是操作系统，细小的圆环是每一次关键演进。悬停查看详情，点击圆点进入档案。<span id="timeline-count" class="ti-count"></span></div>
+        </div>
+        <div class="timeline-canvas" id="timeline-svg"></div>
+      </div>
     </section>
   </main>
 
@@ -65,7 +90,11 @@
     </div>
   </footer>
 
+  <div class="timeline-tip" id="timeline-tip"></div>
+
   <script src="languages/bundle.js"></script>
+  <script src="js/progress.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/timeline.js"></script>
 </body>
 </html>

@@ -232,6 +232,11 @@ function renderDetail() {
   bindTabs();
   bindCopy();
   bindChapters();
+  // 学习工具：进度 / 自测 / 笔记（仅在有课程时）
+  const courseEl = root.querySelector('.course');
+  if (courseEl && typeof LRProgress !== 'undefined') {
+    LRProgress.bindCourse(courseEl, lang.id, lang.name);
+  }
   // 渲染 SVG 可视化
   if (typeof renderRingViz === 'function') renderRingViz(lang);
   if (typeof renderLineageViz === 'function') renderLineageViz(lang);
