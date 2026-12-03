@@ -1091,32 +1091,235 @@ LANG_REGISTRY.push({
 
   tutorials: [
     {
-      title: 'Go 入门：第一个程序',
-      level: '入门',
-      desc: '写 Hello World，理解包、函数与 go run。',
-      code: `package main\n\nimport "fmt"\n\nfunc main() {\n    fmt.Println("Hello, LangRings!")\n}\n\n/* 运行：go run hello.go */`,
-      note: 'Go 用包（package）组织代码，main 包的可执行入口是 main 函数。'
-    },
-    {
-      title: 'goroutine 与 channel 并发',
-      level: '进阶',
-      desc: '用 goroutine 启动轻量线程、channel 在协程间通信，这是 Go 的招牌特性。',
-      code: `package main\n\nimport "fmt"\n\nfunc worker(id int, ch chan<- string) {\n    ch <- fmt.Sprintf("worker %d 完成", id)\n}\n\nfunc main() {\n    ch := make(chan string, 3)\n    for i := 1; i <= 3; i++ {\n        go worker(i, ch)\n    }\n    for i := 0; i < 3; i++ {\n        fmt.Println(<-ch)\n    }\n}`,
-      note: 'goroutine 由 Go 运行时调度，远比系统线程轻量；channel 保证通信安全。'
-    },
-    {
-      title: 'defer 资源释放',
-      level: '中级',
-      desc: '用 defer 延迟执行清理逻辑，确保文件、连接等资源被正确释放。',
-      code: `package main\n\nimport (\n    "fmt"\n    "os"\n)\n\nfunc main() {\n    f, err := os.Open("data.txt")\n    if err != nil { return }\n    defer f.Close()  // 函数返回前自动执行\n\n    fmt.Println("文件已打开")\n    // 无论何时返回，Close 都会被调用\n}`,
-      note: 'defer 后进先出（LIFO）执行，常用于成对的资源获取/释放。'
-    },
-    {
-      title: 'Go 泛型（1.18+）',
-      level: '前沿',
-      desc: '用类型参数编写可复用的通用函数，体验 Go 1.18 引入的泛型。',
-      code: `package main\n\nimport "fmt"\n\n// T 必须支持 ~int | ~float64\nfunc Sum[T ~int | ~float64](xs []T) T {\n    var total T\n    for _, x := range xs {\n        total += x\n    }\n    return total\n}\n\nfunc main() {\n    fmt.Println(Sum([]int{1, 2, 3}))       // 6\n    fmt.Println(Sum([]float64{1.5, 2.5}))  // 4\n}`,
-      note: '泛型自 Go 1.18 引入，[T ~int | ~float64] 是类型约束的语法。'
+      id: 'go-zero',
+      title: 'Go 零基础完整教程',
+      desc: '从第一行代码到并发、接口、错误处理与泛型，循序渐进掌握 Go 核心。学完可独立编写命令行工具与后端服务。',
+      level: '系统课程',
+      chapters: [
+        {
+          title: '第 1 章 · 认识 Go',
+          body: [
+            'Go（又称 Golang）由 Rob Pike、Ken Thompson 和 Robert Griesemer 于 2007 在 Google 发起，2009 年 11 月开源。设计初衷是解决 C++/Java 在多核、大规模分布式系统中的痛点：编译慢、依赖复杂、并发难写。',
+            'Go 的核心特点是：语法简洁、编译极快、原生并发（goroutine）、静态类型、自带垃圾回收。它刻意保持语言小而精——没有继承、没有泛型（1.18 前）、没有异常，一切追求简单明确。',
+            'Go 是云原生时代的主导语言：Docker、Kubernetes、etcd、Prometheus、Terraform 都由 Go 编写。Go 1.0（2012）确立了向后兼容承诺——为 Go 1 写的程序应能在未来版本继续编译。'
+          ],
+          keyPoints: [
+            'Go 2007 年由 Pike/Thompson/Griesemer 在 Google 发起，2009 开源。',
+            '设计目标：简洁、快编译、原生并发，应对多核与分布式。',
+            '语法精简，无继承无异常（早期），追求简单。',
+            '云原生基石：Docker/K8s 等，Go 1.0 承诺向后兼容。'
+          ]
+        },
+        {
+          title: '第 2 章 · 搭建环境与第一个程序',
+          body: [
+            '到 go.dev/dl 下载并安装 Go，用 go version 验证。Go 自带工具链：go run（直接运行）、go build（编译成二进制）、go fmt（格式化代码）。推荐 VS Code + Go 扩展。',
+            '新建 hello.go。每个 Go 程序都属于某个 package，main 包是可执行程序入口，func main() 是入口函数。fmt.Println 输出并换行。',
+            '用 go run hello.go 直接运行，或 go build hello.go 生成可执行文件再运行。Go 代码不需要分号结尾，由编译器自动插入。花括号必须和 func 在同一行——这是强制的代码风格。'
+          ],
+          code: `// hello.go\npackage main\n\nimport "fmt"\n\nfunc main() {\n    fmt.Println("Hello, LangRings!")\n    fmt.Println("你好，世界！")\n}\n\n/* 运行：go run hello.go\n   编译：go build hello.go && ./hello */`,
+          codeCaption: '第一个 Go 程序',
+          keyPoints: [
+            '用 go version 验证安装，go run 直接运行。',
+            'main 包 + func main() 是可执行程序入口。',
+            'fmt.Println 输出换行，import 导入包。',
+            '无需分号，左花括号必须与 func 同行。'
+          ]
+        },
+        {
+          title: '第 3 章 · 变量与基本类型',
+          body: [
+            'Go 是静态类型语言。声明变量：var x int = 10，或用短声明 x := 10（只能在函数内使用，类型自动推断）。const PI = 3.14 声明常量。',
+            '基本类型：bool、string、整数（int/int8/int64、uint 系列）、浮点（float32/float64）、复数（complex64/128）。int 的大小依赖平台（32 或 64 位）。',
+            'Go 强调明确：类型不会自动转换，int 和 int64 是不同类型，必须显式转换 int64(x)。未使用的变量或导入会导致编译错误——这保证了代码整洁。零值机制：变量声明未赋值时自动获得零值（数值 0、字符串 ""、bool false）。'
+          ],
+          code: `package main\n\nimport "fmt"\n\nfunc main() {\n    var a int = 10\n    b := 20               // 短声明，类型推断\n    const PI = 3.14159\n    var name string       // 零值 ""\n    var ok bool           // 零值 false\n\n    fmt.Println(a, b, PI, name, ok)\n    fmt.Printf("类型：%T\\n", b)\n\n    var x int = 5\n    fmt.Println(int64(x))  // 显式转换\n}`,
+          codeCaption: '变量声明、类型与零值',
+          keyPoints: [
+            'var x int 声明，x := 10 短声明（函数内）。',
+            '静态类型，不自动转换，需显式 int64(x)。',
+            '未使用的变量/导入会编译报错，保证整洁。',
+            '零值：数值 0、字符串 ""、bool false。'
+          ]
+        },
+        {
+          title: '第 4 章 · 控制流',
+          body: [
+            'Go 只有一种循环关键字 for，没有 while/do-while。for i := 0; i < 10; i++ 是标准形式，for cond {} 相当于 while，for {} 是无限循环。',
+            'if 语句可直接跟一个初始化语句：if x := f(); x > 0 { ... }，变量 x 作用域限于 if 块。if/else 的花括号必须和条件同一行。',
+            'switch 比 C/Java 更灵活：默认自动 break（不需要显式写），case 可有多个值，可省略表达式作条件判断（switch true）。没有三元运算符，只能用 if/else。'
+          ],
+          code: `package main\n\nimport "fmt"\n\nfunc main() {\n    for i := 0; i < 3; i++ {\n        fmt.Println("第", i+1, "次")\n    }\n\n    score := 85\n    if score >= 90 {\n        fmt.Println("优秀")\n    } else if score >= 60 {\n        fmt.Println("及格")\n    } else {\n        fmt.Println("不及格")\n    }\n\n    switch score / 10 {\n    case 9, 10:\n        fmt.Println("A")\n    case 8:\n        fmt.Println("B")  // 自动 break\n    default:\n        fmt.Println("C")\n    }\n}`,
+          codeCaption: 'for、if 与 switch',
+          keyPoints: [
+            '只有 for 一种循环，可模拟 while 和无限循环。',
+            'if 可带初始化语句：if x := f(); x > 0。',
+            'switch 自动 break，case 可多值，可省略表达式。',
+            '没有三元运算符，用 if/else 替代。'
+          ]
+        },
+        {
+          title: '第 5 章 · 数组与切片',
+          body: [
+            '数组是定长的：var arr [5]int，长度是类型的一部分，[3]int 和 [5]int 是不同类型。数组赋值会整体拷贝，所以很少直接用，多用切片。',
+            '切片（slice）是动态的、最常用的序列类型：nums := []int{1, 2, 3}。它是对底层数组的视图，包含长度 len 和容量 cap。append(s, x) 追加元素，超出容量会自动扩容。',
+            '切片支持切片操作 s[1:3]（含头不含尾）。make([]int, 长度, 容量) 创建切片。切片是引用语义——传递给函数后修改会影响底层数组。理解切片与数组的区别是 Go 的关键。'
+          ],
+          code: `package main\n\nimport "fmt"\n\nfunc main() {\n    arr := [3]int{1, 2, 3}    // 数组，定长\n    s := []int{1, 2, 3}       // 切片，动态\n\n    s = append(s, 4, 5)\n    fmt.Println(s, len(s), cap(s))\n\n    sub := s[1:3]             // [2 3]\n    fmt.Println(sub)\n\n    // 切片是引用：修改影响底层\n    sub[0] = 99\n    fmt.Println(s)            // [1 99 3 4 5]\n\n    m := make([]int, 3, 5)\n    fmt.Println(m, len(m), cap(m))\n}`,
+          codeCaption: '数组、切片与 append',
+          keyPoints: [
+            '数组定长，长度是类型一部分；切片动态，最常用。',
+            'append 追加，超出容量自动扩容。',
+            '切片 s[low:high] 含头不含尾，len/cap 查长度容量。',
+            '切片是引用语义，make 可指定长度与容量。'
+          ]
+        },
+        {
+          title: '第 6 章 · Map 与结构体',
+          body: [
+            'map 是键值对集合（哈希表）：m := make(map[string]int)，或字面量 m := map[string]int{"a": 1}。用 m["key"] 读写，key 不存在返回零值。用 v, ok := m["key"] 判断是否存在。',
+            'map 的 key 必须可比较（如 string、int），value 任意类型。用 delete(m, key) 删除。map 是引用类型，传递给函数会共享同一份数据。遍历顺序是随机的，不要依赖顺序。',
+            '结构体 struct 把多个字段组合成一个类型：type Person struct { Name string; Age int }。用 Person{Name: "小明", Age: 20} 创建，用 p.Name 访问字段。结构体是值类型，赋值会拷贝。'
+          ],
+          code: `package main\n\nimport "fmt"\n\ntype Person struct {\n    Name string\n    Age  int\n}\n\nfunc main() {\n    scores := map[string]int{"小明": 90, "小红": 95}\n    scores["小刚"] = 88\n    fmt.Println(scores["小明"])\n\n    if v, ok := scores["无名"]; ok {\n        fmt.Println("找到：", v)\n    } else {\n        fmt.Println("不存在")\n    }\n    delete(scores, "小刚")\n\n    p := Person{Name: "小明", Age: 20}\n    fmt.Println(p.Name, p.Age)\n}`,
+          codeCaption: 'map 与结构体',
+          keyPoints: [
+            'map 是哈希表，v, ok := m[k] 判断键是否存在。',
+            'map key 必须可比较，遍历顺序随机，delete 删除。',
+            'struct 组合字段，用 type 定义，p.Name 访问。',
+            'map 引用类型，struct 值类型。'
+          ]
+        },
+        {
+          title: '第 7 章 · 函数',
+          body: [
+            'Go 函数用 func 定义：func add(a, b int) int { return a + b }。参数类型相同可合并写 a, b int。Go 支持多返回值：func div(a, b int) (int, error)，这在错误处理中极为常见。',
+            '命名返回值可在函数签名里给返回值起名字，直接 return 即可返回当前值。可变参数用 ...T：func sum(nums ...int) int。',
+            '函数是一等公民，可作为值传递、作为返回值。闭包是引用了外部变量的函数。defer 语句延迟执行函数调用，常用于资源释放——defer 在函数返回前执行，多个 defer 按后进先出（LIFO）顺序执行。'
+          ],
+          code: `package main\n\nimport "fmt"\n\nfunc add(a, b int) int { return a + b }\n\nfunc div(a, b int) (int, error) {\n    if b == 0 { return 0, fmt.Errorf("除数不能为 0") }\n    return a / b, nil\n}\n\nfunc sum(nums ...int) int {\n    total := 0\n    for _, n := range nums { total += n }\n    return total\n}\n\nfunc main() {\n    fmt.Println(add(2, 3))\n    q, err := div(10, 2)\n    fmt.Println(q, err)\n    fmt.Println(sum(1, 2, 3, 4))\n\n    defer fmt.Println("最后执行")\n    fmt.Println("先执行")\n}`,
+          codeCaption: '多返回值、可变参数与 defer',
+          keyPoints: [
+            'func 定义函数，参数类型可合并，支持多返回值。',
+            '多返回值常用于返回结果 + error。',
+            '可变参数 ...T，函数是一等公民。',
+            'defer 延迟到函数返回前执行，多个按 LIFO。'
+          ]
+        },
+        {
+          title: '第 8 章 · 错误处理',
+          body: [
+            'Go 没有异常机制，而是用显式的 error 返回值。约定：错误作为最后一个返回值，nil 表示成功。调用方必须检查 if err != nil { ... }。这是 Go 的标志性风格——错误是普通值，流程清晰可见。',
+            '用 errors.New("消息") 或 fmt.Errorf("格式化 %v", x) 创建错误。fmt.Errorf 可用 %w 包装错误，保留原始错误链，errors.Is 和 errors.As 用于判断错误类型。',
+            'panic 用于真正无法恢复的严重错误，会终止程序；recover 配合 defer 可捕获 panic，但一般不滥用。日常错误处理应优先返回 error，而非 panic。'
+          ],
+          code: `package main\n\nimport (\n    "errors"\n    "fmt"\n)\n\nfunc divide(a, b int) (int, error) {\n    if b == 0 {\n        return 0, errors.New("除数不能为 0")\n    }\n    return a / b, nil\n}\n\nfunc main() {\n    if v, err := divide(10, 2); err != nil {\n        fmt.Println("错误：", err)\n    } else {\n        fmt.Println("结果：", v)\n    }\n\n    if _, err := divide(10, 0); err != nil {\n        fmt.Println("捕获：", err)\n    }\n}`,
+          codeCaption: 'error 返回值与检查',
+          keyPoints: [
+            'Go 用显式 error 返回值，nil 表示成功。',
+            'errors.New / fmt.Errorf 创建错误，%w 包装错误链。',
+            '调用方用 if err != nil 检查。',
+            'panic/recover 用于严重情况，日常优先返回 error。'
+          ]
+        },
+        {
+          title: '第 9 章 · 方法、接口与嵌入',
+          body: [
+            '方法是绑定到类型上的函数，通过接收者定义：func (p Person) SayHi() {...}。接收者可以是值或指针——指针接收者 *Person 能修改原对象，值接收者是拷贝。',
+            '接口是一组方法签名的集合：type Speaker interface { Speak() string }。任何实现了这些方法的类型都自动满足该接口——这是隐式实现，无需显式声明 implements。这是 Go 多态的核心。',
+            '空接口 interface{}（或 any）可表示任意类型。接口组合可构建复杂抽象。Go 没有继承，但结构体嵌入（把一个类型作为匿名字段嵌入）能复用字段和方法，实现类似组合的效果。'
+          ],
+          code: `package main\n\nimport "fmt"\n\ntype Speaker interface { Speak() string }\n\ntype Dog struct { Name string }\n\n// 值接收者方法\nfunc (d Dog) Speak() string { return d.Name + "：汪汪" }\n\ntype Counter struct { n int }\n\n// 指针接收者：可修改对象\nfunc (c *Counter) Inc() { c.n++ }\nfunc (c *Counter) Get() int { return c.n }\n\nfunc main() {\n    var s Speaker = Dog{Name: "小黑"}\n    fmt.Println(s.Speak())\n\n    c := &Counter{}\n    c.Inc(); c.Inc()\n    fmt.Println(c.Get())  // 2\n\n    var anything any = 42\n    fmt.Println(anything)\n}`,
+          codeCaption: '方法、接口与指针接收者',
+          keyPoints: [
+            '方法通过接收者定义，指针接收者可修改对象。',
+            '接口是方法签名集合，隐式实现，无需 implements。',
+            '空接口 any 表示任意类型。',
+            '无继承，用结构体嵌入实现组合复用。'
+          ]
+        },
+        {
+          title: '第 10 章 · goroutine 并发',
+          body: [
+            'goroutine 是 Go 的招牌特性——由 Go 运行时调度的轻量级线程。用 go 关键字启动：go f()。它比系统线程轻得多，一个程序可轻松运行数万个 goroutine。',
+            'main 函数返回时程序会立即退出，不会等待其他 goroutine。需要等待时用 sync.WaitGroup：Add(n) 设置计数，Done() 减一，Wait() 阻塞直到计数归零。',
+            '多个 goroutine 访问共享数据会有竞态（race）。用 sync.Mutex 加锁保护临界区：mu.Lock()/Unlock()。用 go run -race 可检测竞态。并发编程的核心是"不要通过共享内存来通信，而要通过通信来共享内存"——这正是 channel 的理念。'
+          ],
+          code: `package main\n\nimport (\n    "fmt"\n    "sync"\n)\n\nfunc worker(id int, wg *sync.WaitGroup) {\n    defer wg.Done()\n    fmt.Printf("worker %d 完成\\n", id)\n}\n\nfunc main() {\n    var wg sync.WaitGroup\n    for i := 1; i <= 3; i++ {\n        wg.Add(1)\n        go worker(i, &wg)\n    }\n    wg.Wait()  // 等待所有 goroutine\n    fmt.Println("全部完成")\n\n    // 检测竞态：go run -race main.go\n}`,
+          codeCaption: 'goroutine 与 WaitGroup',
+          keyPoints: [
+            'go f() 启动 goroutine，轻量，由运行时调度。',
+            'main 返回程序即退出，用 WaitGroup 等待。',
+            'sync.Mutex 保护共享数据，go run -race 检测竞态。',
+            '通过通信共享内存，而非共享内存通信。'
+          ]
+        },
+        {
+          title: '第 11 章 · channel 通道',
+          body: [
+            'channel 是 goroutine 之间通信的管道，遵循 FIFO。用 make(chan T) 创建无缓冲通道，make(chan T, n) 创建容量为 n 的缓冲通道。发送 ch <- x，接收 x := <-ch。',
+            '无缓冲通道是同步的：发送和接收必须同时就绪，否则阻塞。缓冲通道可暂存 n 个值，满了发送阻塞、空了接收阻塞。用 close(ch) 关闭通道，接收方可用 v, ok := <-ch 判断通道是否关闭。',
+            'select 语句同时等待多个通道操作，哪个就绪就执行哪个，类似通道的 switch。结合 for range 可循环接收直到通道关闭。channel 是 Go 并发模型的灵魂，掌握它才能写出优雅的并发代码。'
+          ],
+          code: `package main\n\nimport "fmt"\n\nfunc producer(ch chan<- int) {\n    for i := 1; i <= 3; i++ {\n        ch <- i\n    }\n    close(ch)\n}\n\nfunc main() {\n    ch := make(chan int, 2)  // 缓冲通道\n    go producer(ch)\n\n    for v := range ch {     // 直到通道关闭\n        fmt.Println("收到：", v)\n    }\n\n    // select 等待多个通道\n    a, b := make(chan string), make(chan string)\n    go func(){ a <- "来自 A" }()\n    go func(){ b <- "来自 B" }()\n    select {\n    case msg := <-a: fmt.Println(msg)\n    case msg := <-b: fmt.Println(msg)\n    }\n}`,
+          codeCaption: 'channel 收发、关闭与 select',
+          keyPoints: [
+            'channel 用 make 创建，ch <- x 发送，<-ch 接收。',
+            '无缓冲同步，缓冲可暂存 n 个值。',
+            'close 关闭通道，v, ok 判断是否关闭。',
+            'select 同时等待多个通道，for range 循环接收。'
+          ]
+        },
+        {
+          title: '第 12 章 · 包管理与模块',
+          body: [
+            'Go 用包（package）组织代码。每个目录是一个包，包名通常在文件顶部声明。同一包内的文件可直接互相访问。main 包生成可执行程序，其他包作为库被导入。',
+            '大写开头的标识符是导出的（public，外部可访问），小写开头是私有的（仅包内可见）。这是 Go 独特的可见性规则——没有 public/private 关键字，用大小写区分。',
+            'Go modules（1.11 引入）是现代依赖管理方案。go mod init 创建 go.mod，go get 添加依赖，go mod tidy 整理依赖。go.mod 记录模块名和依赖版本，go.sum 校验完整性。这终结了 GOPATH 时代。'
+          ],
+          code: `// main.go\npackage main\n\nimport (\n    "fmt"\n    "strings"  // 标准库包\n)\n\nfunc main() {\n    fmt.Println(strings.ToUpper("hello"))\n}\n\n/* 包管理命令：\n   go mod init example.com/myapp   # 初始化模块\n   go get github.com/xxx/yyy       # 添加依赖\n   go mod tidy                     # 整理依赖\n\n   规则：标识符大写=导出(public)，小写=私有\n*/`,
+          codeCaption: '包、导入与 Go modules',
+          keyPoints: [
+            '每个目录是一个包，main 包生成可执行程序。',
+            '大写标识符导出，小写私有——用大小写控制可见性。',
+            'Go modules：go mod init / go get / go mod tidy。',
+            'go.mod 记依赖版本，go.sum 校验完整性。'
+          ]
+        },
+        {
+          title: '第 13 章 · 泛型（Go 1.18+）',
+          body: [
+            'Go 1.18 引入泛型，用类型参数编写可复用的通用代码。方括号声明类型参数：func Sum[T int | float64](xs []T) T。T 是类型参数，int | float64 是类型约束。',
+            '~ 表示底层类型：~int 表示所有底层是 int 的类型。约束也可以是接口——定义只包含类型列表的接口作为约束。泛型函数和泛型类型都支持。',
+            'Go 的泛型设计相对保守，目标是够用且编译快。类型推断让很多场景可省略显式类型实参：Sum([]int{1,2,3}) 自动推断 T 为 int。泛型主要用于容器、算法库等需要抽象类型的场景。'
+          ],
+          code: `package main\n\nimport "fmt"\n\n// 类型参数 T，约束为 int 或 float64\nfunc Sum[T int | float64](xs []T) T {\n    var total T\n    for _, x := range xs { total += x }\n    return total\n}\n\n// ~int 表示底层类型为 int 的类型\ntype Number interface { ~int | ~float64 | ~float32 }\n\nfunc Max[T Number](a, b T) T {\n    if a > b { return a }\n    return b\n}\n\nfunc main() {\n    fmt.Println(Sum([]int{1, 2, 3}))        // 6\n    fmt.Println(Sum([]float64{1.5, 2.5}))   // 4\n    fmt.Println(Max(3, 7))                  // 7（类型推断）\n}`,
+          codeCaption: '泛型函数与类型约束',
+          keyPoints: [
+            'Go 1.18 引入泛型，[T 约束] 声明类型参数。',
+            'int | float64 类型约束，~int 表示底层类型。',
+            '类型推断可省略显式类型实参。',
+            '泛型主要用于容器与算法库的抽象。'
+          ],
+          note: '泛型需 Go 1.18+。'
+        },
+        {
+          title: '第 14 章 · 综合实践与下一步',
+          body: [
+            '至此你已掌握 Go 核心知识体系：基础语法 → 数组切片 → map 结构体 → 函数 → 错误 → 方法接口 → 并发 → channel → 包 → 泛型。这条路径以"简单 + 并发"为特色。',
+            '接下来做真实项目巩固：写一个并发网页爬虫（练 goroutine + channel）、一个 RESTful API 服务（练 net/http + 结构体）、一个命令行工具（练 flag + 文件 IO）。写的过程中用 go fmt 格式化、go vet 检查、go test 测试。',
+            'Go 是云原生与服务端的强力工具。想深入可研究：标准库 net/http、context 包（控制 goroutine 生命周期）、sync 包高级用法、性能调优与 pprof。也可看看本站影响 Go 的 C 语言，以及 Go 催生的云原生生态。编程能力终究靠不断写代码与解决问题。'
+          ],
+          code: `package main\n\nimport (\n    "fmt"\n    "net/http"\n)\n\n// 一个简单的 Web 服务\nfunc handler(w http.ResponseWriter, r *http.Request) {\n    fmt.Fprintf(w, "你好，Go！路径：%s", r.URL.Path)\n}\n\nfunc main() {\n    http.HandleFunc("/", handler)\n    fmt.Println("服务启动于 :8080")\n    http.ListenAndServe(":8080", nil)\n\n    // 测试命令：go test ./...\n    // 格式化：go fmt ./...\n    // 静态检查：go vet ./...\n}`,
+          codeCaption: '用 net/http 写 Web 服务',
+          keyPoints: [
+            '核心：语法 → 切片map → 函数 → 错误 → 接口 → 并发 → channel → 泛型。',
+            '通过真实项目（爬虫、API、CLI）巩固。',
+            '用 go fmt / go vet / go test 保证质量。',
+            '深入方向：net/http、context、sync、pprof 调优。'
+          ]
+        }
+      ]
     }
   ]
 });
@@ -1210,32 +1413,314 @@ LANG_REGISTRY.push({
 
   tutorials: [
     {
-      title: 'Java 入门：第一个程序',
-      level: '入门',
-      desc: '写一个 Hello World，理解类、main 方法与编译运行流程。',
-      code: `public class Hello {\n    public static void main(String[] args) {\n        System.out.println("Hello, LangRings!");\n    }\n}\n\n/* 编译运行：javac Hello.java && java Hello */`,
-      note: '类名必须与文件名一致；从 Java 11 起可直接 java Hello.java 单文件运行。'
-    },
-    {
-      title: 'Java 8 Stream API',
-      level: '中级',
-      desc: '用 Stream 以声明式风格处理集合，体验函数式编程的简洁。',
-      code: `import java.util.*;\nimport java.util.stream.*;\n\npublic class StreamDemo {\n    public static void main(String[] args) {\n        List<Integer> nums = Arrays.asList(1, 2, 3, 4, 5, 6);\n        int sum = nums.stream()\n                      .filter(n -> n % 2 == 0)\n                      .mapToInt(n -> n * n)\n                      .sum();\n        System.out.println(sum);  // 4 + 16 + 36 = 56\n    }\n}`,
-      note: 'Stream API 需要 Java 8+，配合 Lambda 表达式使用。'
-    },
-    {
-      title: 'Java 17 Record 记录类',
-      level: '进阶',
-      desc: '用 record 一行定义不可变数据载体，省去样板代码。',
-      code: `public record Point(int x, int y) {}\n\nclass Demo {\n    public static void main(String[] args) {\n        Point p = new Point(3, 4);\n        System.out.println(p);        // Point[x=3, y=4]\n        System.out.println(p.x());    // 3\n    }\n}\n\n/* 编译：javac --release 17 Demo.java */`,
-      note: 'record 自 Java 16 起正式可用，Java 17 中广泛使用。'
-    },
-    {
-      title: 'Java 21 虚拟线程',
-      level: '前沿',
-      desc: '用虚拟线程编写高并发程序，thread per request 不再是性能瓶颈。',
-      code: `import java.util.concurrent.*;\n\npublic class VirtualThreadDemo {\n    public static void main(String[] args) throws Exception {\n        try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {\n            for (int i = 0; i < 10_000; i++) {\n                executor.submit(() -> {\n                    Thread.sleep(1000);\n                    return null;\n                });\n            }\n        }  // 一万个任务，毫秒级创建\n    }\n}\n\n/* 编译：javac --release 21 VirtualThreadDemo.java */`,
-      note: '虚拟线程是 Java 21 的正式特性，需要 Java 21+。'
+      id: 'java-zero',
+      title: 'Java 零基础完整教程',
+      desc: '从第一行代码到面向对象、集合框架、异常与并发，循序渐进掌握 Java 核心。学完可独立编写中型应用。',
+      level: '系统课程',
+      chapters: [
+        {
+          title: '第 1 章 · 认识 Java',
+          body: [
+            'Java 起源于 1990 年 Sun 公司的 Green Project，最初为机顶盒设计，语言原名 Oak（橡树），后因商标问题改名 Java。1995 年正式发布，James Gosling 是主要设计者。',
+            'Java 的核心承诺是"一次编写，处处运行"（Write Once, Run Anywhere）。源代码先编译成字节码（.class），再由 JVM（Java 虚拟机）解释执行。只要有 JVM，同一份字节码就能在 Windows、Linux、macOS 上运行。',
+            'Java 是静态类型、面向对象、跨平台语言，企业后端、Android（早期）、大数据（Hadoop/Spark）领域应用广泛。本教程基于现代 Java（以 Java 17 LTS 为基线），安装 JDK 17 或 21 即可。'
+          ],
+          keyPoints: [
+            'Java 1995 年由 Sun 发布，James Gosling 创造，源自 Green Project。',
+            '字节码 + JVM 实现"一次编写，处处运行"。',
+            '静态类型、面向对象、跨平台，企业后端主力语言。',
+            '本教程以 Java 17 LTS 为基线。'
+          ]
+        },
+        {
+          title: '第 2 章 · 搭建环境与第一个程序',
+          body: [
+            '安装 JDK（Java Development Kit），推荐 JDK 17 或 21 LTS。用 java -version 和 javac -version 验证。Oracle JDK、OpenJDK、Amazon Corretto 均可，推荐 VS Code + Java 扩展或 IntelliJ IDEA。',
+            '新建 Hello.java，注意类名必须与文件名一致。public static void main(String[] args) 是程序入口。System.out.println 输出到屏幕并换行。',
+            '编译用 javac Hello.java 生成 Hello.class，再 java Hello 运行（注意不带 .class 后缀）。从 Java 11 起，可直接 java Hello.java 单文件运行，省去编译步骤。'
+          ],
+          code: `// Hello.java\npublic class Hello {\n    public static void main(String[] args) {\n        System.out.println("Hello, LangRings!");\n        System.out.println("你好，世界！");\n    }\n}\n\n/* 编译运行：javac Hello.java && java Hello\n   Java 11+ 也可：java Hello.java */`,
+          codeCaption: '第一个 Java 程序',
+          keyPoints: [
+            '类名必须与文件名一致，区分大小写。',
+            'main 方法是程序入口：public static void main(String[] args)。',
+            'javac 编译成 .class，java 运行字节码。',
+            'Java 11+ 支持 java 文件名.java 单文件直接运行。'
+          ]
+        },
+        {
+          title: '第 3 章 · 变量与基本数据类型',
+          body: [
+            'Java 是强类型语言，变量必须先声明类型：int age = 25;。八种基本类型：byte/short/int/long（整数）、float/double（浮点）、char（字符）、boolean（布尔）。',
+            'int 是最常用的整数类型，double 是默认浮点类型。定义 long 要加 L 后缀，float 要加 f 后缀。boolean 只有 true/false，不能用 0/1。',
+            '变量命名用 camelCase（首字母小写，后续单词首字母大写）。final 关键字定义常量：final double PI = 3.14;。字符串用 String（不是基本类型，是类）。'
+          ],
+          code: `public class Types {\n    public static void main(String[] args) {\n        int age = 25;\n        double height = 1.75;\n        boolean isStudent = true;\n        char grade = 'A';\n        String name = "小明";\n        final int MAX = 100;\n\n        System.out.println(name + " 今年 " + age + " 岁");\n        System.out.printf("身高 %.2f 米%n", height);\n    }\n}`,
+          codeCaption: '基本类型与变量',
+          keyPoints: [
+            '八种基本类型：byte/short/int/long、float/double、char、boolean。',
+            '强类型：变量必须先声明类型，类型不能随意转换。',
+            '命名用 camelCase，final 定义常量。',
+            'String 是类，不是基本类型；用 + 拼接字符串。'
+          ]
+        },
+        {
+          title: '第 4 章 · 运算符与控制流',
+          body: [
+            'Java 运算符与 C 类似：+ - * / %，比较 == != > <，逻辑 && || !。注意 / 用于整数时是整除，10 / 3 = 3。字符串拼接用 +。',
+            '条件语句 if / else if / else，循环 for / while / do-while，都用小括号包条件、大括号包代码块。增强 for 循环 for (int x : arr) 可遍历数组和集合。',
+            'switch 支持 byte/short/int/char/String 和枚举（Java 7+ 支持 String）。break 跳出 switch，每个 case 后通常要写，否则会"穿透"到下一个 case。'
+          ],
+          code: `public class Control {\n    public static void main(String[] args) {\n        int score = 85;\n        if (score >= 90) {\n            System.out.println("优秀");\n        } else if (score >= 60) {\n            System.out.println("及格");\n        } else {\n            System.out.println("不及格");\n        }\n\n        for (int i = 1; i <= 3; i++) {\n            System.out.println("第 " + i + " 次");\n        }\n\n        int[] nums = {1, 2, 3};\n        for (int n : nums) System.out.print(n + " ");\n    }\n}`,
+          codeCaption: '分支与循环',
+          keyPoints: [
+            '整数 / 是整除，10 / 3 = 3。',
+            'if/else、for/while/do-while 语法与 C 类似。',
+            '增强 for：for (类型 x : 数组/集合) 遍历元素。',
+            'switch 支持 String 与枚举，case 后记得 break。'
+          ]
+        },
+        {
+          title: '第 5 章 · 面向对象：类与对象',
+          body: [
+            '类是 Java 的核心。用 class 定义，包含字段（属性）和方法。构造方法与类名同名、无返回值，在 new 对象时调用，用来初始化。',
+            '三大特性：封装（private 字段 + public 方法访问）、继承（extends）、多态（父类引用指向子类对象）。访问修饰符 public/protected/private/package 控制可见性。',
+            'this 代表当前对象，用来区分成员变量和参数。static 修饰的成员属于类而非对象，用类名直接访问。一个 .java 文件可有多个类，但最多一个 public 类且文件名与它一致。'
+          ],
+          code: `class Student {\n    private String name;\n    private int age;\n\n    public Student(String name, int age) {\n        this.name = name;\n        this.age = age;\n    }\n\n    public void introduce() {\n        System.out.println(name + " 今年 " + age + " 岁");\n    }\n}\n\npublic class OOP {\n    public static void main(String[] args) {\n        Student s = new Student("小明", 20);\n        s.introduce();\n    }\n}`,
+          codeCaption: '定义类与创建对象',
+          keyPoints: [
+            'class 定义类，字段 private 封装，方法 public 暴露。',
+            '构造方法与类同名、无返回值，new 时调用。',
+            'this 代表当前对象，static 成员属于类。',
+            '三大特性：封装、继承、多态。'
+          ]
+        },
+        {
+          title: '第 6 章 · 继承、抽象与接口',
+          body: [
+            '继承用 extends：class Dog extends Animal。子类获得父类非 private 成员，可重写（@Override）方法。super 调用父类构造或方法。Java 只支持单继承。',
+            'abstract 类不能被实例化，可含抽象方法（没有实现，交给子类）。interface 接口定义行为规范，Java 8 起可有默认方法，Java 9 起可有私有方法。类用 implements 实现接口，可实现多个接口。',
+            '抽象类和接口的选择：强调"是什么"用抽象类（is-a），强调"能做什么"用接口（can-do）。现代 Java 更倾向面向接口编程，便于解耦和测试。'
+          ],
+          code: `interface Flyable {\n    void fly();\n}\n\nabstract class Animal {\n    protected String name;\n    public Animal(String name) { this.name = name; }\n    public abstract void sound();\n}\n\nclass Bird extends Animal implements Flyable {\n    public Bird(String name) { super(name); }\n    @Override public void sound() { System.out.println("啾啾"); }\n    @Override public void fly()   { System.out.println(name + " 在飞"); }\n}\n\npublic class Inheritance {\n    public static void main(String[] args) {\n        Bird b = new Bird("小鸟");\n        b.sound(); b.fly();\n    }\n}`,
+          codeCaption: '继承、抽象类与接口',
+          keyPoints: [
+            'extends 继承（单继承），implements 实现接口（可多个）。',
+            '@Override 重写方法，super 调用父类成员。',
+            'abstract 类不可实例化，可含抽象方法。',
+            '面向接口编程：is-a 用抽象类，can-do 用接口。'
+          ]
+        },
+        {
+          title: '第 7 章 · 数组与字符串',
+          body: [
+            '数组是固定长度的同类型容器：int[] nums = new int[5]; 或 int[] nums = {1,2,3};。用 nums[i] 访问元素，索引从 0 开始，越界会抛 ArrayIndexOutOfBoundsException。',
+            'String 是不可变对象——一旦创建就不能修改内容。常用方法：length()、charAt()、substring()、indexOf()、equals()（比较内容，不要用 ==）、trim()、split()。',
+            '需要频繁修改字符串时用 StringBuilder（非线程安全，快）或 StringBuffer（线程安全）。它们用 append() 拼接，避免了 String 反复创建新对象的开销。'
+          ],
+          code: `public class ArraysStrings {\n    public static void main(String[] args) {\n        int[] nums = {3, 1, 4, 1, 5};\n        System.out.println(nums.length);   // 5\n        java.util.Arrays.sort(nums);\n        System.out.println(java.util.Arrays.toString(nums));\n\n        String s = "Hello, Java";\n        System.out.println(s.length());\n        System.out.println(s.substring(7));\n        System.out.println(s.equals("Hello, Java"));  // true\n\n        StringBuilder sb = new StringBuilder();\n        sb.append("Hello").append(" World");\n        System.out.println(sb.toString());\n    }\n}`,
+          codeCaption: '数组与字符串操作',
+          keyPoints: [
+            '数组定长，索引从 0 开始，越界抛异常。',
+            'String 不可变，比较内容用 equals() 而非 ==。',
+            '频繁拼接用 StringBuilder.append()。',
+            'Arrays.sort / Arrays.toString 是常用工具方法。'
+          ]
+        },
+        {
+          title: '第 8 章 · 集合框架（List / Set / Map）',
+          body: [
+            '集合框架（Collection Framework）是 Java 数据处理的核心。List 有序可重复（ArrayList 查询快，LinkedList 增删快）；Set 无序不重复（HashSet 查找快，TreeSet 有序）；Map 存键值对（HashMap 最常用，TreeMap 按key排序）。',
+            '用泛型指定元素类型：List<String> list = new ArrayList<>();。泛型在编译期检查类型，避免类型转换错误。Java 7 起的菱形 <> 可省略右边类型。',
+            '遍历集合用增强 for 或 Iterator。Java 8 起推荐用 Stream 和 forEach。ArrayList 底层是数组，随机访问 O(1)；HashMap 基于哈希表，查找平均 O(1)。理解底层结构有助于选对容器。'
+          ],
+          code: `import java.util.*;\n\npublic class Collections {\n    public static void main(String[] args) {\n        List<String> list = new ArrayList<>();\n        list.add("Java"); list.add("Python");\n        System.out.println(list.get(0));\n\n        Set<Integer> set = new HashSet<>(Arrays.asList(1, 2, 2, 3));\n        System.out.println(set);   // [1, 2, 3] 自动去重\n\n        Map<String, Integer> map = new HashMap<>();\n        map.put("小明", 90);\n        map.put("小红", 95);\n        System.out.println(map.get("小明"));\n\n        for (String s : list) System.out.println(s);\n    }\n}`,
+          codeCaption: 'List、Set、Map 基本用法',
+          keyPoints: [
+            'List 有序可重复，Set 不重复，Map 存键值对。',
+            'ArrayList 查询快，LinkedList 增删快，HashMap 查找快。',
+            '泛型 List<String> 编译期类型检查，菱形 <> 简化书写。',
+            '遍历用增强 for、Iterator 或 forEach。'
+          ]
+        },
+        {
+          title: '第 9 章 · 异常处理',
+          body: [
+            '异常是程序运行时的错误。Java 用 try / catch / finally 处理：可能出错的代码放 try，出错抛出的异常由 catch 捕获，finally 无论是否出错都执行（常用于释放资源）。',
+            '异常分两大类： checked（受检，编译期强制处理，如 IOException）和 unchecked（运行时异常，如 NullPointerException）。catch 要按从子类到父类的顺序排列。',
+            '用 throw 主动抛出异常，方法声明用 throws。try-with-resources（Java 7+）能自动关闭实现了 AutoCloseable 的资源，比 finally 更简洁。不要空吞异常，至少打印日志。'
+          ],
+          code: `import java.io.*;\n\npublic class ExceptionDemo {\n    public static void main(String[] args) {\n        try {\n            int result = 10 / 0;  // 抛 ArithmeticException\n            System.out.println(result);\n        } catch (ArithmeticException e) {\n            System.out.println("除数不能为 0：" + e.getMessage());\n        } finally {\n            System.out.println("清理完毕");\n        }\n\n        // try-with-resources：自动关闭资源\n        try (BufferedReader br = new BufferedReader(new FileReader("a.txt"))) {\n            System.out.println(br.readLine());\n        } catch (IOException e) {\n            e.printStackTrace();\n        }\n    }\n}`,
+          codeCaption: 'try/catch/finally 与 try-with-resources',
+          keyPoints: [
+            'try/catch 捕获异常，finally 必定执行。',
+            'checked 异常编译期强制处理，unchecked 是运行时异常。',
+            'throw 抛异常，throws 声明方法可能抛出的异常。',
+            'try-with-resources 自动关闭资源，优先使用。'
+          ]
+        },
+        {
+          title: '第 10 章 · 泛型',
+          body: [
+            '泛型（Generics）在 Java 5 引入，让类和方法能"与类型无关"。List<String> 只能装 String，编译期就能发现类型错误，取出元素时无需强制转换。',
+            '可以定义泛型类 class Box<T> 和泛型方法 <T> T identity(T x)。通配符 ? 表示未知类型，? extends T 表示 T 或其子类（上界），? super T 表示 T 或其父类（下界）。',
+            '泛型有类型擦除机制——运行时泛型信息被擦除，List<String> 和 List<Integer> 运行时都是 List。这是为了兼容旧版本，也解释了为什么不能 new T()。'
+          ],
+          code: `import java.util.*;\n\nclass Box<T> {\n    private T value;\n    public void set(T v) { value = v; }\n    public T get() { return value; }\n}\n\npublic class Generics {\n    public static <T> T first(List<T> list) {\n        return list.isEmpty() ? null : list.get(0);\n    }\n    public static void main(String[] args) {\n        Box<String> b = new Box<>();\n        b.set("Hello");\n        System.out.println(b.get());\n\n        List<Integer> nums = Arrays.asList(1, 2, 3);\n        System.out.println(first(nums));\n        System.out.println(sum(nums));\n    }\n    static double sum(List<? extends Number> list) {\n        double s = 0;\n        for (Number n : list) s += n.doubleValue();\n        return s;\n    }\n}`,
+          codeCaption: '泛型类、泛型方法与通配符',
+          keyPoints: [
+            '泛型编译期类型检查，免去强制转换。',
+            '可定义泛型类 Box<T> 与泛型方法 <T> T f(T x)。',
+            '通配符 ? extends T 上界，? super T 下界。',
+            '类型擦除：运行时泛型信息被擦除。'
+          ]
+        },
+        {
+          title: '第 11 章 · Lambda 与函数式接口',
+          body: [
+            'Lambda 表达式（Java 8）是匿名函数的简洁写法：(x, y) -> x + y。它让代码更简洁，是函数式编程的基础。语法是 (参数) -> { 方法体 }，单行时可省略大括号和 return。',
+            '函数式接口是只有一个抽象方法的接口，可用 @FunctionalInterface 标注。Lambda 可赋值给函数式接口变量。常用内置接口：Predicate<T>（判断）、Function<T,R>（转换）、Consumer<T>（消费）、Supplier<T>（供给）。',
+            '方法引用是 Lambda 的进一步简化：System.out::println、String::length、List::size。共有四种形式：对象::实例方法、类::静态方法、类::实例方法、类::构造方法。'
+          ],
+          code: `import java.util.*;\nimport java.util.function.*;\n\npublic class LambdaDemo {\n    public static void main(String[] args) {\n        Predicate<Integer> isEven = n -> n % 2 == 0;\n        Function<Integer, Integer> square = n -> n * n;\n        System.out.println(isEven.test(4));\n        System.out.println(square.apply(5));\n\n        List<String> list = Arrays.asList("Banana", "Apple", "Cherry");\n        list.sort((a, b) -> a.compareTo(b));\n        list.forEach(System.out::println);  // 方法引用\n    }\n}`,
+          codeCaption: 'Lambda 表达式与方法引用',
+          keyPoints: [
+            'Lambda：(参数) -> 表达式，简化匿名内部类。',
+            '函数式接口只有一个抽象方法，可用 @FunctionalInterface。',
+            '常用接口：Predicate/Function/Consumer/Supplier。',
+            '方法引用 System.out::println 是 Lambda 的简写。'
+          ],
+          note: 'Lambda 需要 Java 8+。'
+        },
+        {
+          title: '第 12 章 · Stream API',
+          body: [
+            'Stream API（Java 8）以声明式风格处理数据集合。stream() 产生流，中间操作如 filter/map/sorted/distinct/limit 返回新流，终端操作如 collect/toList/count/sum 产生结果。',
+            'Stream 具有惰性求值特性——中间操作不会立即执行，只有遇到终端操作才一次性处理。Stream 不存储数据、不修改源集合，每次操作生成新流。',
+            '常用操作：filter 过滤、map 转换、flatMap 展平、sorted 排序、distinct 去重、groupingBy 分组、reduce 归约。并行流 parallelStream() 可自动并行处理大数据,但要注意线程安全。'
+          ],
+          code: `import java.util.*;\nimport java.util.stream.*;\n\npublic class StreamDemo {\n    public static void main(String[] args) {\n        List<Integer> nums = Arrays.asList(1, 2, 3, 4, 5, 6);\n        int sum = nums.stream()\n                      .filter(n -> n % 2 == 0)\n                      .mapToInt(n -> n * n)\n                      .sum();\n        System.out.println(sum);  // 4 + 16 + 36 = 56\n\n        List<String> names = Arrays.asList("Tom", "Jerry", "Alice");\n        List<String> upper = names.stream()\n                                  .map(String::toUpperCase)\n                                  .sorted()\n                                  .collect(Collectors.toList());\n        System.out.println(upper);\n    }\n}`,
+          codeCaption: 'Stream 过滤、映射与收集',
+          keyPoints: [
+            'Stream 分中间操作（filter/map/sorted）和终端操作（collect/sum）。',
+            '惰性求值：遇到终端操作才真正执行。',
+            'Stream 不修改源集合，每次生成新流。',
+            'groupingBy 分组、reduce 归约是高级用法。'
+          ]
+        },
+        {
+          title: '第 13 章 · 日期时间 API',
+          body: [
+            'Java 8 引入 java.time 包，彻底改进了旧 Date/Calendar 的诸多缺陷。核心类：LocalDate（日期）、LocalTime（时间）、LocalDateTime（日期时间）、Instant（时间戳）、Duration（时长）、Period（日期间隔）。',
+            'java.time 是不可变且线程安全的。用 now() 获取当前时间，of() 创建指定时间，plusXxx/minusXxx 做加减。DateTimeFormatter 负责格式化和解析，替代旧的 SimpleDateFormat。',
+            'ZonedDateTime 处理带时区的日期时间。旧代码里遇到 java.util.Date，可用 Instant.ofEpochMilli() 与 java.time 互转。'
+          ],
+          code: `import java.time.*;\nimport java.time.format.*;\n\npublic class DateTimeDemo {\n    public static void main(String[] args) {\n        LocalDate today = LocalDate.now();\n        LocalDate birthday = LocalDate.of(2000, 5, 20);\n        System.out.println(today);\n        System.out.println(today.plusDays(7));\n\n        LocalDateTime now = LocalDateTime.now();\n        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");\n        System.out.println(now.format(fmt));\n\n        Period p = Period.between(birthday, today);\n        System.out.println("已生活 " + p.getYears() + " 年");\n    }\n}`,
+          codeCaption: 'java.time 日期时间处理',
+          keyPoints: [
+            'java.time 不可变、线程安全，替代 Date/Calendar。',
+            'LocalDate/LocalTime/LocalDateTime/Instant 各司其职。',
+            'DateTimeFormatter 格式化与解析，线程安全。',
+            'Period 日期间隔，Duration 时长。'
+          ]
+        },
+        {
+          title: '第 14 章 · 文件 IO 与 NIO',
+          body: [
+            '传统 IO 基于流：InputStream/OutputStream（字节）、Reader/Writer（字符）。常用 BufferedReader 读文本、BufferedWriter 写文本，配合 try-with-resources 自动关闭。',
+            'NIO（Java 7 的 NIO.2）提供 Path、Files、Paths 类，更现代高效。Files.readAllLines(path) 一次读所有行，Files.write(path, lines) 写文件，Files.exists() 判断存在。',
+            'Path 表示路径，Paths.get() 或 Path.of()（Java 11+）创建。NIO 还支持内存映射文件、通道（Channel）和缓冲区（Buffer），适合大文件和高性能场景。'
+          ],
+          code: `import java.nio.file.*;\nimport java.util.*;\n\npublic class FileDemo {\n    public static void main(String[] args) throws Exception {\n        Path path = Path.of("demo.txt");\n        Files.writeString(path, "你好，Java！\\n第二行");\n\n        List<String> lines = Files.readAllLines(path);\n        for (String line : lines) System.out.println(line);\n\n        System.out.println("文件存在：" + Files.exists(path));\n        System.out.println("大小：" + Files.size(path) + " 字节");\n    }\n}`,
+          codeCaption: 'NIO.2 读写文件',
+          keyPoints: [
+            '传统 IO 用流，NIO.2 用 Path + Files。',
+            'Files.readAllLines/readString/writeString 简洁高效。',
+            'Path.of() 创建路径（Java 11+）。',
+            '配合 try-with-resources 自动关闭资源。'
+          ]
+        },
+        {
+          title: '第 15 章 · 多线程与并发基础',
+          body: [
+            'Java 从语言层面支持多线程。创建线程有两种方式：继承 Thread 类或实现 Runnable 接口（推荐，因为 Java 单继承）。用 Thread t = new Thread(() -> {...}); t.start(); 启动。',
+            '线程安全是并发的核心问题。多个线程访问共享数据时可能出错。用 synchronized 关键字加锁，或用 java.util.concurrent.atomic 包的原子类（如 AtomicInteger）。',
+            '线程池（ExecutorService）复用线程，避免频繁创建销毁的开销，是生产环境推荐方式。常见类型：newFixedThreadPool、newCachedThreadPool。Future 表示异步计算的结果。'
+          ],
+          code: `import java.util.concurrent.*;\nimport java.util.concurrent.atomic.*;\n\npublic class ThreadDemo {\n    static AtomicInteger counter = new AtomicInteger(0);\n    public static void main(String[] args) throws Exception {\n        Runnable task = () -> {\n            for (int i = 0; i < 1000; i++) counter.incrementAndGet();\n        };\n        Thread t1 = new Thread(task);\n        Thread t2 = new Thread(task);\n        t1.start(); t2.start();\n        t1.join(); t2.join();\n        System.out.println(counter.get());  // 2000\n\n        ExecutorService pool = Executors.newFixedThreadPool(4);\n        Future<Integer> f = pool.submit(() -> 42);\n        System.out.println(f.get());\n        pool.shutdown();\n    }\n}`,
+          codeCaption: '线程、原子类与线程池',
+          keyPoints: [
+            '实现 Runnable 比继承 Thread 更灵活。',
+            '用 synchronized 或原子类保证线程安全。',
+            '线程池复用线程，是生产环境推荐方式。',
+            'Future 表示异步计算结果，join 等待线程结束。'
+          ]
+        },
+        {
+          title: '第 16 章 · JVM、内存与性能',
+          body: [
+            '理解 JVM 是进阶 Java 的必经之路。JVM 内存分堆（Heap，存放对象）和栈（Stack，存放局部变量和调用帧），还有方法区、程序计数器、本地方法栈。',
+            '垃圾回收（GC）自动管理堆内存。对象从新生代（Eden → Survivor）晋升到老年代。常见收集器：Serial、Parallel、CMS（已废弃）、G1（JDK 9+ 默认）、ZGC（低延迟）。',
+            '类加载机制遵循双亲委派模型：Bootstrap → Extension → Application ClassLoader。理解这些有助于排查 OutOfMemoryError、内存泄漏和性能问题。常用工具：jcmd、jstack、jmap、VisualVM。'
+          ],
+          code: `public class JVMDemo {\n    static final int MB = 1024 * 1024;\n    public static void main(String[] args) {\n        Runtime rt = Runtime.getRuntime();\n        System.out.println("处理器核心数：" + rt.availableProcessors());\n        System.out.println("最大堆内存：" + rt.maxMemory() / MB + " MB");\n        System.out.println("当前堆内存：" + rt.totalMemory() / MB + " MB");\n        System.out.println("空闲堆内存：" + rt.freeMemory() / MB + " MB");\n\n        // 观察 GC：运行时加 -XX:+PrintGCDetails（旧）或 -Xlog:gc（新）\n        byte[] big = new byte[10 * MB];\n        System.out.println("分配后空闲：" + rt.freeMemory() / MB + " MB");\n    }\n}`,
+          codeCaption: '观察 JVM 运行时内存',
+          keyPoints: [
+            'JVM 内存分堆（对象）和栈（局部变量），还有方法区等。',
+            'GC 自动回收堆内存，对象从新生代晋升老年代。',
+            'G1 是 JDK 9+ 默认收集器，ZGC 主打低延迟。',
+            '双亲委派是类加载机制，工具：jcmd/jstack/jmap。'
+          ]
+        },
+        {
+          title: '第 17 章 · 现代 Java 特性（8 → 21）',
+          body: [
+            'Java 9 起改为每六个月发布一次，LTS（长期支持）版本为 8、11、17、21、25。从 Java 8 到 21 有许多提升开发体验的特性，值得系统掌握。',
+            '重要特性：Java 10 的 var（局部变量类型推断）、Java 11 的新 HTTP Client 与单文件运行、Java 14 的 switch 表达式、Java 15 的文本块、Java 16 的 record（记录类）、Java 17 的 sealed classes（密封类）。',
+            'Java 21 的虚拟线程（Project Loom）是重大突破——它大幅降低并发成本，让"一个请求一个线程"的开发模式重新高效。还有 switch 模式匹配正式化、序列化集合等。'
+          ],
+          code: `// record：Java 16+ 一行定义不可变数据类\nrecord Point(int x, int y) {}\n\npublic class ModernJava {\n    public static void main(String[] args) throws Exception {\n        var p = new Point(3, 4);   // var：Java 10+ 类型推断\n        System.out.println(p);     // Point[x=3, y=4]\n\n        // switch 表达式：Java 14+\n        int day = 3;\n        String name = switch (day) {\n            case 1 -> "周一";\n            case 2 -> "周二";\n            case 3 -> "周三";\n            default -> "其他";\n        };\n        System.out.println(name);\n\n        // 虚拟线程：Java 21+\n        try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {\n            executor.submit(() -> System.out.println("虚拟线程运行中"));\n        }\n    }\n}`,
+          codeCaption: 'var、record、switch 表达式与虚拟线程',
+          keyPoints: [
+            'LTS 版本：8/11/17/21/25，每六个月发一次新版。',
+            'var（10）、record（16）、switch 表达式（14）、文本块（15）。',
+            'sealed classes（17）限制可继承的类。',
+            '虚拟线程（21）大幅降低高并发成本。'
+          ],
+          note: '虚拟线程需 Java 21+；record 需 Java 16+。用 javac --release 17 等指定目标版本。'
+        },
+        {
+          title: '第 18 章 · 构建工具与工程实践',
+          body: [
+            '真实项目用构建工具管理依赖和构建流程。Maven 用 pom.xml 配置，Gradle 用 build.gradle（Groovy/Kotlin DSL），后者更灵活高效。主流 IDE（IntelliJ IDEA）都深度集成。',
+            '依赖从 Maven Central 仓库下载，声明坐标 groupId:artifactId:version 即可引入第三方库。常用框架：Spring Boot（后端）、MyBatis（持久层）、JUnit（测试）、Logback（日志）。',
+            '工程实践：遵循命名规范、写单元测试（JUnit）、用 Git 做版本控制、用日志而非 System.out 调试。代码风格可参考 Google Java Style Guide。保持持续学习，多读优秀开源项目源码。'
+          ],
+          code: `// build.gradle 示例（Gradle Kotlin DSL）\nplugins {\n    java\n    id("org.springframework.boot") version "3.2.0"\n}\nrepositories { mavenCentral() }\ndependencies {\n    implementation("org.springframework.boot:spring-boot-starter-web")\n    testImplementation("org.junit.jupiter:junit-jupiter:5.10.0")\n}\ntasks.test { useJUnitPlatform() }\n\n// JUnit 测试示例\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nclass CalculatorTest {\n    @Test void testAdd() { assertEquals(5, 2 + 3); }\n}`,
+          codeCaption: 'Gradle 构建配置与单元测试',
+          keyPoints: [
+            'Maven 用 pom.xml，Gradle 用 build.gradle，管理依赖与构建。',
+            '依赖来自 Maven Central，声明 groupId:artifactId:version。',
+            '常用框架：Spring Boot、MyBatis、JUnit、Logback。',
+            '写测试、用 Git、遵循代码规范、读开源源码。'
+          ]
+        },
+        {
+          title: '第 19 章 · 综合实践与下一步',
+          body: [
+            '至此你已掌握 Java 核心知识体系：基础语法 → 面向对象 → 集合 → 异常 → 泛型 → 函数式 → IO → 并发 → JVM → 现代特性。这条路径是 Java 的，也是多数静态类型语言的共同骨架。',
+            '接下来做真实项目巩固：写一个命令行记账本（练集合与 IO）、一个小型 Web API（练 Spring Boot）、一个多线程下载器（练并发）。写的过程中学会用调试器、性能分析工具与单元测试。',
+            'Java 生态庞大而成熟，企业应用主力。想深入可继续研究：Spring 全家桶、JVM 调优、分布式与微服务、并发编程（JMM），也可看看本站受 Java 影响的 C#、Kotlin、Scala 等语言。编程能力的提升，终究靠不断写代码与解决问题。'
+          ],
+          keyPoints: [
+            '核心：语法 → 面向对象 → 集合 → 泛型 → 函数式 → 并发 → JVM。',
+            '通过真实项目（记账本、Web API、下载器）巩固。',
+            '善用调试器、性能分析与单元测试。',
+            '深入方向：Spring、JVM 调优、分布式、JMM。'
+          ]
+        }
+      ]
     }
   ]
 });
@@ -1310,32 +1795,253 @@ LANG_REGISTRY.push({
 
   tutorials: [
     {
-      title: 'JavaScript 入门：第一个程序',
-      level: '入门',
-      desc: '从变量、模板字符串到箭头函数，写一段会运行的代码。',
-      code: `const name = "LangRings";\nconsole.log(\`Hello, \${name}!\`);\n\n// 箭头函数\nconst greet = (who) => \`Hi, \${who}\`;\nconsole.log(greet("JS"));` ,
-      note: '用浏览器控制台或 Node.js 均可运行。'
-    },
-    {
-      title: 'ES6 解构与展开语法',
-      level: '中级',
-      desc: '用解构赋值与展开运算符写出简洁优雅的代码。',
-      code: `const user = { name: "Ann", age: 25, city: "Beijing" };\nconst { name, age } = user;          // 解构\nconst { city: location } = user;     // 重命名\n\nconst nums = [1, 2, 3];\nconst copy = [...nums, 4, 5];        // 展开\nconsole.log(name, age, location, copy);`,
-      note: '解构与展开是 ES6 特性，现代浏览器与 Node.js 均原生支持。'
-    },
-    {
-      title: 'async/await 异步编程',
-      level: '进阶',
-      desc: '用 async/await 优雅地处理异步任务，告别回调地狱。',
-      code: `function delay(ms) {\n    return new Promise(resolve => setTimeout(resolve, ms));\n}\n\nasync function run() {\n    console.log("开始");\n    await delay(1000);\n    console.log("1 秒后");\n    const data = await Promise.resolve(42);\n    console.log("结果:", data);\n}\nrun();`,
-      note: 'async/await 自 ES2017 引入，本质是 Promise 的语法糖。'
-    },
-    {
-      title: '可选链与空值合并',
-      level: '入门',
-      desc: '用 ?. 和 ?? 安全访问深层属性、设置默认值，避免运行时报错。',
-      code: `const user = { profile: { name: "Ann" } };\n\n// 可选链：属性不存在时返回 undefined 而非报错\nconsole.log(user?.profile?.name);   // "Ann"\nconsole.log(user?.address?.city);   // undefined\n\n// 空值合并：仅在 null/undefined 时用默认值\nconst count = user.count ?? 0;\nconsole.log(count);  // 0`,
-      note: '可选链 ?. 与空值合并 ?? 是 ES2020 特性。'
+      id: 'javascript-zero',
+      title: 'JavaScript 零基础完整教程',
+      desc: '从第一行代码到函数、对象、DOM、异步与现代特性，循序渐进掌握 JavaScript 核心。学完可独立编写前端交互与小工具。',
+      level: '系统课程',
+      chapters: [
+        {
+          title: '第 1 章 · 认识 JavaScript',
+          body: [
+            'JavaScript 由 Brendan Eich 于 1995 在网景（Netscape）用 10 天设计出来，最初叫 LiveScript，后为借 Java 之势改名 JavaScript。它与 Java 没有血缘关系，名字只是当年的营销策略。',
+            '1997 年网景将其提交给 ECMA 标准化，产出 ECMA-262，即 ECMAScript。ECMAScript 是语言规格，JavaScript 是其最广为人知的实现。2015 年发布 ES6（ES2015）后改为每年一版。',
+            'JavaScript 最初只是浏览器的脚本语言，2009 年 Node.js 诞生后走出浏览器，进入服务端。如今凭借 npm 生态与 React/Vue 等框架，它覆盖前后端、桌面、移动端，是使用最广泛的语言之一。'
+          ],
+          keyPoints: [
+            'JavaScript 1995 年由 Brendan Eich 用 10 天创造，与 Java 无关。',
+            'ECMAScript 是标准，JavaScript 是实现；ES6（2015）后每年一版。',
+            'Node.js（2009）让 JS 走出浏览器进入服务端。',
+            '如今覆盖前后端、桌面、移动端，生态庞大。'
+          ]
+        },
+        {
+          title: '第 2 章 · 运行环境与第一个程序',
+          body: [
+            '运行 JavaScript 有两种常见方式：在浏览器控制台（F12 打开开发者工具）直接输入代码，或安装 Node.js 后用 node 文件名.js 执行。推荐装 Node.js（LTS 版），它自带 npm 包管理器。',
+            '新建 hello.js，用 console.log 输出。console.log 是最常用的调试输出函数，相当于 Python 的 print、C 的 printf。',
+            'JavaScript 是解释型、动态类型语言，代码从上到下执行。文件用 .js 后缀。在浏览器里，JS 通常通过 <script> 标签嵌入 HTML；在 Node.js 里直接作为脚本运行。'
+          ],
+          code: `// hello.js\nconst name = "LangRings";\nconsole.log("Hello, " + name + "!");\nconsole.log(\`你好，\${name}！\`);  // 模板字符串\n\n// 运行：node hello.js`,
+          codeCaption: '第一个 JavaScript 程序',
+          keyPoints: [
+            '用浏览器控制台或 Node.js 运行 JS。',
+            'console.log 输出到控制台，是调试好帮手。',
+            '源文件以 .js 结尾，用 node 文件名.js 执行。',
+            '模板字符串用反引号和 ${}，可嵌入变量。'
+          ]
+        },
+        {
+          title: '第 3 章 · 变量与数据类型',
+          body: [
+            '用 var / let / const 声明变量。现代代码只用 let（可重新赋值）和 const（常量，不可重新赋值），var 是遗留语法有变量提升等问题，避免使用。',
+            '数据类型分两类：原始类型（number、string、boolean、null、undefined、symbol、bigint）和对象类型（Object、Array、Function 等）。number 统一表示整数和浮点，不区分 int/float。',
+            '用 typeof 查看类型。JS 是弱类型、动态类型语言，变量可随时改变类型，运算时会自动类型转换——这带来灵活也带来坑，比如 "5" + 3 = "53" 而 "5" - 3 = 2。'
+          ],
+          code: `let age = 25;              // number\nconst name = "小明";        // string\nlet isStudent = true;      // boolean\nlet nothing = null;\nlet notDefined;            // undefined\n\nconsole.log(typeof age);   // "number"\nconsole.log("5" + 3);      // "53"（拼接）\nconsole.log("5" - 3);      // 2（减法转数字）\n\nage = "二十五";            // 可改变类型\nconsole.log(age);`,
+          codeCaption: '变量声明与类型',
+          keyPoints: [
+            '只用 let 和 const，不用 var。',
+            '原始类型：number/string/boolean/null/undefined/symbol/bigint。',
+            'number 统一表示整数和浮点。',
+            '弱类型会自动转换，"5"+3 与 "5"-3 结果不同。'
+          ]
+        },
+        {
+          title: '第 4 章 · 运算符与控制流',
+          body: [
+            'JS 运算符与其他语言类似：+ - * / % **（幂）。比较运算符要区分 ==（会类型转换）和 ===（严格相等，类型也要相同）——日常一律用 === 避免隐晦 bug。',
+            '条件语句 if/else if/else，循环 for/while/do-while，还有 for...of（遍历可迭代对象的值）和 for...in（遍历对象的键）。语法与 C/Java 相似，用大括号包代码块。',
+            '逻辑运算符 && || !，三元运算符 cond ? a : b。空值合并 ??（ES2020）和可选链 ?. 是处理默认值的现代写法。switch 用严格比较匹配 case。'
+          ],
+          code: `let score = 85;\nif (score >= 90) {\n  console.log("优秀");\n} else if (score >= 60) {\n  console.log("及格");\n} else {\n  console.log("不及格");\n}\n\nconsole.log(5 == "5");   // true（类型转换）\nconsole.log(5 === "5");  // false（严格相等）\n\nconst arr = [10, 20, 30];\nfor (const x of arr) console.log(x);  // for...of 遍历值\n\nfor (let i = 0; i < 3; i++) console.log(i);`,
+          codeCaption: '条件、循环与严格相等',
+          keyPoints: [
+            '一律用 === 而非 ==，避免隐式类型转换的坑。',
+            'for...of 遍历值，for...in 遍历键。',
+            '逻辑 && || !，三元 cond ? a : b。',
+            '空值合并 ?? 与可选链 ?. 处理默认值。'
+          ]
+        },
+        {
+          title: '第 5 章 · 函数',
+          body: [
+            '函数用 function 关键字或箭头函数定义。箭头函数（ES6）更简洁：const add = (a, b) => a + b;。单行可省略 return 和大括号，多个参数要加小括号。',
+            'JS 函数支持默认参数 function f(x = 10)、剩余参数 ...args（类似 Python 的 *args）。函数可以返回任何值，没有 return 时返回 undefined。',
+            '箭头函数与普通函数的关键区别是 this 的绑定：箭头函数没有自己的 this，会捕获外层作用域的 this。这让它在回调中表现更符合直觉，但也意味着不能用作构造函数。'
+          ],
+          code: `// 普通函数\nfunction greet(name) {\n  return "你好，" + name;\n}\n\n// 箭头函数\nconst square = x => x * x;\nconst add = (a, b = 10) => a + b;\n\nconsole.log(greet("小明"));\nconsole.log(square(5));   // 25\nconsole.log(add(3));      // 13\n\n// 剩余参数\nfunction sum(...nums) {\n  return nums.reduce((a, b) => a + b, 0);\n}\nconsole.log(sum(1, 2, 3));  // 6`,
+          codeCaption: '普通函数与箭头函数',
+          keyPoints: [
+            '箭头函数 (参数) => 表达式更简洁。',
+            '支持默认参数、剩余参数 ...args。',
+            '无 return 时返回 undefined。',
+            '箭头函数没有自己的 this，不能作构造函数。'
+          ]
+        },
+        {
+          title: '第 6 章 · 数组与常用方法',
+          body: [
+            '数组用方括号定义：const arr = [1, 2, 3];。length 属性获取长度，索引从 0 开始。数组是动态的，可随时 push/pop 增删元素，不像 C 数组定长。',
+            'JS 数组有强大的高阶方法：map（映射）、filter（过滤）、reduce（归约）、forEach（遍历）、find、some、every、sort、slice、splice。掌握这些是函数式风格编程的关键。',
+            '注意 sort() 默认按字符串排序，数字排序要传比较器 (a, b) => a - b。map/filter 返回新数组，不修改原数组；splice 会修改原数组。理解"是否改变原数组"很重要。'
+          ],
+          code: `const nums = [5, 2, 9, 1, 6];\nconsole.log(nums.length);\n\nconst evens = nums.filter(n => n % 2 === 0);  // 过滤\nconst squares = nums.map(n => n * n);          // 映射\nconst total = nums.reduce((sum, n) => sum + n, 0);  // 归约\n\nconsole.log(evens);    // [2, 6]\nconsole.log(squares);  // [25, 4, 81, 1, 36]\nconsole.log(total);    // 23\n\nconst sorted = [...nums].sort((a, b) => a - b);\nconsole.log(sorted);   // [1, 2, 5, 6, 9]`,
+          codeCaption: '数组高阶方法',
+          keyPoints: [
+            'map/filter/reduce 是核心高阶方法。',
+            '数字排序需传比较器 (a,b) => a-b。',
+            'map/filter 返回新数组，不修改原数组。',
+            'splice 修改原数组，slice 返回新数组。'
+          ]
+        },
+        {
+          title: '第 7 章 · 对象与解构',
+          body: [
+            '对象用花括号定义，是键值对的集合：const user = { name: "小明", age: 25 };。用点号 user.name 或方括号 user["name"] 访问属性。值可以是任意类型，包括函数（此时叫方法）。',
+            '解构赋值（ES6）能从对象或数组中提取值并赋给变量：const { name, age } = user;。可重命名 const { name: n } = user;，可设默认值 const { city = "北京" } = user;。',
+            '展开运算符 ... 用于复制和合并：const copy = { ...user };、const merged = { ...a, ...b };。数组也可用展开。这些是现代 JS 日常编码的高频语法。'
+          ],
+          code: `const user = { name: "小明", age: 25, city: "北京" };\nconsole.log(user.name);        // 点号访问\nconsole.log(user["age"]);      // 方括号访问\n\n// 解构\nconst { name, age } = user;\nconst { city: location } = user;  // 重命名\nconsole.log(name, age, location);\n\n// 展开与合并\nconst copy = { ...user };\nconst extra = { ...user, job: "工程师" };\n\nconst nums = [1, 2, 3];\nconst extended = [...nums, 4, 5];  // [1,2,3,4,5]`,
+          codeCaption: '对象、解构与展开',
+          keyPoints: [
+            '对象是键值对，用 . 或 [] 访问属性。',
+            '解构 const { a, b } = obj 提取属性，可重命名与设默认值。',
+            '展开 ... 用于复制、合并对象与数组。',
+            '方法是值为函数的属性。'
+          ]
+        },
+        {
+          title: '第 8 章 · 类与面向对象',
+          body: [
+            'ES6 引入 class 语法（本质是原型的语法糖）。用 class 定义类，constructor 是构造方法，this 代表实例。方法直接写在类体里，不需要 function 关键字。',
+            '继承用 extends 和 super：class Dog extends Animal { constructor() { super(); } }。子类可重写父类方法，用 super.method() 调用父类实现。',
+            '静态方法用 static 定义，通过类名调用。getter/setter 用 get/set 定义，访问时像属性。私有字段用 # 前缀（较新特性）。理解 class 背后是原型链，有助于深入掌握 JS 对象模型。'
+          ],
+          code: `class Animal {\n  constructor(name) { this.name = name; }\n  speak() { return "..."; }\n}\n\nclass Dog extends Animal {\n  constructor(name) { super(name); }\n  speak() { return \`\${this.name}：汪汪！\`; }\n  static kind() { return "犬科"; }\n}\n\nconst dog = new Dog("小黑");\nconsole.log(dog.speak());\nconsole.log(Dog.kind());`,
+          codeCaption: 'class、继承与静态方法',
+          keyPoints: [
+            'class 是原型的语法糖，constructor + this 初始化。',
+            'extends 继承，super 调用父类构造或方法。',
+            'static 静态方法通过类名调用。',
+            '私有字段用 # 前缀（较新特性）。'
+          ]
+        },
+        {
+          title: '第 9 章 · DOM 与事件',
+          body: [
+            'DOM（文档对象模型）把 HTML 文档表示成树，JS 通过它操作页面。document.getElementById()、querySelector() 查找元素，用 .textContent 改文本、.innerHTML 改 HTML、.style 改样式。',
+            'createElement() 创建元素，appendChild() 添加节点，remove() 删除。修改 DOM 会触发浏览器重新渲染，频繁操作要考虑性能，可先用 DocumentFragment 批量处理。',
+            '事件是用户交互的响应机制。addEventListener("click", handler) 绑定事件处理函数。常见事件：click、input、submit、keydown。事件对象 event 包含触发信息，preventDefault() 阻止默认行为。'
+          ],
+          code: `// 假设页面有 <button id="btn">点击</button> 和 <p id="out"></p>\nconst btn = document.getElementById("btn");\nconst out = document.querySelector("#out");\n\nlet count = 0;\nbtn.addEventListener("click", () => {\n  count++;\n  out.textContent = \`点击了 \${count} 次\`;\n  out.style.color = "teal";\n});\n\n// 创建并添加元素\nconst item = document.createElement("li");\nitem.textContent = "新项目";\ndocument.querySelector("ul").appendChild(item);`,
+          codeCaption: 'DOM 查询、修改与事件绑定',
+          keyPoints: [
+            'DOM 是 HTML 的树形表示，querySelector 查找元素。',
+            'textContent 改文本，innerHTML 改 HTML，style 改样式。',
+            'addEventListener 绑定事件，event 含触发信息。',
+            'preventDefault() 阻止默认行为（如表单提交）。'
+          ],
+          note: '本章代码需在浏览器环境运行，Node.js 中没有 document 对象。'
+        },
+        {
+          title: '第 10 章 · 异步编程：Promise',
+          body: [
+            'JavaScript 是单线程的，异步操作（网络请求、定时器）不阻塞主线程。回调是早期的异步方案，但层层嵌套会形成"回调地狱"，难以维护。',
+            'Promise（ES6）代表一个将来会有结果的对象，有三种状态：pending（进行中）、fulfilled（成功）、rejected（失败）。用 new Promise((resolve, reject) => {...}) 创建，用 .then() 处理成功、.catch() 处理失败、.finally() 收尾。',
+            'Promise 支持链式调用，then 返回新 Promise，把异步操作串成流水线。Promise.all 并发执行多个 Promise 并等待全部完成，Promise.race 取最先完成的。'
+          ],
+          code: `function fetchData(ms) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (ms < 0) reject(new Error("无效时间"));\n      else resolve(\`耗时 \${ms}ms 完成\`);\n    }, ms);\n  });\n}\n\nfetchData(1000)\n  .then(result => { console.log(result); return result.length; })\n  .then(len => console.log("长度：", len))\n  .catch(err => console.error(err.message))\n  .finally(() => console.log("结束"));\n\nPromise.all([fetchData(100), fetchData(200)])\n  .then(results => console.log(results));`,
+          codeCaption: 'Promise 创建与链式调用',
+          keyPoints: [
+            'Promise 三态：pending / fulfilled / rejected。',
+            '.then 处理成功，.catch 处理失败，.finally 收尾。',
+            'then 返回新 Promise，可链式调用。',
+            'Promise.all 并发等待全部，race 取最先完成。'
+          ]
+        },
+        {
+          title: '第 11 章 · async/await',
+          body: [
+            'async/await（ES2017）是 Promise 的语法糖，让异步代码写起来像同步代码。async 函数返回 Promise，await 只能在 async 函数内使用，会暂停执行直到 Promise 敲定，然后返回其结果。',
+            'try/catch 可以像处理同步错误一样捕获 await 抛出的异常，比 .catch() 链更直观。顺序执行的多个 await 会依次等待；若互不依赖，用 Promise.all 并发能显著提升效率。',
+            'await 只在等待时让出线程，不阻塞主线程。理解"async 函数总是返回 Promise"很关键：即使 return 一个普通值，也会被包装成 resolved Promise。'
+          ],
+          code: `function delay(ms) {\n  return new Promise(resolve => setTimeout(resolve, ms));\n}\n\nasync function run() {\n  console.log("开始");\n  await delay(1000);\n  console.log("1 秒后");\n  try {\n    const data = await Promise.resolve(42);\n    console.log("结果：", data);\n  } catch (err) {\n    console.error(err);\n  }\n}\n\n// 并发：互不依赖的任务用 Promise.all\nasync function concurrent() {\n  const [a, b] = await Promise.all([delay(100), delay(200)]);\n  console.log("都完成了", a, b);\n}\n\nrun(); concurrent();`,
+          codeCaption: 'async/await 与并发',
+          keyPoints: [
+            'async 函数返回 Promise，await 等待 Promise 结果。',
+            '用 try/catch 捕获 await 的错误。',
+            '互不依赖的任务用 Promise.all 并发。',
+            'await 让出线程但不阻塞主线程。'
+          ],
+          note: 'async/await 自 ES2017 引入，本质是 Promise 的语法糖。'
+        },
+        {
+          title: '第 12 章 · 模块系统',
+          body: [
+            'ES6 引入官方模块系统，用 export 导出、import 导入。命名导出 export const x = 1; 对应 import { x } from "./a.js";。默认导出 export default 对应 import x from "./a.js"; 可任意命名。',
+            '浏览器中使用模块要在 <script> 标签加 type="module"。Node.js 中要么用 .mjs 后缀，要么在 package.json 里设置 "type": "module"。',
+            '模块有独立作用域，顶层变量不会污染全局。模块是静态加载的（在编译期确定依赖），支持 tree-shaking（打包时去掉未用代码）。import 语句会被提升，可在文件任意位置书写（但约定放顶部）。'
+          ],
+          code: `// math.js（模块文件）\nexport const PI = 3.14159;\nexport function square(x) { return x * x; }\nexport default function add(a, b) { return a + b; }\n\n// main.js\nimport add, { PI, square } from "./math.js";\nconsole.log(add(2, 3));      // 5\nconsole.log(square(4));      // 16\nconsole.log(PI);\n\n// 浏览器：<script type="module" src="main.js"></script>\n// Node.js：package.json 中 "type": "module"`,
+          codeCaption: 'export 与 import',
+          keyPoints: [
+            'export 导出，import 导入，支持命名与默认导出。',
+            '浏览器用 <script type="module">，Node.js 用 .mjs 或 type:module。',
+            '模块有独立作用域，不污染全局。',
+            '静态加载，支持 tree-shaking。'
+          ]
+        },
+        {
+          title: '第 13 章 · 现代语法特性（ES6 之后）',
+          body: [
+            'ES6 之后每年都有新特性。实用的有：解构与展开、可选链 ?.（ES2020，安全访问深层属性）、空值合并 ??（ES2020，仅 null/undefined 时用默认值）、BigInt（大整数）、私有字段 #x、逻辑赋值运算符 ??=。',
+            '可选链 user?.address?.city 在属性不存在时返回 undefined 而非报错。空值合并 count ?? 0 只在 count 为 null/undefined 时用 0，而 || 会把 0、"" 也当假值——这是关键区别。',
+            '还有 Object.fromEntries()、Array.flat()/flatMap()、String.replaceAll()、Promise.allSettled()/any() 等实用方法。日常不必死记，用到时查 MDN 即可。'
+          ],
+          code: `const user = { profile: { name: "小明" } };\n\n// 可选链：安全访问\nconsole.log(user?.profile?.name);   // "小明"\nconsole.log(user?.address?.city);   // undefined（不报错）\n\n// 空值合并：仅 null/undefined 时用默认值\nconsole.log(0 ?? 10);    // 0\nconsole.log(0 || 10);    // 10（区别！）\nconsole.log(null ?? 10); // 10\n\n// 其他实用方法\nconsole.log([1, [2, 3]].flat());       // [1, 2, 3]\nconsole.log("a-b-c".replaceAll("-", ""));  // "abc"`,
+          codeCaption: '可选链、空值合并与实用方法',
+          keyPoints: [
+            '可选链 ?. 安全访问深层属性，不存在返回 undefined。',
+            '空值合并 ?? 只在 null/undefined 时用默认值，|| 会把 0/"" 也当假。',
+            'BigInt 表示超大整数，私有字段用 #x。',
+            '实用方法：flat / replaceAll / fromEntries / allSettled。'
+          ]
+        },
+        {
+          title: '第 14 章 · Node.js 与工具链',
+          body: [
+            'Node.js 让 JavaScript 运行在服务端，基于 V8 引擎，2009 年由 Ryan Dahl 创造。它采用事件驱动、非阻塞 I/O，特别适合高并发网络应用。',
+            'npm 是 Node 的包管理器，npm init 初始化项目生成 package.json，npm install 安装依赖。node_modules 存放依赖包，package-lock.json 锁定版本。常用命令还有 npm run、npx。',
+            '现代前端工程化离不开构建工具：Vite（快速开发服务器与打包）、Webpack（老牌打包器）、Babel（转译新语法兼容旧浏览器）、TypeScript（给 JS 加静态类型）。这些工具让 JS 能支撑大型项目。'
+          ],
+          code: `// Node.js 读取文件\nimport fs from "node:fs/promises";\n\nasync function main() {\n  const text = await fs.readFile("data.txt", "utf-8");\n  console.log(text);\n  await fs.writeFile("out.txt", "已处理：" + text.length + " 字符");\n}\nmain();\n\n/*  package.json 示例\n{\n  "name": "my-app",\n  "type": "module",\n  "scripts": { "dev": "vite", "build": "vite build" },\n  "dependencies": { "express": "^4.18.0" }\n}\n*/`,
+          codeCaption: 'Node.js 文件操作与 package.json',
+          keyPoints: [
+            'Node.js 基于 V8，事件驱动、非阻塞 I/O，适合服务端。',
+            'npm init / npm install 管理依赖，package.json 是项目清单。',
+            'node_modules 存依赖，package-lock.json 锁版本。',
+            '构建工具：Vite / Webpack / Babel / TypeScript。'
+          ]
+        },
+        {
+          title: '第 15 章 · 综合实践与下一步',
+          body: [
+            '至此你已掌握 JavaScript 核心知识体系：基础语法 → 函数 → 数组对象 → 类 → DOM → 异步 → 模块 → 现代特性 → 工具链。这条路径是 JS 的，也是多数动态语言的共同骨架。',
+            '接下来做真实项目巩固：写一个待办清单（练 DOM 与事件）、一个天气查询小应用（练 fetch 与 async）、一个命令行工具（练 Node.js）。写的过程中学会用浏览器调试工具与单元测试。',
+            'JavaScript 生态庞大，框架繁多。后续可深入：选一个前端框架（React/Vue/Svelte）、学 TypeScript 提升类型安全、了解浏览器原理与性能优化。也可看看本站的 TypeScript——它正是为弥补 JS 类型弱点而生。编程能力终究靠不断写代码与解决问题。'
+          ],
+          code: `// 综合小例子：异步获取数据并渲染\nasync function loadUsers() {\n  try {\n    const res = await fetch("https://jsonplaceholder.typicode.com/users");\n    const users = await res.json();\n    users.slice(0, 3).forEach(u => {\n      console.log(\`\${u.name} - \${u.email}\`);\n    });\n  } catch (err) {\n    console.error("加载失败：", err);\n  }\n}\nloadUsers();`,
+          codeCaption: 'fetch + async 综合示例',
+          keyPoints: [
+            '核心：语法 → 函数 → 对象 → DOM → 异步 → 模块 → 工具链。',
+            '通过真实项目（待办清单、天气应用、CLI）巩固。',
+            '善用浏览器开发者工具调试。',
+            '深入方向：前端框架、TypeScript、浏览器原理、性能优化。'
+          ],
+          note: 'fetch 示例需在有网络的环境运行；Node.js 18+ 也内置了 fetch。'
+        }
+      ]
     }
   ]
 });
@@ -1522,39 +2228,252 @@ LANG_REGISTRY.push({
 
   tutorials: [
     {
-      title: 'Python 入门：从 Hello World 开始',
-      level: '入门',
-      desc: '用 Python 3 写第一个程序，感受"代码即伪代码"的简洁。',
-      code: `name = "LangRings"\nprint(f"Hello, {name}!")` ,
-      note: '所有新项目请使用 Python 3，Python 2 已于 2020 年停止支持。'
-    },
-    {
-      title: '列表推导式：Pythonic 的核心',
-      level: '中级',
-      desc: '用推导式简洁地生成列表、字典与集合，这是 Python 最具辨识度的语法。',
-      code: `numbers = range(10)\nsquares = [n * n for n in numbers if n % 2 == 0]\nprint(squares)  # [0, 4, 16, 36, 64]\n\n# 字典推导式\nlookup = {n: n * n for n in range(5)}\nprint(lookup)  # {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}`,
-      note: '推导式自 Python 2.0 引入，是写出 Pythonic 代码的基本功。'
-    },
-    {
-      title: 'f-string 格式化字符串',
-      level: '入门',
-      desc: '用 f-string 优雅地拼接字符串，自 Python 3.6 起可用。',
-      code: `name = "LangRings"\nversion = 3.12\nprint(f"{name} 运行在 Python {version}") \n\n# 格式化数字\np = 3.14159\nprint(f"π ≈ {p:.2f}")  # π ≈ 3.14`,
-      note: 'f-string 需要 Python 3.6+，是官方推荐的字符串格式化方式。'
-    },
-    {
-      title: '异步编程：async/await',
-      level: '高级',
-      desc: '用协程编写高并发的 I/O 密集型程序，自 Python 3.5 起原生支持。',
-      code: `import asyncio\n\nasync def fetch(name, delay):\n    await asyncio.sleep(delay)\n    return f"{name} 完成"\n\nasync def main():\n    results = await asyncio.gather(\n        fetch("任务A", 1),\n        fetch("任务B", 2),\n    )\n    print(*results, sep="\\n")\n\nasyncio.run(main())`,
-      note: 'async/await 自 Python 3.5 引入，3.7 起成为正式关键字。'
-    },
-    {
-      title: '结构化模式匹配 match/case',
-      level: '进阶',
-      desc: '用 Python 3.10 引入的 match/case 写出清晰的多分支逻辑。',
-      code: `def describe(value):\n    match value:\n        case 0:\n            return "零"\n        case [x, y]:\n            return f"两个元素: {x}, {y}"\n        case {"name": n}:\n            return f"名字是 {n}"\n        case _:\n            return "其他"\n\nprint(describe([1, 2]))  # 两个元素: 1, 2`,
-      note: '结构化模式匹配需要 Python 3.10+，可对列表、字典等结构进行解构匹配。'
+      id: 'python-zero',
+      title: 'Python 零基础完整教程',
+      desc: '从第一行代码到函数、面向对象、模块与现代特性，循序渐进掌握 Python 核心。学完可独立编写中小型程序与脚本。',
+      level: '系统课程',
+      chapters: [
+        {
+          title: '第 1 章 · 认识 Python',
+          body: [
+            'Python 由荷兰人 Guido van Rossum 于 1989 年底在 CWI 发起，1991 年发布首个公开版本 0.9。它作为教学语言 ABC 的继承者，名字取自喜剧团体 Monty Python，设计目标是让代码读起来像伪代码。',
+            'Python 的核心哲学写在《The Zen of Python》里：优美胜于丑陋，明了胜于晦涩，简洁胜于复杂。它强制用缩进表示代码块，省去了大括号，让代码结构一目了然。',
+            'Python 是解释型、动态类型、多范式语言，广泛应用于数据分析、人工智能、Web 后端、自动化运维和科学计算。本教程基于 Python 3——Python 2 已于 2020 年停止支持，所有新项目都应用 Python 3。'
+          ],
+          keyPoints: [
+            'Python 1989 年诞生，Guido van Rossum 创造，强调代码可读性。',
+            '用缩进表示代码块，语法接近伪代码。',
+            '解释型、动态类型、多范式，应用极广。',
+            '只学 Python 3，Python 2 已停止支持。'
+          ]
+        },
+        {
+          title: '第 2 章 · 搭建环境与第一个程序',
+          body: [
+            '到 python.org 下载并安装 Python 3，安装时勾选"Add Python to PATH"。打开终端输入 python3 --version 验证。推荐使用 VS Code 或 PyCharm 作为编辑器。',
+            '用编辑器新建 hello.py，写入下面的代码，然后在终端执行 python3 hello.py。print() 是最常用的输出函数，会把内容打印到屏幕。',
+            '也可以直接输入 python3 进入交互式解释器（REPL），逐行执行代码，非常适合做小实验。Python 3.13 对 REPL 做了大幅升级，支持多行编辑与彩色提示。'
+          ],
+          code: `# hello.py\nname = "LangRings"\nprint(f"Hello, {name}!")\nprint("你好，世界！")\n\n# 运行：python3 hello.py`,
+          codeCaption: '第一个 Python 程序',
+          keyPoints: [
+            '用 python3 --version 确认安装成功。',
+            '源文件以 .py 结尾，用 python3 文件名 运行。',
+            'print() 用于输出，末尾自动换行。',
+            'python3 进入交互式 REPL，适合快速验证。'
+          ]
+        },
+        {
+          title: '第 3 章 · 变量与基本数据类型',
+          body: [
+            'Python 变量无需声明类型，直接赋值即可：x = 10。变量名用字母、数字、下划线组成，不能以数字开头，区分大小写。约定俗成用 snake_case 命名风格。',
+            '四种基本类型：int（整数）、float（浮点）、str（字符串）、bool（布尔，True/False）。用 type() 可以查看类型。Python 是动态类型——同一个变量可以先存整数再存字符串。',
+            '注释用 # 开头。字符串可以用单引号或双引号，三引号可写多行字符串。用 f-string 可以把变量嵌入字符串，这是 Python 3.6 引入、官方推荐的格式化方式。'
+          ],
+          code: `age = 25              # int\nheight = 1.75         # float\nname = "小明"          # str\nis_student = True     # bool\n\nprint(type(age))      # <class 'int'>\nprint(f"{name} 今年 {age} 岁，身高 {height:.2f} 米")\n\n# 动态类型：同一个变量可改变类型\nage = "二十五"        # 现在是 str`,
+          codeCaption: '变量、类型与 f-string',
+          keyPoints: [
+            '变量无需声明类型，直接赋值，命名用 snake_case。',
+            '基本类型：int / float / str / bool，用 type() 查看。',
+            'Python 是动态类型，变量类型可改变。',
+            'f-string：f"...{变量}..."，:.2f 保留两位小数。'
+          ]
+        },
+        {
+          title: '第 4 章 · 运算符与表达式',
+          body: [
+            'Python 支持常见算术运算符：+ - * /（返回浮点）、//（整除）、%（取余）、**（幂）。例如 7 // 2 = 3，7 % 2 = 1，2 ** 10 = 1024。',
+            '比较运算符 == != > < >= <= 返回布尔值。逻辑运算符是 and / or / not，用单词而非 && || !。成员运算符 in / not in 用来判断元素是否在容器中，非常 Pythonic。',
+            '赋值运算符可以简写：x += 1 等价于 x = x + 1。Python 3.8 还引入了海象运算符 :=，可在表达式中赋值，常用于循环条件里避免重复计算。'
+          ],
+          code: `a, b = 7, 2\nprint(a + b, a - b, a * b, a / b)  # 9 5 14 3.5\nprint(a // b, a % b, a ** b)       # 3 1 49\n\nprint(3 < 5 and 5 < 10)   # True\nprint("Py" in "Python")   # True\n\nx = 10\nx += 5                    # 等价于 x = x + 5\nprint(x)                  # 15`,
+          codeCaption: '运算符一览',
+          keyPoints: [
+            '/ 返回浮点，// 整除，% 取余，** 幂运算。',
+            '逻辑运算符用 and / or / not，不用 && || !。',
+            'in / not in 判断成员关系，很常用。',
+            '海象运算符 := 在表达式中赋值（3.8+）。'
+          ]
+        },
+        {
+          title: '第 5 章 · 字符串常用操作',
+          body: [
+            '字符串是不可变序列，支持索引和切片：s[0] 取第一个字符，s[1:4] 截取子串，s[-1] 取最后一个。切片语法是 [起始:结束:步长]，结束位置不包含。',
+            '常用方法有 .upper()、.lower()、.strip()（去首尾空白）、.split()（按分隔符切分）、.replace()、.startswith() 等。字符串可以用 + 拼接、用 * 重复。',
+            'f-string 除了插值，还能格式化数字：:.2f 保留两位小数，:, 千分位，:>10 右对齐宽度 10。掌握这些能应对绝大多数文本处理场景。'
+          ],
+          code: `s = "  Hello, Python!  "\nprint(s.strip())          # 去首尾空格\nprint(s.upper())          # 转大写\nprint("a,b,c".split(",")) # ['a', 'b', 'c']\n\ntext = "Python"\nprint(text[0], text[-1])  # P n\nprint(text[1:4])          # yth\n\nprice = 1234.5\nprint(f"价格：{price:,.2f} 元")  # 1,234.50`,
+          codeCaption: '字符串索引、切片与方法',
+          keyPoints: [
+            '字符串不可变，支持索引与切片 [start:end:step]。',
+            '负索引从末尾数，-1 是最后一个字符。',
+            '常用方法：strip / upper / lower / split / replace。',
+            'f-string 支持 :.2f、:, 等格式说明符。'
+          ]
+        },
+        {
+          title: '第 6 章 · 列表、元组与字典',
+          body: [
+            '列表 list 是可变的有序序列，用方括号定义：nums = [1, 2, 3]。用 append() 添加、pop() 删除、insert() 插入，用索引访问。切片同样适用。',
+            '元组 tuple 用圆括号定义，不可修改，适合存放不该变化的数据，如坐标 (x, y)。字典 dict 用键值对存储，用花括号定义：{"name": "小明"}，通过键访问值，查找速度极快。',
+            '集合 set 是无序不重复元素的集合，用花括号定义，擅长去重和集合运算（并集 |、交集 &、差集 -）。这四种容器是 Python 数据处理的基石。'
+          ],
+          code: `nums = [1, 2, 3]\nnums.append(4)\nnums[0] = 10\nprint(nums)               # [10, 2, 3, 4]\n\npoint = (3, 4)            # 元组不可变\nuser = {"name": "小明", "age": 25}\nprint(user["name"])       # 小明\nuser["city"] = "北京"      # 新增键值对\n\nids = {1, 2, 2, 3}        # 集合自动去重\nprint(ids)                # {1, 2, 3}`,
+          codeCaption: '四种核心容器',
+          keyPoints: [
+            'list 可变有序，append/pop 修改，用索引访问。',
+            'tuple 不可变，适合坐标等固定数据。',
+            'dict 键值对，按键访问，查找快。',
+            'set 去重与集合运算。'
+          ]
+        },
+        {
+          title: '第 7 章 · 条件与循环',
+          body: [
+            '条件语句用 if / elif / else，后面加冒号，代码块靠缩进表示（通常 4 个空格）。Python 里"非空即真"：0、空字符串、空列表为假，其余多为真。',
+            'for 循环用来遍历可迭代对象：for x in range(10)。range(n) 生成 0 到 n-1 的序列。while 循环在条件为真时重复执行。可以用 break 跳出、continue 跳过本次。',
+            '循环后面可以跟 else 块——只有循环正常结束（没被 break 打断）才执行，这是 Python 的特色语法。不过日常使用频率不高，了解即可。'
+          ],
+          code: `score = 85\nif score >= 90:\n    grade = "优秀"\nelif score >= 60:\n    grade = "及格"\nelse:\n    grade = "不及格"\nprint(grade)              # 及格\n\nfor i in range(3):\n    print("第", i + 1, "次")\n\ntotal = 0\nn = 1\nwhile n <= 100:\n    total += n\n    n += 1\nprint("1+...+100 =", total)  # 5050`,
+          codeCaption: 'if 分支与 for / while 循环',
+          keyPoints: [
+            'if/elif/else 后加冒号，代码块用缩进表示。',
+            'for x in 可迭代对象 遍历，range(n) 生成 0..n-1。',
+            'break 跳出循环，continue 跳过本次。',
+            '缩进是语法的一部分，必须统一（4 空格）。'
+          ]
+        },
+        {
+          title: '第 8 章 · 函数',
+          body: [
+            '用 def 定义函数：def greet(name):。参数可以有默认值 def f(x, y=10)，返回值用 return。没有 return 时默认返回 None。函数让代码可复用、可测试。',
+            'Python 支持关键字参数 f(y=2, x=1) 和可变参数 *args（接收多个位置参数）、**kwargs（接收多个关键字参数）。函数调用时按名称传参，可读性很高。',
+            '变量作用域遵循 LEGB 规则：Local（局部）→ Enclosing（嵌套）→ Global（全局）→ Built-in（内置）。函数内部要修改全局变量需用 global 声明。lambda 可定义匿名函数，常用于排序等场景。'
+          ],
+          code: `def greet(name, greeting="你好"):\n    """返回一句问候语（文档字符串）"""\n    return f"{greeting}，{name}！"\n\nprint(greet("小明"))                # 你好，小明！\nprint(greet("小红", "Hi"))          # Hi，小红！\n\ndef add_all(*nums):\n    return sum(nums)\n\nprint(add_all(1, 2, 3))             # 6\n\nsquare = lambda x: x * x\nprint(square(5))                    # 25`,
+          codeCaption: '函数定义、默认参数与 lambda',
+          keyPoints: [
+            'def 定义函数，return 返回值，无返回则 None。',
+            '默认参数、*args、**kwargs 让函数灵活。',
+            '作用域 LEGB，函数内改全局变量用 global。',
+            'lambda 定义简单匿名函数。'
+          ]
+        },
+        {
+          title: '第 9 章 · 列表推导式与生成器',
+          body: [
+            '列表推导式是 Python 最具辨识度的语法：[表达式 for 变量 in 可迭代对象 if 条件]。它把循环+条件+收集三件事压缩成一行，既简洁又高效。字典和集合也有对应的推导式。',
+            '生成器表达式把方括号换成圆括号 (x*x for x in range(10))，它不会一次性生成所有元素，而是按需产出，节省内存。处理大数据时优势明显。',
+            '用 yield 可以定义生成器函数，每次 yield 产出一个值并暂停，下次调用继续。生成器是惰性求值的典型体现，配合 itertools 能写出优雅的数据处理管道。'
+          ],
+          code: `numbers = range(10)\nsquares = [n * n for n in numbers if n % 2 == 0]\nprint(squares)          # [0, 4, 16, 36, 64]\n\nlookup = {n: n * n for n in range(5)}\nprint(lookup)           # {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}\n\ngen = (n * n for n in range(5))  # 生成器，惰性\nprint(sum(gen))         # 30\n\ndef evens(limit):\n    for n in range(limit):\n        if n % 2 == 0:\n            yield n\nprint(list(evens(6)))   # [0, 2, 4]`,
+          codeCaption: '推导式与生成器',
+          keyPoints: [
+            '列表推导式：[expr for x in 序列 if 条件]。',
+            '字典/集合推导式：{k: v for ...} / {x for ...}。',
+            '生成器用圆括号或 yield，惰性求值省内存。',
+            '推导式是写出 Pythonic 代码的基本功。'
+          ],
+          note: '推导式自 Python 2.0 引入，是现代 Python 日常编码的核心技巧。'
+        },
+        {
+          title: '第 10 章 · 面向对象：类与对象',
+          body: [
+            '用 class 定义类：class Dog:。类是蓝图，对象是实例。__init__ 是构造方法，创建实例时自动调用；第一个参数约定叫 self，代表实例本身。',
+            '实例属性用 self.xxx 定义，方法就是写在类里的函数，调用时自动传入 self。Python 用"鸭子类型"——不问是什么类型，只看有没有需要的方法和属性。',
+            '封装通过命名约定实现：单下划线 _x 表示"内部使用"，双下划线 __x 会触发名称改写实现私有。Python 相信开发者自觉，不做强制访问控制。'
+          ],
+          code: `class Dog:\n    def __init__(self, name, age):\n        self.name = name    # 实例属性\n        self.age = age\n\n    def bark(self):\n        return f"{self.name}：汪汪！"\n\n    def is_puppy(self):\n        return self.age < 2\n\nd = Dog("小黑", 1)\nprint(d.bark())\nprint(d.is_puppy())     # True\nprint(d.name)           # 小黑`,
+          codeCaption: '定义类并创建对象',
+          keyPoints: [
+            'class 定义类，__init__ 是构造方法，self 代表实例。',
+            '实例属性用 self.xxx，方法第一个参数是 self。',
+            '鸭子类型：关注行为而非类型。',
+            '_x 约定内部使用，__x 触发私有化改写。'
+          ]
+        },
+        {
+          title: '第 11 章 · 继承与魔法方法',
+          body: [
+            '继承让子类复用父类能力：class Cat(Animal):。子类可以重写父类方法，用 super() 调用父类实现。多重继承也支持，但要小心菱形继承问题。',
+            'Python 有一系列"魔法方法"（dunder methods），在特定场景自动调用：__str__ 定义 print 时的字符串，__len__ 定义 len()，__eq__ 定义 == 比较，__add__ 定义 + 运算。',
+            '实现这些魔法方法能让自定义类像内置类型一样自然工作。比如定义了 __len__ 和 __getitem__，对象就能被 len() 和迭代。这是 Python 数据模型的核心。'
+          ],
+          code: `class Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return "..."\n\nclass Cat(Animal):\n    def speak(self):\n        return f"{self.name}：喵喵！"\n    def __str__(self):\n        return f"<Cat {self.name}>"\n\nclass Vector:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n    def __add__(self, other):\n        return Vector(self.x + other.x, self.y + other.y)\n    def __repr__(self):\n        return f"Vector({self.x}, {self.y})"\n\nprint(Cat("咪咪").speak())\nprint(Vector(1, 2) + Vector(3, 4))  # Vector(4, 6)`,
+          codeCaption: '继承与魔法方法',
+          keyPoints: [
+            'class B(A) 继承，super() 调用父类方法。',
+            '子类可重写父类方法实现多态。',
+            '魔法方法：__str__/__len__/__eq__/__add__ 等在场景触发。',
+            '实现魔法方法让自定义类融入 Python 数据模型。'
+          ]
+        },
+        {
+          title: '第 12 章 · 模块、包与标准库',
+          body: [
+            '模块就是一个 .py 文件，用 import 导入：import math 后用 math.sqrt(4)。也可以 from math import sqrt 直接导入名字，或用 import math as m 起别名。',
+            '把多个模块放进一个文件夹并加 __init__.py 就构成包（Python 3 中 __init__.py 可省略，称命名空间包）。合理拆分模块是组织大型项目的关键。',
+            'Python 自带"电池"（batteries included）标准库极其丰富：os/pathlib 处理路径、datetime 处理时间、json 处理数据、re 处理正则、collections 提供增强容器、itertools 提供迭代工具。善用标准库能少写很多代码。'
+          ],
+          code: `import math\nfrom pathlib import Path\nfrom collections import Counter\n\nprint(math.sqrt(16))          # 4.0\nprint(math.pi)\n\np = Path.home() / "notes.txt"\nprint(p.exists(), p.name)\n\nwords = ["a", "b", "a", "c", "b", "a"]\nprint(Counter(words))         # Counter({'a': 3, 'b': 2, 'c': 1})\n\nimport json\ndata = json.dumps({"name": "小明", "age": 25}, ensure_ascii=False)\nprint(data)`,
+          codeCaption: '导入模块与使用标准库',
+          keyPoints: [
+            '一个 .py 文件就是模块，用 import / from ... import 导入。',
+            '多个模块组成包，用文件夹 + __init__.py 组织。',
+            '标准库丰富：pathlib / datetime / json / re / collections 等。',
+            '优先用标准库，避免重复造轮子。'
+          ]
+        },
+        {
+          title: '第 13 章 · 异常处理',
+          body: [
+            'Python 用 try / except 捕获异常。把可能出错的代码放进 try，出错时跳到 except。可以指定异常类型 except ValueError:，也可以用 finally 放无论成功失败都要执行的清理代码。',
+            'else 块在 try 没出错时执行。主动抛出异常用 raise ValueError("...")。自定义异常继承 Exception 类。',
+            '异常处理原则是"只在能处理的地方捕获"，不要滥用 try/except 吞掉所有错误。with 语句（上下文管理器）能自动管理资源，比如打开文件后自动关闭，比 try/finally 更优雅。'
+          ],
+          code: `try:\n    age = int(input("请输入年龄："))\n    print(f"明年你 {age + 1} 岁")\nexcept ValueError:\n    print("输入不是有效数字！")\nelse:\n    print("输入成功")\nfinally:\n    print("处理结束")\n\n# with 自动管理资源\nfrom pathlib import Path\nwith open("demo.txt", "w", encoding="utf-8") as f:\n    f.write("你好\\n")   # 离开 with 自动关闭文件`,
+          codeCaption: 'try/except 与 with 语句',
+          keyPoints: [
+            'try/except 捕获异常，可指定类型，finally 必定执行。',
+            'else 在无异常时执行，raise 主动抛出异常。',
+            '自定义异常继承 Exception。',
+            'with + 上下文管理器自动释放资源，优先使用。'
+          ]
+        },
+        {
+          title: '第 14 章 · 文件与数据持久化',
+          body: [
+            '用 open() 打开文件，模式 r（读）、w（写，覆盖）、a（追加），建议始终指定 encoding="utf-8"。with open(...) as f 是推荐写法，离开代码块自动关闭文件。',
+            '逐行读取用 for line in f，一次性读取用 f.read()。写入用 f.write() 或 f.writelines()。处理 CSV 用 csv 模块，处理 JSON 用 json 模块的 dump/load。',
+            'pathlib 提供了面向对象的路径操作，Path("dir") / "file.txt" 用 / 运算符拼接路径，跨平台且直观，是现代 Python 处理文件路径的推荐方式。'
+          ],
+          code: `from pathlib import Path\nimport json\n\npath = Path("data.json")\n\n# 写入 JSON\nwith path.open("w", encoding="utf-8") as f:\n    json.dump({"name": "小明", "scores": [90, 85]}, f, ensure_ascii=False)\n\n# 读取 JSON\nwith path.open("r", encoding="utf-8") as f:\n    data = json.load(f)\nprint(data["name"], sum(data["scores"]))\n\n# 逐行读文本文件\nfor line in Path("notes.txt").read_text(encoding="utf-8").splitlines():\n    print(line)`,
+          codeCaption: '文件读写与 JSON',
+          keyPoints: [
+            'open() 模式 r/w/a，务必指定 encoding="utf-8"。',
+            'with open(...) as f 自动关闭文件，推荐。',
+            'json 模块：dump/load 处理 JSON 数据。',
+            'pathlib 用 / 拼路径，跨平台且面向对象。'
+          ]
+        },
+        {
+          title: '第 15 章 · 现代 Python 与下一步',
+          body: [
+            '掌握前面的内容后，你已具备 Python 核心能力。现代 Python 还有几件利器：类型提示（def f(x: int) -> str）配合 mypy 做静态检查；f-string（3.6+）、海象运算符 :=（3.8+）、match/case 模式匹配（3.10+）。',
+            'async/await 协程（3.5+）用于高并发 I/O：async def 定义协程，await 挂起等待，asyncio.gather 并发执行多个任务。3.11 的 CPython 提速 10%–60%，3.13 引入实验性的自由线程（无 GIL）与 JIT。',
+            '工程实践上，用 venv 或 uv 管理虚拟环境隔离依赖，用 pip 安装第三方包，用 pytest 写测试。接下来按方向深入：Web（FastAPI/Django）、数据（pandas/numpy）、AI（PyTorch）、自动化。也可以看看本站受 Python 影响的 Go、Rust 等语言。编程能力终究靠不断写代码与解决问题。'
+          ],
+          code: `from typing import Optional\n\n# 类型提示\ndef greet(name: str) -> str:\n    return f"你好，{name}"\n\n# match/case（3.10+）\ndef describe(x):\n    match x:\n        case 0:\n            return "零"\n        case [a, b]:\n            return f"两个元素：{a}, {b}"\n        case _:\n            return "其他"\n\n# async/await（3.5+）\nimport asyncio\n\nasync def task(n):\n    await asyncio.sleep(0.1)\n    return n * 2\n\nasync def main():\n    print(await asyncio.gather(task(1), task(2)))\n\nasyncio.run(main())`,
+          codeCaption: '类型提示、模式匹配与协程',
+          keyPoints: [
+            '类型提示 + mypy 做静态检查，提升大型项目可维护性。',
+            'match/case 结构化模式匹配（3.10+），可解构列表/字典。',
+            'async/await 协程处理高并发 I/O，asyncio.gather 并发。',
+            '用 venv/uv 管环境、pip 装包、pytest 写测试。'
+          ],
+          note: 'match/case 需要 Python 3.10+；自由线程与 JIT 是 3.13 的实验特性，生产环境请留意成熟度。'
+        }
+      ]
     }
   ]
 });
@@ -1624,32 +2543,236 @@ LANG_REGISTRY.push({
 
   tutorials: [
     {
-      title: 'Rust 入门：第一个程序',
-      level: '入门',
-      desc: '写 Hello World，理解 Cargo 项目结构与编译运行。',
-      code: `fn main() {\n    println!("Hello, LangRings!");\n}\n\n/* cargo new hello && cd hello && cargo run */`,
-      note: 'Cargo 是 Rust 的包管理器与构建工具，cargo new 可快速创建项目。'
-    },
-    {
-      title: '所有权：Rust 的核心',
-      level: '进阶',
-      desc: '理解所有权三原则——每个值有且仅有一个所有者，离开作用域自动释放。',
-      code: `fn main() {\n    let s1 = String::from("hello");\n    let s2 = s1;  // s1 的所有权移动给 s2，s1 失效\n    println!("{}", s2);\n    // println!("{}", s1);  // 编译错误：s1 已被移动\n\n    let s3 = s2.clone();  // 深拷贝，s2 仍可用\n    println!("{} {} ", s2, s3);\n}`,
-      note: '所有权在编译期检查，无需 GC 也不会出现悬垂指针或双重释放。'
-    },
-    {
-      title: '借用与引用',
-      level: '进阶',
-      desc: '用不可变借用与可变借用共享数据，编译器保证无数据竞争。',
-      code: `fn main() {\n    let mut s = String::from("hello");\n    let len = calculate_length(&s);  // 不可变借用\n    println!("'{}' 长度 {}", s, len);\n\n    change(&mut s);                  // 可变借用\n    println!("{}", s);\n}\n\nfn calculate_length(s: &String) -> usize { s.len() }\nfn change(s: &mut String) { s.push_str(", world"); }`,
-      note: '同一时刻只能有一个可变借用，或多个不可变借用，二者不可同时存在。'
-    },
-    {
-      title: 'async/await 异步编程',
-      level: '高级',
-      desc: '用 async 函数编写高性能异步代码，配合 Tokio 运行时。',
-      code: `use std::time::Duration;\nuse tokio::time::sleep;\n\nasync fn greet(name: &str) {\n    sleep(Duration::from_millis(100)).await;\n    println!("Hello, {}!", name);\n}\n\n#[tokio::main]\nasync fn main() {\n    let t1 = greet("LangRings");\n    let t2 = greet("Rust");\n    tokio::join!(t1, t2);\n}\n\n/* 需在 Cargo.toml 中添加 tokio 依赖 */`,
-      note: 'async/await 自 Rust 1.39 稳定，需配合异步运行时（如 Tokio）。'
+      id: 'rust-zero',
+      title: 'Rust 零基础完整教程',
+      desc: '从第一行代码到所有权、借用、trait、泛型、错误处理与并发，循序渐进掌握 Rust 核心。学完可放心编写安全高效的系统级程序。',
+      level: '系统课程',
+      chapters: [
+        {
+          title: '第 1 章 · 认识 Rust',
+          body: [
+            'Rust 最初是 Mozilla 员工 Graydon Hoare 于 2006 年的个人项目，2009 年 Mozilla 开始赞助，2010 年首次公开。2015 年 5 月 15 日发布 1.0，开启 Rust 2015 Edition。',
+            'Rust 的核心卖点是"不靠垃圾回收也能保证内存安全"。它通过所有权（ownership）和借用检查器（borrow checker）在编译期杜绝悬垂指针、双重释放、数据竞争等内存错误——无需 GC，也没有 C/C++ 手动管理的风险。',
+            'Rust 兼具底层控制力与高级表达力，性能媲美 C++，安全性更高。2024 年 Rust 正式进入 Linux 内核主线，微软也在 Windows/Azure 中用 Rust 重写部分代码。本教程基于当前稳定版 Rust（Edition 2021）。'
+          ],
+          keyPoints: [
+            'Rust 2006 年起源于 Graydon Hoare，2015 发布 1.0。',
+            '所有权 + 借用检查器在编译期保证内存安全，无需 GC。',
+            '性能媲美 C++，安全性更高，进入 Linux 内核。',
+            '本教程基于 Edition 2021 与当前稳定版。'
+          ]
+        },
+        {
+          title: '第 2 章 · 搭建环境与第一个程序',
+          body: [
+            '用 rustup 安装 Rust（curl 脚本或官网），它管理 rustc（编译器）和 cargo（包管理器/构建工具）。用 rustc --version 和 cargo --version 验证。推荐 VS Code + rust-analyzer 插件。',
+            'Cargo 是 Rust 的工程核心：cargo new hello 创建项目，cargo run 编译并运行，cargo build 只编译，cargo test 跑测试。项目结构是 Cargo.toml（配置）+ src/main.rs（源码）。',
+            '新建项目后，src/main.rs 里有 fn main() { println!("..."); }。println! 是宏（末尾有 !），不是普通函数。Rust 语句以分号结尾，函数体用花括号。Cargo 会自动下载依赖、编译，第一次会慢一些。'
+          ],
+          code: `// src/main.rs\nfn main() {\n    println!("Hello, LangRings!");\n    println!("你好，世界！");\n}\n\n/* cargo new hello\n   cd hello\n   cargo run\n\n   也可单文件：rustc main.rs && ./main */`,
+          codeCaption: '第一个 Rust 程序',
+          keyPoints: [
+            'rustup 安装，rustc 编译，cargo 管理项目。',
+            'cargo new / run / build / test 是常用命令。',
+            'fn main() 是入口，println! 是宏（带 !）。',
+            '项目结构：Cargo.toml + src/main.rs。'
+          ]
+        },
+        {
+          title: '第 3 章 · 变量与数据类型',
+          body: [
+            '用 let 声明变量：let x = 5;。Rust 变量默认不可变——想重新赋值必须加 mut：let mut x = 5;。这是 Rust 安全设计的体现，鼓励不可变思维。',
+            '类型可自动推断，也可显式标注：let x: i32 = 5;。类型分标量（整数 i32/u32/i64 等、浮点 f32/f64、bool、char）和复合（元组、数组）。i32 是默认整数类型，f64 是默认浮点。',
+            '整数有有符号（i）和无符号（u）之分，位数有 8/16/32/64/128。超出范围会溢出（debug 模式panic）。字符 char 用单引号，是 Unicode 标量。const 定义常量（必须标注类型），static 定义静态变量。'
+          ],
+          code: `fn main() {\n    let x = 5;              // 默认 i32，不可变\n    let mut y = 10;         // 可变\n    y += 5;\n    let z: f64 = 3.14;      // 显式类型\n    let flag = true;\n    let c = '中';           // char（Unicode）\n\n    const MAX: u32 = 100;\n\n    println!("x={} y={} z={} flag={} c={}", x, y, z, flag, c);\n\n    let tuple = (1, 3.14, "hi");  // 元组\n    let (a, b, _) = tuple;        // 解构\n    println!("{} {}", a, b);\n}`,
+          codeCaption: '变量、类型与元组',
+          keyPoints: [
+            'let 声明，默认不可变，加 mut 才能改。',
+            '类型可推断，默认整数 i32、浮点 f64。',
+            '整数分有符号 i / 无符号 u，char 是 Unicode。',
+            'const/static 定义常量与静态变量，元组可解构。'
+          ]
+        },
+        {
+          title: '第 4 章 · 控制流',
+          body: [
+            'if 表达式：if 条件 { ... } else { ... }。Rust 的 if 是表达式，会返回值——各分支必须返回相同类型。条件必须是 bool，不会像 C 那样把非 0 当真。',
+            '循环有三种：loop（无限循环，用 break 退出并可返回值）、while（条件循环）、for（遍历范围或集合）。for i in 0..5 遍历 0 到 4，0..=5 包含 5。',
+            'match 是强大的模式匹配：match x { 1 => "...", 2 | 3 => "...", _ => "..." }。必须穷尽所有可能，_ 是兜底。match 也是表达式，可返回值。它比 if/else 链更适合多分支。'
+          ],
+          code: `fn main() {\n    let score = 85;\n    let grade = if score >= 90 { "A" }\n                else if score >= 60 { "B" }\n                else { "C" };  // if 是表达式\n    println!("等级：{}", grade);\n\n    for i in 0..3 { println!("第 {} 次", i + 1); }\n\n    let mut n = 3;\n    while n > 0 { n -= 1; }\n\n    let value = match score {\n        90..=100 => "优秀",\n        60..=89  => "及格",\n        _        => "不及格",\n    };\n    println!("{}", value);\n}`,
+          codeCaption: 'if 表达式、循环与 match',
+          keyPoints: [
+            'if 是表达式可返回值，条件必须是 bool。',
+            '循环：loop / while / for，0..5 不含 5，0..=5 含 5。',
+            'match 模式匹配，必须穷尽，_ 兜底，也是表达式。',
+            '范围模式 90..=100 很实用。'
+          ]
+        },
+        {
+          title: '第 5 章 · 所有权（核心）',
+          body: [
+            '所有权是 Rust 最独特、最重要的概念。三条规则：① 每个值都有一个所有者；② 同一时刻只有一个所有者；③ 所有者离开作用域，值被丢弃（Drop）。',
+            '当把值赋给另一个变量时，所有权会"移动"（move）：let s2 = s1; 后 s1 失效，不能再使用。这避免了双重释放——因为只有一个有效所有者。想深拷贝用 clone()。',
+            '对于 Copy 类型（如 i32、bool、char 等简单标量），赋值是拷贝而非移动，因为复制成本低。函数传参也会发生移动或拷贝：把 String 传给函数，所有权转移给函数，函数结束时被丢弃。理解所有权是掌握 Rust 的关键。'
+          ],
+          code: `fn main() {\n    let s1 = String::from("hello");\n    let s2 = s1;              // 所有权移动，s1 失效\n    println!("{}", s2);\n    // println!("{}", s1);    // 编译错误：s1 已移动\n\n    let s3 = s2.clone();      // 深拷贝\n    println!("{} {}", s2, s3);\n\n    let x = 5;\n    let y = x;                // i32 是 Copy，拷贝\n    println!("{} {}", x, y);  // 两个都可用\n\n    takes_ownership(s3);      // s3 所有权移入函数\n    // println!("{}", s3);    // 编译错误\n}\n\nfn takes_ownership(s: String) { println!("{}", s); }`,
+          codeCaption: '所有权移动、clone 与 Copy',
+          keyPoints: [
+            '所有权三规则：一个所有者、同一时刻唯一、离开作用域释放。',
+            '赋值/传参会移动所有权，原变量失效。',
+            'clone() 深拷贝，Copy 类型自动拷贝。',
+            '编译器在编译期检查，杜绝双重释放。'
+          ],
+          note: '所有权报错是 Rust 学习第一道坎，别慌——编译器错误信息很友好，多练几次就习惯了。'
+        },
+        {
+          title: '第 6 章 · 借用与引用',
+          body: [
+            '如果每次传参都移动所有权，代码会很啰嗦。借用（borrow）允许你使用值而不取得所有权：用 & 创建引用。let len = calculate(&s); 把 s 借给函数，用完自动归还。',
+            '借用分两种：不可变借用 &T（只读，默认）和可变借用 &mut T（可修改，需变量本身是 mut）。借用规则：同一时刻，要么有多个不可变借用，要么只有一个可变借用，二者不能同时存在。',
+            '这条规则在编译期防止数据竞争——编译器保证不会有"一边读一边写"的情况。引用的作用域从创建到最后一次使用。悬垂引用（指向已释放数据）会被编译器直接拒绝。借用检查器是 Rust 安全性的核心功臣。'
+          ],
+          code: `fn main() {\n    let mut s = String::from("hello");\n    let len = calculate_length(&s);      // 不可变借用\n    println!("'{}' 长度 {}", s, len);\n\n    change(&mut s);                      // 可变借用\n    println!("{}", s);\n\n    // 错误示例（编译不过）：\n    // let r1 = &s;\n    // let r2 = &mut s;  // 不可变与可变借用冲突\n    // println!("{} {}", r1, r2);\n}\n\nfn calculate_length(s: &String) -> usize { s.len() }\nfn change(s: &mut String) { s.push_str(", world"); }`,
+          codeCaption: '不可变借用与可变借用',
+          keyPoints: [
+            '&T 不可变借用，&mut T 可变借用，不取得所有权。',
+            '规则：多个不可变 或 一个可变，二者不可同时。',
+            '编译期防止数据竞争与悬垂引用。',
+            '借用作用域到最后一次使用为止。'
+          ]
+        },
+        {
+          title: '第 7 章 · 结构体与方法',
+          body: [
+            '结构体 struct 把相关数据组合成自定义类型：struct User { username: String, active: bool }。用 User { username: ..., active: ... } 创建实例。字段默认私有（对模块外）。',
+            '用 impl 块为结构体定义方法：impl User { fn info(&self) -> &str {...} }。第一个参数 &self 是实例引用（也可 &mut self 或 self）。方法通过 user.info() 调用。',
+            '关联函数（不接收 self）用 User::new() 调用，常作构造器。Rust 没有继承，用组合和 trait 实现代码复用。结构体更新语法 .. 可从已有实例创建新实例：User { active: true, ..user1 }。'
+          ],
+          code: `struct Rectangle {\n    width: u32,\n    height: u32,\n}\n\nimpl Rectangle {\n    fn area(&self) -> u32 { self.width * self.height }\n\n    fn can_hold(&self, other: &Rectangle) -> bool {\n        self.width > other.width && self.height > other.height\n    }\n\n    fn square(size: u32) -> Self {  // 关联函数\n        Self { width: size, height: size }\n    }\n}\n\nfn main() {\n    let r = Rectangle { width: 30, height: 50 };\n    println!("面积 {}", r.area());\n    let s = Rectangle::square(10);\n    println!("能装下：{}", r.can_hold(&s));\n}`,
+          codeCaption: '结构体、impl 方法与关联函数',
+          keyPoints: [
+            'struct 定义结构体，impl 块定义方法。',
+            '方法第一个参数 &self / &mut self / self。',
+            '关联函数无 self，用 Type::fn() 调用，常作构造器。',
+            '无继承，用组合与 trait 复用代码。'
+          ]
+        },
+        {
+          title: '第 8 章 · 枚举与模式匹配',
+          body: [
+            '枚举 enum 描述"几种可能之一"：enum Direction { Up, Down, Left, Right }。枚举变体可携带数据，如 enum Message { Quit, Text(String), Move { x: i32, y: i32 } }——这比 C 的枚举强大得多。',
+            '用 match 处理枚举，可解构变体内的数据：match msg { Message::Text(s) => ..., Message::Move{x,y} => ..., _ => ... }。匹配必须穷尽所有变体。',
+            'Option<T> 是标准库枚举，表示"有值或没有"：Some(T) 或 None，替代其他语言的 null，从类型层面杜绝空指针错误。if let 是只关心一种模式的简写。还有 #[derive(Debug, PartialEq)] 可自动派生的 trait。'
+          ],
+          code: `#[derive(Debug)]\nenum Message {\n    Quit,\n    Text(String),\n    Move { x: i32, y: i32 },\n}\n\nfn main() {\n    let msg = Message::Text(String::from("你好"));\n    match msg {\n        Message::Quit => println!("退出"),\n        Message::Text(s) => println!("文本：{}", s),\n        Message::Move { x, y } => println!("移动到 ({}, {})", x, y),\n    }\n\n    let opt: Option<i32> = Some(5);\n    match opt {\n        Some(v) => println!("值：{}", v),\n        None => println!("无值"),\n    }\n    if let Some(v) = opt { println!("if let: {}", v); }\n}`,
+          codeCaption: '枚举、解构与 Option',
+          keyPoints: [
+            'enum 变体可携带数据，比 C 枚举强大。',
+            'match 解构变体，必须穷尽所有情况。',
+            'Option<T> = Some/None，替代 null，杜绝空指针。',
+            'if let 是单模式匹配的简写。'
+          ]
+        },
+        {
+          title: '第 9 章 · trait 与泛型',
+          body: [
+            'trait 定义行为契约（类似接口）：trait Summary { fn summarize(&self) -> String; }。类型实现 trait：impl Summary for Tweet { ... }。trait 可含默认实现。',
+            '泛型让代码与具体类型解耦：fn largest<T: PartialOrd>(list: &[T]) -> &T。T: PartialOrd 是 trait 约束，表示 T 必须实现 PartialOrd（可比较）。结构体、枚举、方法都可用泛型。',
+            'trait 作为参数有两种写法：impl Trait（简洁）或 dyn Trait（trait 对象，动态分发）。标准库大量使用 trait：Iterator、Display（println! 的 {}）、From/Into（类型转换）、Clone、Copy。理解 trait 是读懂 Rust 生态的关键。'
+          ],
+          code: `trait Summary {\n    fn summarize(&self) -> String;\n    fn author(&self) -> String { String::from("匿名") }  // 默认实现\n}\n\nstruct Article { title: String }\nimpl Summary for Article {\n    fn summarize(&self) -> String { self.title.clone() }\n}\n\nfn notify<T: Summary>(item: &T) {  // trait 约束\n    println!("{} by {}", item.summarize(), item.author());\n}\n\nfn largest<T: PartialOrd + Copy>(list: &[T]) -> T {\n    let mut max = list[0];\n    for &x in list { if x > max { max = x; } }\n    max\n}\n\nfn main() {\n    let a = Article { title: String::from("Rust 入门") };\n    notify(&a);\n    println!("最大：{}", largest(&[3, 1, 4, 1, 5]));\n}`,
+          codeCaption: 'trait 定义与泛型约束',
+          keyPoints: [
+            'trait 定义行为契约，impl 为类型实现，可含默认方法。',
+            '泛型 T: Trait 约束类型能力。',
+            '标准库 trait：Iterator/Display/Clone/From 等。',
+            'impl Trait 静态分发，dyn Trait 动态分发。'
+          ]
+        },
+        {
+          title: '第 10 章 · 错误处理',
+          body: [
+            'Rust 用 Result<T, E> 处理可恢复错误：Ok(value) 或 Err(error)。它是枚举，必须显式处理——用 match，或用 ? 运算符向上传播错误。? 只能在返回 Result 的函数里用。',
+            '? 运算符大幅简化错误传播：let f = File::open("a.txt")?; 成功则取出值继续，失败则提前返回 Err。相比 Go 的 if err != nil，代码更简洁。',
+            '不可恢复错误用 panic!，会导致程序终止。main 可返回 Result<(), Box<dyn Error>> 作为统一错误类型。自定义错误可实现 std::error::Error trait，或用 thiserror/anyhow 等库简化。Rust 的错误处理兼顾安全与表达力。'
+          ],
+          code: `use std::fs::File;\nuse std::io::Read;\n\n// ? 向上传播错误\nfn read_file(path: &str) -> Result<String, std::io::Error> {\n    let mut file = File::open(path)?;\n    let mut content = String::new();\n    file.read_to_string(&mut content)?;\n    Ok(content)\n}\n\nfn main() {\n    match read_file("hello.txt") {\n        Ok(text) => println!("内容：{}", text),\n        Err(e) => println!("读取失败：{}", e),\n    }\n\n    // unwrap：成功取值，失败 panic（仅用于确定不会错时）\n    let n: Result<i32, &str> = Ok(42);\n    println!("{}", n.unwrap());\n}`,
+          codeCaption: 'Result、? 运算符与 unwrap',
+          keyPoints: [
+            'Result<T,E> = Ok/Err，必须显式处理。',
+            '? 运算符传播错误，简化代码。',
+            'panic! 用于不可恢复错误，unwrap 失败会 panic。',
+            'main 可返回 Result 统一处理错误。'
+          ]
+        },
+        {
+          title: '第 11 章 · 集合与迭代器',
+          body: [
+            '常用集合：Vec<T>（动态数组）、String（UTF-8 字符串）、HashMap<K,V>（哈希映射）。Vec 用 vec![1,2,3] 或 Vec::new() 创建，push 追加，索引访问。',
+            'String 与 &str 的区别：String 是可变、拥有所有权字符串，&str 是字符串切片（借用）。函数参数优先用 &str，更通用。HashMap 用 insert 插入、get 查询。',
+            '迭代器（Iterator）是 Rust 函数式风格的核心。iter() 创建迭代器，配合 map/filter/collect 等适配器处理序列。迭代器是惰性的——直到 collect 等消费操作才执行。它零成本抽象，编译后效率等同手写循环。'
+          ],
+          code: `use std::collections::HashMap;\n\nfn main() {\n    let mut v = vec![1, 2, 3];\n    v.push(4);\n    println!("{:?}", v);\n\n    let mut scores = HashMap::new();\n    scores.insert("小明", 90);\n    scores.insert("小红", 95);\n    println!("{:?}", scores.get("小明"));\n\n    let nums = vec![1, 2, 3, 4, 5, 6];\n    let evens_squared: Vec<i32> = nums.iter()\n        .filter(|&&x| x % 2 == 0)\n        .map(|&x| x * x)\n        .collect();\n    println!("{:?}", evens_squared);  // [4, 16, 36]\n\n    let sum: i32 = nums.iter().sum();\n    println!("总和：{}", sum);\n}`,
+          codeCaption: 'Vec、HashMap 与迭代器链',
+          keyPoints: [
+            'Vec 动态数组，String 拥有所有权，&str 是切片。',
+            'HashMap 用 insert/get 操作键值。',
+            '迭代器惰性求值，map/filter/collect 组合。',
+            '迭代器零成本抽象，效率等同手写循环。'
+          ]
+        },
+        {
+          title: '第 12 章 · 并发编程',
+          body: [
+            'Rust 的并发以"安全"著称——借用检查器延伸到线程，编译期防止数据竞争。用 std::thread::spawn 创建线程，返回 JoinHandle，调用 join() 等待结束。',
+            '线程间共享数据用 Arc<T>（原子引用计数，多线程共享所有权）配合 Mutex<T>（互斥锁，保证同时只有一个线程访问）。lock() 返回 Result，拿到锁守卫后访问数据。',
+            '这种设计让"能编译通过的并发代码通常没有数据竞争"。通道（mpsc channel）是另一种通信方式：tx.send() 发送、rx.recv() 接收，体现"通过通信共享内存"的理念。相比 C 的裸线程，Rust 把并发安全提升到类型系统层面。'
+          ],
+          code: `use std::sync::{Arc, Mutex};\nuse std::thread;\n\nfn main() {\n    // 多个线程修改共享计数器\n    let counter = Arc::new(Mutex::new(0));\n    let mut handles = vec![];\n\n    for _ in 0..4 {\n        let c = Arc::clone(&counter);\n        let h = thread::spawn(move || {\n            let mut num = c.lock().unwrap();\n            *num += 1;\n        });\n        handles.push(h);\n    }\n    for h in handles { h.join().unwrap(); }\n    println!("计数：{}", *counter.lock().unwrap());  // 4\n\n    // 通道通信\n    let (tx, rx) = std::sync::mpsc::channel();\n    thread::spawn(move || tx.send(String::from("你好")).unwrap());\n    println!("收到：{}", rx.recv().unwrap());\n}`,
+          codeCaption: 'Arc<Mutex> 与 mpsc 通道',
+          keyPoints: [
+            'thread::spawn 创建线程，join 等待。',
+            'Arc<T> 多线程共享，Mutex<T> 加锁互斥。',
+            '编译期防止数据竞争，并发安全由类型系统保证。',
+            'mpsc 通道：send/recv 通过通信共享内存。'
+          ]
+        },
+        {
+          title: '第 13 章 · async/await 与 Cargo',
+          body: [
+            'async/await（Rust 1.39 稳定）用于高性能异步编程。async fn 返回 Future，await 等待异步操作完成。Future 是惰性的，需要运行时（Runtime）驱动——常用 Tokio 或 async-std。',
+            '在 Cargo.toml 添加 tokio = { version = "1", features = ["full"] }，用 #[tokio::main] 标注 async main。tokio::spawn 启动异步任务，tokio::join! 并发等待多个 future。',
+            'Cargo 生态丰富：crates.io 是包仓库，cargo add 添加依赖，cargo test 测试，cargo clippy 代码检查（比 rustc 更严格）。Cargo.toml 用语义化版本（^1.0 表示兼容 1.x）。掌握 Cargo 是使用 Rust 生态的基础。'
+          ],
+          code: `// Cargo.toml:\n// [dependencies]\n// tokio = { version = "1", features = ["full"] }\n\nuse std::time::Duration;\nuse tokio::time::sleep;\n\nasync fn greet(name: &str) {\n    sleep(Duration::from_millis(100)).await;\n    println!("Hello, {}!", name);\n}\n\n#[tokio::main]\nasync fn main() {\n    let t1 = greet("LangRings");\n    let t2 = greet("Rust");\n    tokio::join!(t1, t2);  // 并发执行\n\n    // cargo add tokio --features full\n    // cargo clippy  # 代码检查\n}`,
+          codeCaption: 'async/await 与 Tokio',
+          keyPoints: [
+            'async fn 返回 Future，await 等待，需运行时驱动。',
+            'Tokio 是主流异步运行时，#[tokio::main] 标注入口。',
+            'tokio::join! 并发等待多个任务。',
+            'Cargo：crates.io、cargo add/test/clippy。'
+          ],
+          note: 'async/await 需 Rust 1.39+，本章示例需在 Cargo.toml 中添加 tokio 依赖。'
+        },
+        {
+          title: '第 14 章 · 综合实践与下一步',
+          body: [
+            '至此你已掌握 Rust 核心知识体系：基础语法 → 所有权 → 借用 → 结构体枚举 → trait 泛型 → 错误 → 集合迭代 → 并发 → 异步。其中所有权与借用是 Rust 独有、也是最有价值的思维训练。',
+            '接下来做真实项目巩固：写一个命令行待办工具（练结构体、文件、错误）、一个并发 HTTP 服务器（练线程/async）、一个数据处理程序（练迭代器与泛型）。写的过程中认真读编译器的错误提示——Rust 编译器的诊断信息是出了名的友好。',
+            'Rust 在系统编程、WebAssembly、嵌入式、高性能服务领域前景广阔。想深入可研究：生命周期标注、高级 trait（关联类型、泛型）、Unsafe Rust、宏、async 内部原理。也可看看本站影响 Rust 的 C/C++，以及 Rust 进入 Linux 内核的意义。编程能力终究靠不断写代码与解决问题。'
+          ],
+          code: `// 综合小例子：带错误的命令行参数解析\nuse std::env;\n\nfn main() -> Result<(), String> {\n    let args: Vec<String> = env::args().collect();\n    let name = args.get(1)\n        .ok_or_else(|| String::from("用法：app <名字>"))?;\n\n    greet(name);\n    Ok(())\n}\n\nfn greet(name: &str) {\n    println!("你好，{}！欢迎来到 Rust 世界。", name);\n}\n\n/* cargo run -- 小明\n   测试：cargo test\n   检查：cargo clippy */`,
+          codeCaption: '带错误处理的综合示例',
+          keyPoints: [
+            '核心：语法 → 所有权 → 借用 → trait → 错误 → 迭代 → 并发 → 异步。',
+            '所有权与借用是 Rust 最有价值的思维训练。',
+            '认真读编译器提示，它是最好的老师。',
+            '深入方向：生命周期、高级 trait、Unsafe、宏、Wasm。'
+          ]
+        }
+      ]
     }
   ]
 });
