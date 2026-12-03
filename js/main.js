@@ -153,6 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   renderHome();
   if (typeof LRProgress !== 'undefined') LRProgress.renderDashboard(ENTITIES);
+  if (typeof LRToday !== 'undefined') LRToday.render();
 });
 
 /** 切换图鉴 / 时间轴视图，并同步深链参数 */

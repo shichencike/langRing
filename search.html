@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>课程内容全文搜索 · 语言年轮</title>
+  <meta name="theme-color" content="#c9a170" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <meta name="description" content="在所有语言的完整教程中全文检索关键词，直接定位到具体章节。" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/search.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-ring"></span>
+        <span>语言年轮 <em>LangRings</em></span>
+      </a>
+      <span class="header-meta">EST. 1947 — NOW</span>
+    </div>
+  </header>
+
+  <main class="search-page">
+    <div class="container">
+      <div class="search-intro">
+        <h1>课程内容<em>全文搜索</em></h1>
+        <p>输入任意关键词，跨全部语言的章节正文、代码与要点，直接定位到具体章节。</p>
+      </div>
+
+      <form class="search-hero" id="search-form" role="search" autocomplete="off" onsubmit="return false;">
+        <div class="search-field">
+          <svg class="search-field-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+            <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input type="search" id="search-q" placeholder="试试「闭包」「GC」「指针」「function」…" aria-label="搜索课程全文" />
+          <button type="button" class="search-clear-btn" id="search-clear" aria-label="清空搜索" title="清空">×</button>
+        </div>
+        <div class="search-toolbar">
+          <div class="search-filters" id="search-filters">
+            <button type="button" class="search-filter-btn active" data-type="all">全部</button>
+            <button type="button" class="search-filter-btn" data-type="language">编程语言</button>
+          </div>
+          <span class="search-note">操作系统暂无课程，仅收录编程语言教程</span>
+        </div>
+      </form>
+
+      <div class="search-countbar" id="search-countbar" role="status" aria-live="polite"></div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      语言年轮 · LangRings &nbsp;—&nbsp; 记录主流语言的完整生命周期
+    </div>
+  </footer>
+
+  <script src="languages/bundle.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/enhance.js"></script>
+</body>
+</html>

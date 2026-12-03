@@ -1,0 +1,429 @@
+/* ============================================================
+   推荐学习路线页专用样式（类名统一 routes- 前缀）
+   配色沿用 style.css 的暖墨底色与低饱和自然色板
+   ============================================================ */
+
+.routes-page {
+  padding-bottom: 64px;
+}
+
+.routes-hero .section-head {
+  margin-top: 48px;
+}
+
+.routes-lead {
+  margin: -6px 0 26px;
+  padding-left: 14px;
+  border-left: 2px solid var(--accent);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-dim);
+}
+
+/* ---------- 路线卡片网格 ---------- */
+.routes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.routes-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 22px 20px 18px;
+  overflow: hidden;
+  text-align: left;
+  font-family: inherit;
+  color: var(--text);
+  cursor: pointer;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 4px 20px rgba(0, 0, 0, 0.12);
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.routes-card-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--routes-color, var(--accent));
+  opacity: 0.9;
+}
+
+.routes-card:hover,
+.routes-card:focus-visible,
+.routes-card.active {
+  transform: translateY(-3px);
+  background: var(--surface-glass-strong);
+  border-color: var(--routes-color, var(--accent));
+  outline: none;
+}
+
+.routes-card.active {
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 0 0 1px var(--routes-color, var(--accent));
+}
+
+.routes-card-top,
+.routes-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.routes-card-index,
+.routes-card-total {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.routes-card-total {
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--routes-color, var(--accent));
+  white-space: nowrap;
+}
+
+.routes-card-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.routes-card-sub {
+  font-size: 12px;
+  color: var(--routes-color, var(--accent));
+}
+
+.routes-card-desc {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-dim);
+  min-height: 64px;
+  overflow-wrap: anywhere;
+}
+
+.routes-card-chain {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.routes-card-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.routes-card-foot span:last-child {
+  color: var(--routes-color, var(--accent));
+}
+
+/* ---------- 详情面板 ---------- */
+.routes-detail-wrap {
+  margin-bottom: 40px;
+}
+
+.routes-detail {
+  padding: 28px 30px 32px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 6px 28px rgba(0, 0, 0, 0.16);
+  scroll-margin-top: 84px;
+}
+
+.routes-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.routes-detail-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: var(--routes-color, var(--accent));
+}
+
+.routes-detail-title {
+  margin-top: 4px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.routes-detail-sub {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.routes-close {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 8px 15px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text-dim);
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.routes-close:hover,
+.routes-close:focus-visible {
+  color: var(--text);
+  border-color: var(--accent);
+  outline: none;
+}
+
+.routes-detail-desc {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 步骤与连接线 ---------- */
+.routes-steps {
+  margin-top: 26px;
+}
+
+.routes-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.routes-step-no {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--routes-lang-color, var(--accent));
+  border-radius: 50%;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--routes-lang-color, var(--accent));
+}
+
+.routes-step-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: rgba(18, 16, 13, 0.26);
+}
+
+.routes-step-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.routes-step-dot {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--routes-lang-color, var(--accent));
+}
+
+.routes-step-name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.routes-step-en {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.routes-step-chapters {
+  margin-left: auto;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.routes-step-tagline {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+
+.routes-step-reason {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+
+.routes-step-reason strong {
+  display: inline-block;
+  margin-right: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.routes-step-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin-top: 12px;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  text-decoration: none;
+  color: var(--text);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.routes-step-cta:hover,
+.routes-step-cta:focus-visible {
+  background: var(--accent-glow);
+  border-color: var(--accent);
+  outline: none;
+}
+
+.routes-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  margin-left: 18px;
+}
+
+.routes-link-line {
+  width: 2px;
+  align-self: stretch;
+  border-radius: 2px;
+  background: linear-gradient(var(--border-soft), var(--accent-soft));
+}
+
+.routes-link-arrow {
+  margin-left: -12px;
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.routes-lineage {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 10px;
+  border: 1px solid var(--sage);
+  border-radius: 20px;
+  background: rgba(138, 155, 122, 0.09);
+  font-size: 11px;
+  color: var(--sage);
+  white-space: nowrap;
+}
+
+/* ---------- 手机适配 ---------- */
+@media (max-width: 640px) {
+  .routes-hero .section-head {
+    margin-top: 30px;
+  }
+
+  .routes-lead {
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .routes-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .routes-card {
+    padding: 20px 16px 16px;
+  }
+
+  .routes-card-desc {
+    min-height: 0;
+  }
+
+  .routes-detail {
+    padding: 18px 15px 22px;
+    scroll-margin-top: 70px;
+  }
+
+  .routes-detail-head {
+    flex-wrap: wrap;
+  }
+
+  .routes-detail-title {
+    font-size: 20px;
+  }
+
+  .routes-step {
+    gap: 11px;
+  }
+
+  .routes-step-no {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+  }
+
+  .routes-step-main {
+    padding: 13px 12px;
+  }
+
+  .routes-step-heading {
+    gap: 6px;
+  }
+
+  .routes-step-name {
+    font-size: 15px;
+  }
+
+  .routes-step-chapters {
+    margin-left: 0;
+    font-size: 10px;
+  }
+
+  .routes-link {
+    margin-left: 15px;
+  }
+}

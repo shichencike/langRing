@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>推荐学习路线 · 语言年轮</title>
+  <meta name="theme-color" content="#c9a170" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <meta name="description" content="按谱系与认知难度整理的编程语言学习路线，附每步推荐理由与本章路线课程章节数。" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/routes.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-ring"></span>
+        <span>语言年轮 <em>LangRings</em></span>
+      </a>
+      <span class="header-meta">EST. 1947 — NOW</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="container routes-page">
+      <div class="routes-hero">
+        <div class="section-head">
+          <h2>推荐学习路线</h2>
+          <span class="count" id="routes-count"></span>
+        </div>
+        <p class="routes-lead">路线是建议而非规定——按谱系与认知难度排序，可按自己的目标调整。</p>
+      </div>
+
+      <div class="routes-grid" id="routes-grid"></div>
+
+      <section class="routes-detail-wrap hidden" id="routes-detail-wrap" aria-live="polite">
+        <div class="routes-detail" id="routes-detail"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      语言年轮 · LangRings — 记录主流语言的完整生命周期
+    </div>
+  </footer>
+
+  <script src="languages/bundle.js"></script>
+  <script src="js/routes.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/enhance.js"></script>
+</body>
+</html>

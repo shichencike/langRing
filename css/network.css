@@ -1,0 +1,275 @@
+/* 全局关系网络图 · 本页面专用样式（统一 network- 前缀） */
+
+body { overflow-x: hidden; }
+
+.network-page {
+  padding-top: 38px;
+  padding-bottom: 72px;
+}
+
+.network-intro {
+  max-width: 860px;
+  margin: -4px 0 22px;
+  color: var(--text-dim);
+  font-size: 13.5px;
+  line-height: 1.85;
+}
+.network-intro b { color: var(--accent); font-family: var(--mono); font-weight: 600; }
+
+/* ---------- 工具栏 ---------- */
+.network-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.network-filter { gap: 8px; }
+.network-filter-btn { min-height: 40px; padding: 8px 16px; }
+
+.network-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.network-search { min-width: 0; flex: 1 1 220px; }
+.network-search input { min-height: 40px; }
+.network-search-clear {
+  min-width: 40px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  right: 2px;
+}
+.network-reset {
+  min-height: 40px;
+  padding: 8px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--text-dim);
+  font-family: var(--font);
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.network-reset:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-glow); }
+
+/* ---------- 画布容器（毛玻璃） ---------- */
+.network-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(560px, 72vh, 860px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 6px 28px rgba(0, 0, 0, .14);
+  overflow: hidden;
+}
+.network-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.network-svg.network-dragging { cursor: grabbing; }
+
+/* ---------- 边 ---------- */
+.network-edge {
+  stroke: var(--border);
+  stroke-width: 1.15;
+  opacity: .55;
+  vector-effect: non-scaling-stroke;
+  transition: opacity .18s, stroke .18s, stroke-width .18s;
+}
+.network-edge-ext { stroke-dasharray: 5 4; opacity: .34; }
+.network-edge.network-hl {
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: .95;
+  stroke-dasharray: none;
+}
+.network-edge.network-dim { opacity: .055; }
+
+/* ---------- 节点 ---------- */
+.network-node { cursor: pointer; transition: opacity .18s; }
+.network-node-shape {
+  stroke: var(--bg);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  transition: stroke .18s, stroke-width .18s, opacity .18s;
+}
+.network-node-ext .network-node-shape { stroke-dasharray: 3 2; stroke-width: 1.6; }
+.network-node-label {
+  fill: var(--text-dim);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transition: fill .18s;
+}
+.network-node-ext .network-node-label {
+  fill: var(--text-faint);
+  font-size: 10.5px;
+  font-weight: 400;
+}
+.network-node-halo {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  opacity: 0;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  transition: opacity .18s;
+}
+.network-node:hover .network-node-shape,
+.network-node.network-hl .network-node-shape { stroke: var(--accent); stroke-width: 2.8; }
+.network-node:hover .network-node-label,
+.network-node.network-hl .network-node-label { fill: var(--text); }
+.network-node.network-dim { opacity: .13; }
+.network-node.network-match .network-node-halo {
+  opacity: .95;
+  animation: network-pulse 1.5s ease-in-out infinite;
+}
+.network-node.network-dragging-node { opacity: 1; }
+
+@keyframes network-pulse {
+  0%, 100% { opacity: .35; stroke-width: 1.2; }
+  50% { opacity: 1; stroke-width: 2.4; }
+}
+
+/* ---------- 图例 / 提示 ---------- */
+.network-legend {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  pointer-events: none;
+}
+.network-legend-title {
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 7px;
+}
+.network-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-dim);
+  font-size: 11.5px;
+  line-height: 1.9;
+}
+.network-legend-row svg { flex: 0 0 auto; }
+
+.network-hint {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  color: var(--text-faint);
+  font-family: var(--mono);
+  font-size: 11px;
+  pointer-events: none;
+}
+
+/* ---------- 悬停浮层 ---------- */
+.network-tip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 80;
+  max-width: 280px;
+  min-width: 200px;
+  padding: 12px 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 8px 24px rgba(0, 0, 0, .22);
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1.7;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity .15s, transform .15s;
+}
+.network-tip.network-visible { opacity: 1; transform: translateY(0); }
+.network-tip-title {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.network-tip-zh { color: var(--text-faint); font-size: 11px; font-weight: 400; margin-left: 6px; }
+.network-tip-tag {
+  color: var(--text-faint);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  margin-left: 6px;
+}
+.network-tip-row b { color: var(--accent); font-family: var(--mono); font-weight: 600; }
+
+/* ---------- 响应式 ---------- */
+/* 页头导航由主程序注入；小屏下在本页约束其宽度，避免整页横向溢出 */
+@media (max-width: 1024px) {
+  .site-header .container {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 64px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .site-header .logo { flex: 0 0 auto; }
+  .site-header .header-right { flex: 0 0 auto; margin-left: auto; }
+  .site-header .header-meta { white-space: nowrap; }
+  .site-header .quick-nav {
+    flex: 1 1 100%;
+    order: 3;
+    justify-content: flex-start;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 900px) {
+  .network-tools { width: 100%; }
+  .network-search { flex: 1 1 100%; }
+  .network-reset { flex: 0 0 auto; }
+}
+
+@media (max-width: 640px) {
+  .site-header .container { padding-left: 16px; padding-right: 16px; }
+  .site-header .header-meta { display: none; }
+  .network-page { padding-top: 26px; padding-bottom: 48px; }
+  .network-intro { font-size: 12.5px; }
+  .network-filter { width: 100%; }
+  .network-filter-btn { flex: 1 1 auto; padding: 8px 10px; font-size: 12px; }
+  .network-canvas-wrap { height: 68vh; min-height: 460px; }
+  .network-legend { left: 10px; bottom: 10px; padding: 8px 10px; }
+  .network-legend-row { font-size: 10.5px; gap: 5px; }
+  .network-hint { display: none; }
+  .network-tip { max-width: 240px; min-width: 180px; }
+}

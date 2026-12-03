@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>语言并排对比 · 语言年轮</title>
+  <meta name="theme-color" content="#c9a170" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <meta name="description" content="选择 2–4 门编程语言或操作系统，从诞生、范式、年轮到影响谱系逐项并排对比。" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/compare.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-ring"></span>
+        <span>语言年轮 <em>LangRings</em></span>
+      </a>
+      <span class="header-meta">EST. 1947 — NOW</span>
+    </div>
+  </header>
+
+  <main class="compare-main">
+    <div class="container">
+      <section class="compare-intro">
+        <div class="compare-eyebrow">COMPARE · 并排对比</div>
+        <h1>把语言放在一起，<em>看差异</em></h1>
+        <p>任选 2–4 个实体，从诞生年份到影响谱系逐项对照。有差异的维度会被标出，链接可直接分享当前组合。</p>
+      </section>
+
+      <section class="compare-panel compare-picker" aria-label="选择对比项">
+        <div class="compare-section-head">
+          <h2>选择对比项</h2>
+          <span class="compare-count" id="compare-count"></span>
+        </div>
+
+        <div class="compare-picker-tools">
+          <div class="compare-search-box">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+              <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <input type="search" id="compare-search" placeholder="搜索语言或系统…" autocomplete="off" aria-label="搜索要对比的语言或系统" />
+          </div>
+          <div class="compare-tool-buttons">
+            <button type="button" class="compare-tool-btn" id="compare-swap">⇄ 交换前两项</button>
+            <button type="button" class="compare-tool-btn" id="compare-clear">清空全部</button>
+          </div>
+        </div>
+
+        <div class="compare-chosen" id="compare-chosen" aria-label="已选对比项"></div>
+
+        <div class="compare-result-head">
+          <span>点选添加，再次点击可移除</span>
+          <span class="compare-hint" id="compare-hint"></span>
+        </div>
+        <div class="compare-results" id="compare-results"></div>
+      </section>
+
+      <section class="compare-panel compare-board" aria-label="对比结果">
+        <div class="compare-section-head">
+          <h2>逐项对比</h2>
+          <span class="compare-count" id="compare-diff-count"></span>
+          <button type="button" class="compare-copy-btn" id="compare-copy">复制对比链接</button>
+        </div>
+        <div class="compare-table-scroll" id="compare-table"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      语言年轮 · LangRings &nbsp;—&nbsp; 记录主流语言的完整生命周期
+    </div>
+  </footer>
+
+  <script src="languages/bundle.js"></script>
+  <script src="js/compare.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/enhance.js"></script>
+</body>
+</html>

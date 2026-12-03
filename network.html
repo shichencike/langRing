@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全局关系网络 · 语言年轮</title>
+  <meta name="theme-color" content="#c9a170" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <meta name="description" content="41 门编程语言与操作系统之间的完整影响谱系网络图。" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/network.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-ring"></span>
+        <span>语言年轮 <em>LangRings</em></span>
+      </a>
+      <span class="header-meta">EST. 1947 — NOW</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="container network-page">
+      <div class="section-head">
+        <h2>全局关系网络</h2>
+        <span class="count" id="network-stats"></span>
+      </div>
+      <p class="network-intro">
+        一门语言从不是凭空出现的。这张图把 <b>41</b> 个实体——34 门语言与 7 个操作系统——以及谱系中被引用却未单独建卡的先祖连在一起。
+        箭头指向「被影响者」，悬停可查看某个节点的直接来路与去路，点击圆形节点进入它的档案。
+      </p>
+
+      <div class="network-toolbar">
+        <div class="filter-bar network-filter" id="network-filter">
+          <button class="filter-btn network-filter-btn active" data-filter="all" title="全部实体与外部节点">全部</button>
+          <button class="filter-btn network-filter-btn" data-filter="language">编程语言</button>
+          <button class="filter-btn network-filter-btn" data-filter="os">操作系统</button>
+          <button class="filter-btn network-filter-btn" data-filter="external" title="外部节点及其直接关联的实体">含外部节点</button>
+        </div>
+        <div class="network-tools">
+          <div class="search-box network-search">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+              <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="network-search-input" placeholder="搜索语言或系统…" autocomplete="off" aria-label="搜索节点" />
+            <button class="search-clear network-search-clear" id="network-search-clear" aria-label="清空搜索" title="清空">×</button>
+          </div>
+          <button class="network-reset" id="network-reset" title="恢复初始视图">⟲ 重置视图</button>
+        </div>
+      </div>
+
+      <div class="network-canvas-wrap">
+        <svg id="network-svg" class="network-svg" viewBox="0 0 1200 820" preserveAspectRatio="xMidYMid meet" role="img" aria-label="编程语言与操作系统的影响谱系网络">
+          <defs>
+            <marker id="network-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,1 L9,5 L0,9 Z" style="fill:var(--text-faint)"></path>
+            </marker>
+            <marker id="network-arrow-hl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,1 L9,5 L0,9 Z" style="fill:var(--accent)"></path>
+            </marker>
+            <marker id="network-arrow-ext" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,1 L9,5 L0,9 Z" style="fill:var(--text-faint);opacity:.6"></path>
+            </marker>
+          </defs>
+          <g id="network-viewport">
+            <g id="network-edges"></g>
+            <g id="network-nodes"></g>
+          </g>
+        </svg>
+
+        <div class="network-legend">
+          <div class="network-legend-title">图例</div>
+          <div class="network-legend-row"><svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true"><circle cx="9" cy="7" r="5" style="fill:var(--clay)"/></svg><span>圆形 = 编程语言</span></div>
+          <div class="network-legend-row"><svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true"><rect x="4" y="2" width="12" height="10" rx="3" style="fill:var(--sage)"/></svg><span>圆角方 = 操作系统</span></div>
+          <div class="network-legend-row"><svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true"><line x1="2" y1="7" x2="20" y2="7" style="stroke:var(--text-dim);stroke-width:1.5"/><path d="M19,4 L25,7 L19,10 Z" style="fill:var(--text-dim)"/></svg><span>箭头 = 影响方向</span></div>
+          <div class="network-legend-row"><svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true"><line x1="2" y1="7" x2="24" y2="7" style="stroke:var(--text-faint);stroke-width:1.5;stroke-dasharray:4 3"/></svg><span>虚线 = 外部节点</span></div>
+        </div>
+
+        <div class="network-hint">滚轮 / 双指缩放 · 拖拽节点 · 空白处平移</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      语言年轮 · LangRings &nbsp;—&nbsp; 记录主流语言的完整生命周期
+    </div>
+  </footer>
+
+  <div class="network-tip" id="network-tip"></div>
+
+  <script src="languages/bundle.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/enhance.js"></script>
+</body>
+</html>

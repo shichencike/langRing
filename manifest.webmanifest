@@ -1,0 +1,26 @@
+{
+  "name": "语言年轮 · LangRings",
+  "short_name": "语言年轮",
+  "description": "主流编程语言与操作系统从诞生到此刻的完整生命周期图鉴，含零基础完整课程。",
+  "lang": "zh-CN",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#15120f",
+  "theme_color": "#c9a170",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
